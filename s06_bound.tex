@@ -1,0 +1,77 @@
+\section{Improving the bound}\label{sec:beyond}
+
+Feynman's bound can be improved by enlarging the trial action within the Gaussian family: more fictitious particles, or the optimal spectral function. Going beyond the first-order Jensen inequality itself is treated in \cref{sec:prob}, and many electrons in \cref{sec:many}. All results here are equilibrium properties; the dynamical consequences are taken up in \cref{sec:response,sec:dynamics}.
+
+\subsection{Several fictitious particles: results}\label{sec:multiNresults}
+
+Adding fictitious particles (\cref{sec:multiN}) adds two parameters per particle. We minimised the closed-form $N$-particle bound at $T=0$ for $N=2$ and 3, warm-starting each from the previous solution and enforcing the interlacing $w_1<v_1<w_2<\dots$ through a cumulative parametrisation. Three findings stand out.
+\begin{enumerate}
+\item \textbf{The bound converges fast.} The gain over $N=1$ is largest near $\alpha\approx7$ (0.011 for $N=2$) and the third particle adds only about 5\% more (\cref{fig:gausshier,tab:gausshier} in \cref{sec:optimpl}). The optimal Gaussian lies only slightly below $N=3$.
+\item \textbf{The extra particle is fast.} \Cref{fig:multiN2} shows that the first particle reproduces Feynman's $(v,w)$ while the second sits near $\omega\approx12\omega_0$ at weak coupling and follows $v$ at strong coupling. It describes the short-time motion, where the optimal kernel diverges as $u^{-3/2}$ (\cref{fig:kernel}).
+\item \textbf{Spectra change more than energies.} The second particle adds internal frequencies to the trial model, so the memory function acquires extra thresholds (\cref{fig:multiNspec}). Although the energy barely moves, the main peak shifts and the spectrum redistributes. The free energy is insensitive to spectral shape, and no finite set of undamped oscillators supplies the dissipation needed to reproduce the single broad peak of exact calculations.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{figs/multiN2.pdf}
+\caption{Optimal parameters of the two-particle trial model at $T=0$, with Feynman's $(v,w)$ for comparison. The parameters obey the interlacing $w_1<v_1<w_2<v_2$.}
+\label{fig:multiN2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/specN.pdf}
+\caption{FHIP memory function (top) and real conductivity (bottom) with one (solid) and two (dashed) fictitious particles at $\alpha=3,5,7$ and $k_BT=0.1\hbar\omega_0$, using the $T=0$ optimal parameters. The response formulas are those of \cref{sec:response} with the $N$-particle $G$.}
+\label{fig:multiNspec}
+\end{figure}
+
+\subsection{The optimal Gaussian at zero temperature: implementation}\label{sec:optimpl}
+
+\paragraph{Continuous frequency.} As $\beta\to\infty$, $\frac1\beta\sum_{n\neq0}\to\frac1{2\pi}\int_{-\infty}^{\infty}\dd\omega$. \Cref{eq:master,eq:Gdef} become
+\begin{gather}
+E\le\frac{3}{2\pi}\int_0^\infty\dd\omega\left[\ln\frac{A(\omega)}{\omega^2}-1+\frac{\omega^2}{A(\omega)}\right]-\frac{\alpha}{\sqrt\pi}\int_0^\infty\dd\tau\,\frac{\ee^{-\tau}}{\sqrt{G(\tau)}},\label{eq:EoptT0}\\
+G(\tau)=\frac2\pi\int_0^\infty\dd\omega\,\frac{1-\cos\omega\tau}{A(\omega)},\qquad A(\omega)=\omega^2+2\int_0^\infty\dd u\,\Sigma(u)\big(1-\cos\omega u\big).\nonumber
+\end{gather}
+For Feynman's $A=\omega^2(\omega^2+v^2)/(\omega^2+w^2)$, the first integral is $\frac3{2\pi}\big[\pi(v-w)-\frac{\pi(v^2-w^2)}{2v}\big]=\frac3{4v}(v-w)^2$, reproducing \cref{eq:EF}.
+
+\paragraph{The singular kernel.} At short times $G\approx\tau$, so $\Sigma_{\text{opt}}(u)=c\,\ee^{-u}u^{-3/2}h(u)$ with $c=\alpha/3\sqrt\pi$ and $h=(u/G)^{3/2}\to1$. Split $h=1+(h-1)$. The singular part is integrated analytically with $\int_0^\infty\ee^{-u}u^{-3/2}(1-\ee^{i\omega u})\dd u=2\sqrt\pi\big(\sqrt{1-i\omega}-1\big)$ (\cref{app:integrals}, item 2):
+\begin{equation}
+A(\omega)=\omega^2+4c\sqrt\pi\,\Rea\big(\sqrt{1-i\omega}-1\big)+2c\int_0^\infty\dd u\,\ee^{-u}u^{-3/2}\big[h(u)-1\big]\big(1-\cos\omega u\big).
+\end{equation}
+The remaining integrand is integrable at $u=0$ because $h-1=O(u)$. At large $\omega$, $A\approx\omega^2+2c\sqrt{2\pi\omega}$: the optimal trial has a $\sqrt\omega$ correction where Feynman's has a constant.
+
+\paragraph{Removing the linear growth of $G$.} At small $\omega$, $A\approx M\omega^2$ with $M=1+\int_0^\infty u^2\Sigma(u)\dd u$. Writing $1/A=1/M\omega^2+R(\omega)$ with $R$ regular, $G(\tau)=\tau/M+\frac2\pi\int_0^\infty(1-\cos\omega\tau)R(\omega)\dd\omega$. The tail beyond the largest grid frequency $\Omega$ is added analytically using $\int_\Omega^\infty(1-\cos\omega\tau)\omega^{-2}\dd\omega=(1-\cos\Omega\tau)/\Omega+\tau[\pi/2-\mathrm{Si}(\Omega\tau)]$.
+
+\paragraph{Differences from the Feynman solution.} Discretisation errors are reduced by computing $E-E_F$ and $G-G_F$, with Feynman's $E_F$ and $G_F$ known in closed form. The integrands of the differences decay faster and have no $\tau^{-1/2}$ singularity.
+
+\paragraph{Iteration.} Start from Feynman's $G$; evaluate $h$ and $A$; update $G$; mix $A_{\text{new}}$ with the previous $A$ (mixing 0.7); stop when the energy changes by less than $2\times10^{-6}$. About 10 iterations suffice.
+
+\paragraph{Validation.} Feeding the $N=2$ solution (whose energy is known in closed form) through the same machinery reproduces its energy to $5\times10^{-4}$, with the numerical energy slightly too low. We quote this as the uncertainty of the optimal results.
+
+\paragraph{Results.} \Cref{fig:gausshier} and \cref{tab:gausshier} compare the hierarchy of Gaussian bounds. The ordering $E_{N=1}>E_{N=2}>E_{N=3}>E_{\text{opt}}$ holds at every coupling, as it must, and the differences between $N=2$, $N=3$ and the optimum are small compared with the gain from $N=1$ to $N=2$. The improvement peaks near $\alpha=7$, where the trial must describe both the bare short-time motion and the slow cloud. The optimal trial has a smaller long-time displacement than Feynman's (\cref{fig:gausshier}b), hence a heavier trial mass: $M_{\text{opt}}=1.898$ at $\alpha=3$ (Feynman's mass estimate is 1.889, $v^2/w^2=1.786$) and $14.49$ at $\alpha=7$ ($v^2/w^2=13.13$).
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\alpha$ & $E_{N=1}-E_{N=2}$ & $E_{N=1}-E_{N=3}$ & $E_{N=1}-E_{\text{opt}}$\\
+\midrule
+3 & 0.00247 & 0.00250 & $0.0033\pm0.0005$\\
+5 & 0.00722 & 0.00732 & $0.0086\pm0.0005$\\
+7 & 0.01114 & 0.01165 & $0.0121\pm0.0005$\\
+\bottomrule
+\end{tabular}
+\caption{Energy gained over Feynman's bound at $T=0$ (units $\hbar\omega_0$). $N=2,3$ from the closed forms of \cref{sec:multiN}; optimal from the iteration of \cref{sec:optimpl}.}
+\label{tab:gausshier}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/gauss_hierarchy.pdf}
+\caption{(a) Energy gained over Feynman's bound with two and three fictitious particles and with the optimal Gaussian. (b) Relative difference between the optimal and Feynman mean-square displacements.}
+\label{fig:gausshier}
+\end{figure}
+
+
+

@@ -1,0 +1,195 @@
+\section{Path integrals and the effective electron action}\label{sec:pathint}
+
+We now write the partition function as a path integral, then integrate out the phonons exactly. What remains is a one-body problem: a single electron path that interacts with itself at other imaginary times. No approximation is made in this section except where stated for the lattice model.
+
+\subsection{The imaginary-time path integral of a free particle}\label{sec:freePI}
+
+Consider $H=\hat p^2/2m$ in one dimension. Split $\beta$ into $M$ slices of width $\Delta\tau=\beta/M$ and insert resolutions of the identity in position between the factors of $\ee^{-\beta H}=(\ee^{-\Delta\tau H})^M$:
+\begin{equation}
+\langle x_f|\ee^{-\beta H}|x_i\rangle=\int\prod_{k=1}^{M-1}\dd x_k\;\prod_{k=0}^{M-1}\langle x_{k+1}|\ee^{-\Delta\tau\hat p^2/2m}|x_k\rangle,\qquad x_0=x_i,\ x_M=x_f .
+\end{equation}
+Each factor is a Gaussian integral over momentum, using $\langle x|p\rangle=\ee^{ipx}/\sqrt{2\pi}$:
+\begin{equation}
+\langle x_{k+1}|\ee^{-\Delta\tau\hat p^2/2m}|x_k\rangle=\int\frac{\dd p}{2\pi}\,\ee^{ip(x_{k+1}-x_k)-\Delta\tau p^2/2m}=\sqrt{\frac{m}{2\pi\Delta\tau}}\exp\left[-\frac{m(x_{k+1}-x_k)^2}{2\Delta\tau}\right].
+\end{equation}
+The exponent is completed as a square: $ip\Delta x-\Delta\tau p^2/2m=-\frac{\Delta\tau}{2m}(p-im\Delta x/\Delta\tau)^2-m\Delta x^2/2\Delta\tau$. As $M\to\infty$, $\sum_k m(\Delta x_k)^2/2\Delta\tau\to\int_0^\beta\frac m2\dot x^2\dd\tau$, so
+\begin{equation}
+\langle x_f|\ee^{-\beta H}|x_i\rangle=\int_{x(0)=x_i}^{x(\beta)=x_f}\mathcal Dx\;\exp\left[-\int_0^\beta\dd\tau\,\frac m2\dot x^2\right],
+\end{equation}
+where $\mathcal Dx$ absorbs the factors $\sqrt{m/2\pi\Delta\tau}$ (\cref{fig:slicing}). The weight is real and positive: it is the Wiener measure of Brownian motion with diffusion constant $1/2m$. A potential $V(x)$ adds $-\int V(x(\tau))\dd\tau$ to the exponent (Trotter splitting, $\ee^{-\Delta\tau(T+V)}=\ee^{-\Delta\tau T}\ee^{-\Delta\tau V}+O(\Delta\tau^2)$). This is the Feynman--Kac formula.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.0cm]
+\draw[->,thick] (-0.2,0) -- (10.6,0) node[right] {$\tau$};
+\foreach \k/\x in {0/1.2,1/2.0,2/1.0,3/2.4,4/1.7,5/2.8,6/2.1,7/1.4,8/1.9} {
+  \pgfmathsetmacro{\t}{1.2*\k}
+  \draw[slate!60] (\t,0) -- (\t,3.4);
+  \node[below,font=\footnotesize] at (\t,0) {$\tau_{\k}$};
+  \fill[navy] (\t,\x) circle (2.4pt);
+  \coordinate (p\k) at (\t,\x);}
+\node[below,font=\footnotesize] at (0,-0.38) {$=0$};
+\node[below,font=\footnotesize] at (9.6,-0.38) {$=\beta$};
+\draw[thick,navy] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8);
+\node[left,navy] at (p0) {$x_i$};
+\node[right,navy] at (p8) {$x_f$};
+\draw[<->] (3.6,3.7) -- node[above] {$\Delta\tau=\beta/M$} (4.8,3.7);
+\node[align=center,font=\small] at (5.4,-1.25) {each segment carries $\sqrt{m/2\pi\Delta\tau}\,\exp\!\big[-m(x_{k+1}-x_k)^2/2\Delta\tau\big]$;\quad intermediate $x_k$ are integrated};
+\end{tikzpicture}
+\caption{Time slicing of the imaginary-time propagator. Each slice contributes a Gaussian kernel in the position change; integrating over the intermediate positions and letting $M\to\infty$ gives the path integral over continuous paths with weight $\exp(-\int\frac m2\dot x^2)$.}
+\label{fig:slicing}
+\end{figure}
+
+\subsection{Partition function and ground-state energy}
+
+The partition function is the trace, $Z=\Tr\ee^{-\beta H}=\int\dd x\langle x|\ee^{-\beta H}|x\rangle$, which sums over closed paths $x(0)=x(\beta)$. The free energy is $F=-\beta^{-1}\ln Z$. Inserting energy eigenstates, $Z=\sum_\nu\ee^{-\beta E_\nu}$, so as $\beta\to\infty$
+\begin{equation}
+F=-\frac1\beta\ln\Big[\ee^{-\beta E_0}\big(1+\textstyle\sum_{\nu>0}\ee^{-\beta(E_\nu-E_0)}\big)\Big]\;\longrightarrow\;E_0 .\label{eq:Egs}
+\end{equation}
+The same holds for any matrix element $\langle\chi|\ee^{-\beta H}|\psi\rangle$ with non-zero ground-state overlaps, which allows open paths at zero temperature.
+
+\subsection{Coherent-state path integral for a phonon}\label{sec:cohstates}
+
+For the phonons it is easiest to use coherent states $|\phi\rangle=\ee^{\phi b^\dagger}|0\rangle$, which satisfy $b|\phi\rangle=\phi|\phi\rangle$, $\langle\phi|\phi'\rangle=\ee^{\bar\phi\phi'}$ and
+\begin{equation}
+\int\frac{\dd\bar\phi\,\dd\phi}{\pi}\,\ee^{-\bar\phi\phi}\,|\phi\rangle\langle\phi|=\mathbb 1 .
+\end{equation}
+For a normal-ordered Hamiltonian $H(b^\dagger,b)$, $\langle\phi_{k+1}|\ee^{-\Delta\tau H}|\phi_k\rangle=\ee^{\bar\phi_{k+1}\phi_k-\Delta\tau H(\bar\phi_{k+1},\phi_k)}+O(\Delta\tau^2)$. Inserting $M$ resolutions into the trace (with $\phi_M=\phi_0$ for bosons) gives the exponent
+\begin{equation}
+\begin{gathered}
+\sum_k\left[-\bar\phi_{k+1}\phi_{k+1}+\bar\phi_{k+1}\phi_k-\Delta\tau H\right]=-\sum_k\Delta\tau\left[\bar\phi_{k+1}\frac{\phi_{k+1}-\phi_k}{\Delta\tau}+H\right]\\
+\to\;-\int_0^\beta\dd\tau\left[\bar\phi\,\partial_\tau\phi+H(\bar\phi,\phi)\right].
+\end{gathered}
+\end{equation}
+
+\subsection{Integrating out one driven oscillator}\label{sec:driven}
+
+Let one phonon mode couple linearly to a function $\rho(\tau)$ of the electron path (for example $\rho=\ee^{i\vq\cdot\vr(\tau)}$):
+\begin{equation}
+H=\omega\,b^\dagger b+M\rho\,b+M^*\rho^*\,b^\dagger,\qquad S[\bar\phi,\phi]=\int_0^\beta\dd\tau\left[\bar\phi(\partial_\tau+\omega)\phi+M\rho\,\phi+M^*\rho^*\bar\phi\right].
+\end{equation}
+
+\paragraph{Complete the square.} Write $A=\partial_\tau+\omega$, $j=M^*\rho^*$, $\bar\jmath=M\rho$. Then $\bar\phi A\phi+\bar\jmath\phi+\bar\phi j=(\bar\phi+\bar\jmath A^{-1})A(\phi+A^{-1}j)-\bar\jmath A^{-1}j$. Shifting the integration variables (the measure is invariant),
+\begin{equation}
+\int\mathcal D[\bar\phi,\phi]\,\ee^{-S}=Z_{\text{ph}}\exp\left[\iint\dd\tau\dd\sigma\;\bar\jmath(\tau)\,\mathcal G(\tau-\sigma)\,j(\sigma)\right],\qquad \mathcal G=A^{-1},
+\end{equation}
+where $Z_{\text{ph}}=(1-\ee^{-\beta\omega})^{-1}$ is the free-oscillator partition function.
+
+\paragraph{The Green function.} $\mathcal G$ solves $(\partial_\tau+\omega)\mathcal G(\tau)=\delta(\tau)$ with bosonic periodicity $\mathcal G(\tau+\beta)=\mathcal G(\tau)$. For $0<\tau<\beta$, $\mathcal G=C\ee^{-\omega\tau}$; periodicity gives $\mathcal G(\tau)=C\ee^{-\omega(\tau+\beta)}$ for $-\beta<\tau<0$. The delta function requires a unit jump at $\tau=0$: $C-C\ee^{-\beta\omega}=1$, so $C=1+n$ with $n=(\ee^{\beta\omega}-1)^{-1}$, and
+\begin{equation}
+\mathcal G(\tau)=\ee^{-\omega\tau}\left[(1+n)\theta(\tau)+n\,\theta(-\tau)\right],\qquad -\beta<\tau<\beta .
+\end{equation}
+
+\paragraph{Symmetrisation.} In a crystal the modes come in pairs $\pm\vq$ with $|M_{-\vq}|=|M_{\vq}|$ and $\rho_{-\vq}=\rho_{\vq}^*$. Adding the contributions of $\vq$ and $-\vq$ and relabelling $\tau\leftrightarrow\sigma$ in one of them,
+\begin{equation}
+\sum_{\vq}|M_{\vq}|^2\!\iint\rho_{\vq}(\tau)\mathcal G(\tau-\sigma)\rho^*_{\vq}(\sigma)
+=\frac12\sum_{\vq}|M_{\vq}|^2\!\iint\rho_{\vq}(\tau)\rho^*_{\vq}(\sigma)\left[\mathcal G(\tau-\sigma)+\mathcal G(\sigma-\tau)\right].
+\end{equation}
+
+\begin{keyresult}{Thermal phonon propagator}
+\begin{equation}
+D^{(\omega)}_\beta(u)\equiv\mathcal G(u)+\mathcal G(-u)=(n+1)\ee^{-\omega|u|}+n\,\ee^{\omega|u|}=\frac{\cosh\big(\omega(\beta/2-|u|)\big)}{\sinh(\omega\beta/2)},\qquad|u|\le\beta .\label{eq:Dbeta}
+\end{equation}
+Its Matsubara coefficients follow from $\mathcal G_n=\int_0^\beta\mathcal G\,\ee^{i\omega_n\tau}=1/(\omega-i\omega_n)$: $\tilde D_n=\frac1{\omega-i\omega_n}+\frac1{\omega+i\omega_n}=\frac{2\omega}{\omega_n^2+\omega^2}$. It satisfies $D_\beta(u)=D_\beta(\beta-u)$, $\int_0^\beta D_\beta^{(\omega)}=2/\omega$ and $D_\beta\to\ee^{-\omega|u|}$ as $\beta\to\infty$. We write $D_\beta\equiv D_\beta^{(1)}$.
+\end{keyresult}
+
+\subsection{The exact effective action}
+
+Doing this for every mode (they are independent) gives the exact effective action of the electron alone:
+\begin{keyresult}{Effective action after integrating out the phonons}
+\begin{equation}\label{eq:Seff}
+\begin{gathered}
+Z=Z_{\text{ph}}\oint\mathcal D\vr\;\ee^{-S_{\text{eff}}[\vr]},\\[3pt]
+S_{\text{eff}}[\vr]=S_{\text{kin}}[\vr]-\frac12\sum_{\vq,j}|M_{\vq j}|^2\int_0^\beta\!\!\dd\tau\int_0^\beta\!\!\dd\sigma\;D^{(\omega_{\vq j})}_\beta(\tau-\sigma)\;\ee^{i\vq\cdot[\vr(\tau)-\vr(\sigma)]}.
+\end{gathered}
+\end{equation}
+\end{keyresult}
+The interaction term is real (pairs $\pm\vq$ combine to a cosine) and enters with a minus sign: it is attractive. The phonon bath has become a retarded self-interaction (\cref{fig:retarded}). It is a special case of the Feynman--Vernon influence functional.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1.0cm]
+\draw[->,thick] (0,0) -- (10.6,0) node[right] {imaginary time $\tau$};
+\draw[->,thick] (0,-0.2) -- (0,3.5) node[left] {$x(\tau)$};
+% phonon lines join pairs of times on the path (drawn first, so the path stays on top)
+\foreach \a/\ya/\b/\yb/\o in {1.7/1.0/2.6/1.9/1.0, 2.6/1.9/4.4/2.2/0.8, 6.2/0.9/8.1/1.3/0.9, 4.4/2.2/7.2/1.8/0.55, 0.8/1.6/5.3/1.5/0.35, 3.5/1.3/9/1.6/0.25} {
+  \pgfmathsetmacro{\h}{0.30*(\b-\a)+0.35}
+  \draw[phonon,opacity=\o] (\a,\ya) .. controls +(0.15*\b-0.15*\a,\h) and +(0.15*\a-0.15*\b,\h) .. (\b,\yb);
+  \fill[amber!80!black,opacity=\o] (\a,\ya) circle (1.4pt) (\b,\yb) circle (1.4pt);}
+\draw[very thick,navy,smooth,tension=0.7] plot coordinates {(0,1.2) (0.8,1.6) (1.7,1.0) (2.6,1.9) (3.5,1.3) (4.4,2.2) (5.3,1.5) (6.2,0.9) (7.2,1.8) (8.1,1.3) (9,1.6) (10,1.2)};
+\draw[dashed,slate] (10,0) -- (10,1.2);
+\node[below] at (0,0) {$0$}; \node[below] at (10,0) {$\beta$};
+\node[align=center,amber!80!black] at (5,-0.75) {phonon lines $D_\beta(\tau-\sigma)$: weight decays as $\ee^{-\omega_0|\tau-\sigma|}$};
+\end{tikzpicture}
+\caption{After integrating out the phonons, each closed electron path interacts with itself at all pairs of imaginary times. The wavy lines are phonon propagators, drawn fainter for longer separations.}
+\label{fig:retarded}
+\end{figure}
+
+\subsection{Feynman's action for the Fr\"ohlich model}
+
+In polaron units $|M_{\vq}|^2=2\sqrt2\pi\alpha/Vq^2$ and $\sum_{\vq}\to V\int\dd^3q/(2\pi)^3$. The Fourier transform of $1/q^2$ is computed in spherical coordinates:
+\begin{equation}
+\int\dd^3q\,\frac{\ee^{i\vq\cdot\vr}}{q^2}=2\pi\int_0^\infty\dd q\int_{-1}^1\dd c\;\ee^{iqrc}=4\pi\int_0^\infty\dd q\,\frac{\sin qr}{qr}=\frac{2\pi^2}{r}.
+\end{equation}
+Therefore $\sum_{\vq}|M_{\vq}|^2\ee^{i\vq\cdot\vr}=\frac{2\sqrt2\pi\alpha}{(2\pi)^3}\frac{2\pi^2}{r}=\frac{\alpha}{\sqrt2\,r}$, and with $S_{\text{kin}}=\frac12\int\dot\vr^2$:
+\begin{keyresult}{Feynman's model action}
+\begin{equation}
+S[\vr]=\frac12\int_0^\beta\dd\tau\,\dot\vr^2-\frac{\alpha}{2\sqrt2}\int_0^\beta\!\!\dd\tau\int_0^\beta\!\!\dd\sigma\;\frac{D_\beta(\tau-\sigma)}{|\vr(\tau)-\vr(\sigma)|}.\label{eq:SFroh}
+\end{equation}
+\end{keyresult}
+The Coulomb kernel makes the action non-Gaussian, so the path integral cannot be done exactly. This is where the variational method enters.
+
+\subsection{A general self-interaction functional}
+
+For any model with a parabolic band and $\vk$-independent coupling, \cref{eq:Seff} has the form
+\begin{equation}
+S[\vr]=\frac12\int\dot\vr^2\dd\tau-\frac12\iint\dd\tau\dd\sigma\;\Phi\big(\vr(\tau)-\vr(\sigma),\tau-\sigma\big),\qquad
+\Phi(\vr,u)=\sum_{\vq,j}|M_{\vq j}|^2D^{(\omega_{\vq j})}_\beta(u)\,\ee^{i\vq\cdot\vr}.\label{eq:Phi}
+\end{equation}
+All model dependence is in $\Phi$. In $n$ dimensions the isotropic Fr\"ohlich coupling generalises to (Peeters and Devreese)
+\begin{equation}
+|M_{\vq}|^2=\frac{\Gamma\!\left(\frac{n-1}2\right)2^{n-3/2}\pi^{(n-1)/2}\,\alpha}{V\,q^{\,n-1}},\label{eq:Mn}
+\end{equation}
+which reduces to \cref{eq:Hfroh} for $n=3$ and makes the self-interaction diverge for $n=1$.
+
+\subsection{The Holstein model: lattice path integrals}\label{sec:holsteinPI}
+
+\paragraph{Discrete time.} Following De Raedt and Lagendijk, apply Trotter splitting with the hopping $H_{\text{kin}}=-J\sum c^\dagger_nc_m$ as one factor. For one electron on an infinite chain,
+\begin{equation}
+\langle r'|\ee^{-\Delta\tau H_{\text{kin}}}|r\rangle=\int_{-\pi}^{\pi}\frac{\dd k}{2\pi}\,\ee^{2J\Delta\tau\cos k}\,\ee^{ik(r'-r)}=I_{r'-r}(2J\Delta\tau),
+\end{equation}
+a modified Bessel function of order $r'-r$ (lattice units). Electron paths are now sequences of sites. The phonon integral is done as above, but the coupling is $g\,c^\dagger_nc_n$, so $\rho_n(\tau)=\delta_{r(\tau),n}$ and the retarded interaction acts only when the electron revisits a site:
+\begin{equation}
+Z=Z_{\text{ph}}\sum_{\{r_k\}}\prod_kI_{r_{k+1}-r_k}(2J\Delta\tau)\;\exp\left[\frac{g^2}{2}\Delta\tau^2\sum_{k,l}D_\beta(\tau_k-\tau_l)\,\delta_{r_k,r_l}\right].
+\end{equation}
+All weights are positive, which is why this representation underlies lattice Monte Carlo. A Gaussian trial action, however, cannot be defined on discrete paths, so Feynman's method does not apply directly.
+
+\paragraph{Continuous time in phase space.} Writing each Bessel function as its $k$-integral and letting $\Delta\tau\to0$ turns the sum into a phase-space path integral over a lattice momentum $k(\tau)$ and position $r(\tau)$:
+\begin{equation}
+Z=\mathcal C\oint\mathcal Dk\,\mathcal Dr\;\exp\left\{\int_0^\beta\dd\tau\left[ik\dot r-\epsilon(k)\right]+\frac{g^2}2\iint\dd\tau\dd\sigma\,D_\beta(\tau-\sigma)\,\delta_{r(\tau),r(\sigma)}\right\}.
+\end{equation}
+The Berry-phase term $\ee^{i\int k\dot r}$ makes this weight complex. Jensen's inequality, on which the variational method rests (\cref{sec:jensen}), needs a positive weight, so one must first integrate out $k(\tau)$; that integral is Gaussian only for a parabolic band.
+
+\paragraph{The parabolic-band approximation.} For $ka\ll1$, $\epsilon(k)\approx-2J+Ja^2k^2$, the $k$-integral gives the kinetic action $\frac{m_0}2\int\dot r^2$, and we let $r$ take continuous values while keeping the phonon momentum in the Brillouin zone. Writing $\delta_{\vr,\vr'}=\frac1N\sum_{\vq\in\text{BZ}}\ee^{i\vq\cdot(\vr-\vr')}$, in $n$ dimensions and polaron units:
+\begin{keyresult}{Parabolic-Holstein model action}
+\begin{equation}
+S_H[\vr]=\frac12\int_0^\beta\dd\tau\,\dot\vr^2-\frac{g^2}{2N}\sum_{\vq\in\text{BZ}}\iint\dd\tau\dd\sigma\;D_\beta(\tau-\sigma)\,\ee^{i\vq\cdot[\vr(\tau)-\vr(\sigma)]},\qquad g^2=\frac{2n\alpha_H}\gamma,\quad a=\sqrt{\frac\gamma2}.\label{eq:SHol}
+\end{equation}
+\end{keyresult}
+This is the form used in \cref{sec:holF}. It keeps the short range of the coupling but replaces the bounded cosine band by an unbounded parabola. \Cref{sec:lattice} shows how to avoid this approximation altogether, by working with the positive measure of the discrete-time representation directly in continuous time.
+
+\subsection{Coherent-state path integral for electrons}\label{sec:cspi}
+
+For many electrons or for general bands one uses Grassmann fields $\psi_{\vk}(\tau)$ for the electrons and complex fields $\phi_{\vq}(\tau)$ for the phonons. Repeating \cref{sec:cohstates} with antiperiodic boundary conditions for the fermions,
+\begin{equation}
+\begin{gathered}
+S=\int_0^\beta\dd\tau\Big[\sum_{\vk}\bar\psi_{\vk}(\partial_\tau+\epsilon_{\vk}-\mu)\psi_{\vk}\\
++\sum_{\vq}\bar\phi_{\vq}(\partial_\tau+\omega_{\vq})\phi_{\vq}+\sum_{\vq}M_{\vq}\,\varrho_{\vq}(\phi_{\vq}+\bar\phi_{-\vq})\Big],\\[3pt]
+\varrho_{\vq}=\sum_{\vk}\bar\psi_{\vk+\vq}\psi_{\vk}.
+\end{gathered}
+\end{equation}
+Integrating out $\phi$ exactly as in \cref{sec:driven} gives a retarded density--density interaction,
+\begin{equation}
+S_{\text{eff}}=\int\dd\tau\sum_{\vk}\bar\psi_{\vk}(\partial_\tau+\epsilon_{\vk}-\mu)\psi_{\vk}-\frac12\sum_{\vq}|M_{\vq}|^2\iint\dd\tau\dd\sigma\;\varrho_{\vq}(\tau)\,D^{(\omega_{\vq})}_\beta(\tau-\sigma)\,\varrho^*_{\vq}(\sigma),
+\end{equation}
+which for a single electron reproduces \cref{eq:Seff}.

@@ -1,0 +1,102 @@
+\section{Many electrons: worldlines and coherent states}\label{sec:many}
+
+Everything so far concerns one carrier. With several electrons the phonons mediate a retarded attraction between them, which can overcome their Coulomb repulsion and bind them (bipolarons), and at finite density they form a polaron liquid. There are two path-integral formulations: first-quantised \emph{worldlines}, natural for a few particles, and second-quantised \emph{coherent-state} functional integrals, natural at finite density.
+
+\subsection{Worldline path integrals for $N$ electrons}
+
+\paragraph{The $N$-particle trace.} For $N$ identical particles the trace runs over symmetrised (bosons) or antisymmetrised (fermions) states. In the position representation this gives a sum over permutations $P$ of the endpoints:
+\begin{equation}
+Z_N=\frac1{N!}\sum_P(\pm1)^{P}\int\prod_{i=1}^N\dd\vr_i\int_{\vr_i(0)=\vr_i}^{\vr_i(\beta)=\vr_{P(i)}}\prod_i\mathcal D\vr_i\;\ee^{-S[\{\vr_i\}]},
+\end{equation}
+with $+$ for bosons and $(-1)^P$ for fermions; the worldlines form closed loops whose winding encodes exchange (\cref{fig:worldlines}).
+
+\paragraph{Integrating out the phonons.} The coupling is to the total density, $\rho_{\vq}=\sum_i\ee^{i\vq\cdot\vr_i}$. Repeating \cref{sec:driven} with this $\rho_{\vq}$:
+\begin{keyresult}{$N$-electron effective action}
+\begin{equation}
+\begin{gathered}
+S[\{\vr_i\}]=\sum_i\frac12\int\dot\vr_i^2\dd\tau+\sum_{i<j}\int\dd\tau\,V_C\big(\vr_i(\tau)-\vr_j(\tau)\big)\\
+-\frac12\sum_{i,j}\sum_{\vq}|M_{\vq}|^2\iint\dd\tau\dd\sigma\,D_\beta(\tau-\sigma)\,\ee^{i\vq\cdot[\vr_i(\tau)-\vr_j(\sigma)]},
+\end{gathered}
+\end{equation}
+with $V_C=U/r$ the Coulomb repulsion screened by $\epsilon_\infty$. In polaron units $U=e^2/\epsilon_\infty r_0\hbar\omega_0=\sqrt2\,\alpha/(1-\eta)$, with $\eta=\epsilon_\infty/\epsilon_0$.
+\end{keyresult}
+The terms $i=j$ are the single-polaron self-interactions. The terms $i\neq j$ are a retarded attraction between \emph{different} worldlines: electron $i$ at time $\tau$ is attracted to where electron $j$ was at time $\sigma$, because it feels the lattice distortion $j$ left behind. Together with the instantaneous $V_C$ this is the bipolaron problem.
+
+\paragraph{When is the weight positive?} Jensen's inequality needs a positive measure. For distinguishable particles, for bosons, and for two electrons in a spin singlet (whose spatial wavefunction is symmetric), the permutation sum carries only plus signs and the variational method applies unchanged. For same-spin fermions the odd permutations enter with a minus sign: this is the fermion sign problem, and the Jensen bound is no longer guaranteed. Two practical routes are to neglect exchange (justified when the worldlines rarely wind around each other, i.e.\ when the thermal wavelength is short compared with the interparticle distance) and to work with the coherent-state formulation below.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+\draw[->,thick] (0,-0.3) -- (10.6,-0.3) node[right] {$\tau$};
+\draw[very thick,navy,smooth,tension=0.7] plot coordinates {(0,1.0) (1.2,1.4) (2.4,0.9) (3.6,1.5) (4.8,1.1) (6.0,1.6) (7.2,1.0) (8.4,1.4) (10,1.0)};
+\draw[very thick,brick,smooth,tension=0.7] plot coordinates {(0,3.0) (1.2,2.6) (2.4,3.2) (3.6,2.7) (4.8,3.3) (6.0,2.8) (7.2,3.2) (8.4,2.7) (10,3.0)};
+\node[navy,left] at (0,1.0) {$\vr_1(\tau)$};
+\node[brick,left] at (0,3.0) {$\vr_2(\tau)$};
+% phonon lines start and end on the worldlines (all points below are on the plotted curves)
+\draw[phonon] (1.2,1.4) to[bend left=40] (3.6,1.5);
+\draw[phonon] (6.0,2.8) to[bend right=40] (8.4,2.7);
+\draw[phonon] (2.4,0.9) -- (3.6,2.7);
+\draw[phonon] (6.0,1.6) -- (7.2,3.2);
+\fill[amber!80!black] (1.2,1.4) circle (1.6pt) (3.6,1.5) circle (1.6pt) (6.0,2.8) circle (1.6pt) (8.4,2.7) circle (1.6pt) (2.4,0.9) circle (1.6pt) (3.6,2.7) circle (1.6pt) (6.0,1.6) circle (1.6pt) (7.2,3.2) circle (1.6pt);
+\draw[densely dashed,slate] (4.8,1.1) -- (4.8,3.3);
+\fill[slate] (4.8,1.1) circle (1.4pt) (4.8,3.3) circle (1.4pt);
+\node[font=\footnotesize,text=slate,right=2pt] at (4.8,2.1) {$V_C$};
+\node[font=\footnotesize,align=center,text=amber!80!black] at (5.0,-1.0) {same-worldline lines: self-trapping;\quad cross lines: retarded attraction between electrons};
+\end{tikzpicture}
+\caption{Two electron worldlines in imaginary time. Phonon lines join times on the same worldline (polaron self-energy) and on different worldlines (phonon-mediated attraction); the dashed line is the instantaneous Coulomb repulsion.}
+\label{fig:worldlines}
+\end{figure}
+
+\subsection{The variational bipolaron}\label{sec:bipolaron}
+
+\paragraph{Trial action.} For a singlet pair, write $\vr_{1,2}=\mathbf R\pm\boldsymbol\rho/2$. Take a trial in which the centre of mass $\mathbf R$ (mass 2) carries Feynman's spring--mass model with parameters $(v,w)$, and the relative coordinate $\boldsymbol\rho$ (reduced mass $\frac12$) sits in a static harmonic well of frequency $\Omega$:
+\begin{equation}
+S_0=\int\dd\tau\left[\dot{\mathbf R}^2+\tfrac14\dot{\boldsymbol\rho}^2+\tfrac14\Omega^2\boldsymbol\rho^2\right]+\big(\text{Feynman retarded term for }\mathbf R\big).
+\end{equation}
+
+\paragraph{Gaussian averages.} The trial is Gaussian, so every average follows from the mean-square displacements. Per Cartesian component:
+\begin{itemize}
+\item centre of mass: $G_R(u)=\frac12\big[\frac{w^2}{v^2}u+\frac{v^2-w^2}{v^3}(1-\ee^{-vu})\big]$ (the Feynman form for mass 2);
+\item relative coordinate: $\avg{\rho^2}=1/\Omega$ and $\avg{\rho(u)\rho(0)}=\ee^{-\Omega u}/\Omega$;
+\item same electron: $\vr_1(\tau)-\vr_1(\sigma)=\Delta\mathbf R+\Delta\boldsymbol\rho/2$, so $G_s(u)=G_R(u)+\frac{1-\ee^{-\Omega u}}{2\Omega}$;
+\item different electrons: $\vr_1(\tau)-\vr_2(\sigma)=\Delta\mathbf R+[\boldsymbol\rho(\tau)+\boldsymbol\rho(\sigma)]/2$, so $G_c(u)=G_R(u)+\frac{1+\ee^{-\Omega u}}{2\Omega}$.
+\end{itemize}
+The cross displacement stays finite as $u\to0$ ($G_c(0)=1/\Omega$): two different electrons are never at the same point.
+
+\paragraph{The bound.} The centre-of-mass trial terms are those of \cref{eq:EF} (the mass cancels in the ratio $A_n/M\omega_n^2$). The relative well costs the ground-state kinetic energy $\frac34\Omega$. The Coulomb term is $U\avg{1/|\boldsymbol\rho|}=U\sqrt{2\Omega/\pi}$. Each of the four ordered pairs $(i,j)$ in the phonon term gives $\frac{\alpha}{\sqrt\pi}\int\ee^{-u}G_{ij}^{-1/2}$, exactly as for one polaron. Altogether, at $T=0$:
+\begin{keyresult}{Bipolaron variational bound}
+\begin{equation}
+E_{\text{bip}}\le\frac{3}{4v}(v-w)^2+\frac34\Omega+U\sqrt{\frac{2\Omega}{\pi}}-\frac{2\alpha}{\sqrt\pi}\int_0^\infty\dd u\,\ee^{-u}\left[\frac1{\sqrt{G_s(u)}}+\frac1{\sqrt{G_c(u)}}\right].
+\end{equation}
+\end{keyresult}
+The bipolaron is stable against dissociation if the minimum lies below twice the single-polaron energy. (Both sides are upper bounds, so this is a variational criterion, as usual in this literature.)
+
+\paragraph{Results.} \Cref{fig:bipolaron} shows the outcome. With no Coulomb screening penalty ($\eta=0$, i.e.\ $\epsilon_0\to\infty$) the bipolaron binds for $\alpha>6.98$, close to the value 6.8 obtained by Verbist, Peeters and Devreese with a richer trial~\cite{Verbist1991}. As $\eta$ grows the window shrinks; the critical $\eta_c(\alpha)$ rises with $\alpha$ and approaches about 0.06 at $\alpha=12$. Bipolarons therefore need both strong coupling and a large ionic contribution to screening ($\epsilon_0\gg\epsilon_\infty$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/bipolaron.pdf}
+\caption{Variational bipolaron in 3D. (a) Binding energy $E_{\text{bip}}-2E_{\text{pol}}$ against $\alpha$ for $\eta=0$ and 0.03. (b) Stability region in the $(\alpha,\eta)$ plane.}
+\label{fig:bipolaron}
+\end{figure}
+
+\subsection{Coherent-state functional integrals}\label{sec:cspimany}
+
+\paragraph{Action and phonon integration.} At finite density the coherent-state formulation of \cref{sec:cspi} is the natural one. Integrating out the phonons gives the retarded density--density interaction
+\begin{equation}
+\begin{gathered}
+S_{\text{eff}}=\int\dd\tau\sum_{\vk}\bar\psi_{\vk}(\partial_\tau+\epsilon_{\vk}-\mu)\psi_{\vk}\\
++\frac12\sum_{\vq}\iint\dd\tau\dd\sigma\,\varrho_{\vq}(\tau)\Big[V_C(q)\delta(\tau-\sigma)-|M_{\vq}|^2D_\beta(\tau-\sigma)\Big]\varrho^*_{\vq}(\sigma).
+\end{gathered}
+\end{equation}
+Exchange is now built into the Grassmann algebra; there is no sum over permutations.
+
+\paragraph{The phonon field as a Hubbard--Stratonovich field.} Reading \cref{sec:driven} backwards, the retarded attraction is the result of integrating out a Gaussian bosonic field, the phonon displacement itself. Keeping the phonons and integrating out the fermions instead gives an action for the lattice field $\phi$ alone, $S[\phi]=S_{\text{ph}}[\phi]-\Tr\ln\big[-G^{-1}_0+M\phi\big]$. Its saddle point is a static, self-consistent distortion: the many-body version of the Landau--Pekar self-trapped state. Gaussian fluctuations around it give the random-phase approximation for the phonon-mediated interaction.
+
+\paragraph{Variational principle for the electron Green function.} Choosing a quadratic trial action $\bar\psi\,G^{-1}\psi$ and evaluating $F_0+\beta^{-1}\avg{S-S_0}_0$ with Wick's theorem gives
+\begin{equation}
+\beta\Omega[G]=-\Tr\ln G^{-1}-\Tr\big[(G_0^{-1}-G^{-1})G\big]+V_{ijkl}\left(G_{ki}G_{lj}-G_{kj}G_{il}\right),
+\end{equation}
+whose stationary point is the Hartree--Fock self-energy with the retarded vertex $V$. Keeping the self-consistent second-order (one-phonon) diagram instead gives the Migdal--Eliashberg self-energy $\Sigma=g^2DG$, which plays for many electrons the role that $\Sigma_{\text{opt}}$ (\cref{eq:Sopt}) plays for one: a self-energy determined by a stationarity condition of a functional of $G$.
+
+\paragraph{The status of the bound.} Grassmann integrals are not integrals against a probability measure, so the steps above give a stationarity principle rather than a proven bound. A rigorous fermionic bound comes from the operator Gibbs--Bogoliubov inequality $F\le F_0+\avg{H-H_0}_{H_0}$, valid for any trial Hamiltonian $H_0$ by convexity of $\ln\Tr\ee^{A}$. It gives the same Hartree--Fock equations for instantaneous interactions. A retarded phonon-mediated vertex cannot be generated by a trial Hamiltonian of the electrons alone; one must keep the phonons in $H_0$ (for example a Lang--Firsov-transformed quadratic Hamiltonian). A rigorous many-polaron bound of Feynman's retarded kind is still an open problem.

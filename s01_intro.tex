@@ -1,0 +1,134 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{What a polaron is}
+
+An electron or hole placed in a polar or soft crystal displaces the ions around it. The displaced ions produce an electric field, or a change in local bonding, that acts back on the carrier. Carrier and distortion then move together as one quasiparticle, the \emph{polaron}, which is heavier than the bare band carrier and lower in energy.
+
+Two limits are useful (\cref{fig:largesmall}). When the distortion extends over many unit cells, the lattice can be treated as a continuous polarisable medium; this is the \emph{large} polaron of Fr\"ohlich's Hamiltonian. When the distortion is confined to about one site, the discreteness of the lattice matters; this is the \emph{small} polaron of Holstein's Hamiltonian. Many materials sit between these limits, which is why a method that works at all coupling strengths is valuable.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.78]
+\begin{scope}
+\foreach \i in {0,...,8} \foreach \j in {0,...,6} {
+  \pgfmathsetmacro{\rr}{sqrt((\i-4)^2+(\j-3)^2)}
+  \pgfmathsetmacro{\dx}{0.22*(\i-4)/(0.7+\rr)/(0.35+0.25*\rr)}
+  \pgfmathsetmacro{\dy}{0.22*(\j-3)/(0.7+\rr)/(0.35+0.25*\rr)}
+  \pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}
+  \ifnum\parity=0
+    \node[ion=navy!70,minimum size=3.4mm] at (\i-\dx,\j-\dy) {};
+  \else
+    \node[ion=amber!90,minimum size=4.6mm] at (\i+\dx,\j+\dy) {};
+  \fi}
+\begin{scope}[on background layer]
+\shade[inner color=brick!45,outer color=white] (4,3) circle (3.0);
+\end{scope}
+\node[electron,minimum size=4mm] at (4,3) {};
+\draw[densely dashed,brick!80] (4,3) circle (2.6);
+\draw[<->,thick,brick!85!black,shorten <=2.2mm] (4,3) -- node[above=1pt,sloped,font=\footnotesize,fill=white,fill opacity=0.85,text opacity=1,rounded corners=2pt,inner sep=1.5pt] {$R\gg a$} ++(-35:2.6);
+\node at (4,-1.0) {(a) large polaron (Fr\"ohlich): continuum};
+\end{scope}
+\begin{scope}[xshift=10.6cm]
+\foreach \i in {0,...,8} \foreach \j in {0,...,6} {
+  \pgfmathsetmacro{\s}{((\i==4)&&(\j==3))?0.75:1.0}
+  \node[ion=leaf!75,minimum size={4.6mm*\s}] at (\i,\j) {};}
+\begin{scope}[on background layer]
+\shade[inner color=brick!55,outer color=white] (4,3) circle (1.0);
+\end{scope}
+\foreach \a in {0,90,180,270} \draw[->,thick,black!70] ($(4,3)+(\a:0.85)$) -- ($(4,3)+(\a:0.42)$);
+\node[electron,minimum size=2.6mm] at (4,3) {};
+\node at (4,-1.0) {(b) small polaron (Holstein): one site};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) A large polaron: a slow electron polarises an ionic lattice over many unit cells; the cations (orange) are attracted and the anions (blue) repelled, with displacements exaggerated. The radius $R$ is many lattice constants $a$. (b) A small polaron: carrier and distortion are confined to one molecule or site.}
+\label{fig:largesmall}
+\end{figure}
+
+\subsection{Where Feynman's method sits}
+
+\Cref{fig:methods} places the main approaches on two axes: the range of coupling where they are reliable, and their cost. Perturbation theory and the Boltzmann equation are cheap but fail beyond weak coupling. Diagrammatic and path-integral Monte Carlo are numerically exact for model Hamiltonians, but expensive, and dynamical quantities need analytic continuation of noisy data. Feynman's variational approach (FVA) is non-perturbative, covers all couplings and temperatures, gives a rigorous bound on the free energy, and reduces everything to low-dimensional integrals. Its weakness, examined in detail below, is that dynamical spectra are less reliable than thermodynamics.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.33cm,y=1.05cm]
+\draw[->,thick] (0,0) -- (10.6,0);
+\node[below] at (5.3,-0.62) {coupling strength $\alpha$};
+\draw[->,thick] (0,0) -- (0,5.4) node[above] {computational cost};
+\foreach \x/\l in {0.4/0,3.2/1,6.2/6,9.6/$\gg6$} {\draw (\x,0.08)--(\x,-0.08); \node[below] at (\x,-0.08) {\l};}
+\node[card=navy,minimum width=4.4cm,minimum height=0.9cm] at (1.9,0.85) {perturbation theory,\\ Boltzmann transport};
+\node[card=amber,minimum width=5.2cm,minimum height=0.9cm] at (7.9,0.85) {strong-coupling (Landau--Pekar,\\ Lang--Firsov) expansions};
+\node[card=leaf,minimum width=13.2cm,minimum height=0.9cm,very thick] at (5.25,2.6) {\textbf{Feynman variational path integral}: all $\alpha$, all $T$, rigorous bound, seconds};
+\node[card=brick,minimum width=13.2cm,minimum height=0.9cm] at (5.25,4.35) {diagrammatic / path-integral Monte Carlo: numerically exact for models, expensive};
+\end{tikzpicture}
+\caption{Schematic map of polaron methods by the coupling range where they are reliable and by computational cost.}
+\label{fig:methods}
+\end{figure}
+
+\subsection{Scope}
+
+This paper is about the method, developed on two model systems. Fr\"ohlich's and Holstein's Hamiltonians are the simplest that contain the physics of large and small polarons, and we derive every result from them. The same machinery underlies applications to real materials, for example halide perovskites~\cite{Frost2017,MartinFrost2023}, organic semiconductors~\cite{Ordejon2017}, cubic semiconductors with anisotropic bands~\cite{Guster2021} and high-throughput screening~\cite{deMelo2023}; we mention these only as examples (\cref{sec:materials}).
+
+\subsection{A short history}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}L{1.9cm}L{5.4cm}L{7.6cm}@{}}
+\toprule
+Year & Authors & Contribution\\
+\midrule
+1933--1948 & Landau; Pekar; Landau \& Pekar~\cite{Landau1933} & self-trapped electron; strong-coupling energy and mass\\
+1950--1954 & Fr\"ohlich~\cite{Frohlich1954} & continuum Hamiltonian and the coupling constant $\alpha$\\
+1953 & Lee, Low \& Pines~\cite{LLP1953} & intermediate-coupling canonical transformation\\
+1955 & Feynman~\cite{Feynman1955} & variational path integral at zero temperature\\
+1956 & Marcus~\cite{Marcus1956} & activated electron-transfer rate\\
+1959 & Holstein~\cite{Holstein1959} & molecular-crystal (small-polaron) Hamiltonian and hopping\\
+1959 & Schultz~\cite{Schultz1959} & polaron mass and size from the Feynman model\\
+1959--1961 & \=Osaka~\cite{Osaka1959} & variational principle at finite temperature\\
+1961 & Toyozawa~\cite{Toyozawa1961} & momentum-dependent variational dressing on the lattice\\
+1962 & Feynman, Hellwarth, Iddings, Platzman~\cite{FHIP1962} & impedance and DC mobility (FHIP)\\
+1963 & Lang \& Firsov~\cite{LangFirsov1963} & small-polaron band from a canonical transformation\\
+1963 & Feynman \& Vernon~\cite{FeynmanVernon1963} & influence functionals\\
+1963 & Kadanoff~\cite{Kadanoff1963} & Boltzmann-equation mobility\\
+1965, 1972 & Feynman \& Hibbs; Feynman~\cite{FeynmanHibbs1965,FeynmanSM1972} & path-integral and statistical-mechanics textbooks, including the polaron\\
+1970--1971 & Thornber \& Feynman; Thornber~\cite{Thornber1970,Thornber1971} & finite fields; self-consistent memory function\\
+1972 & Devreese, De Sitter, Goovaerts~\cite{DSG1972} & optical absorption from the FHIP impedance (DSG)\\
+1972 & G\"otze \& W\"olfle~\cite{GotzeWolfle1972} & memory-function theory of conductivity\\
+1980--1984 & Adamowski, Gerlach, Leschke~\cite{Adamowski1980} & optimal general quadratic trial action\\
+1983--1985 & De Raedt \& Lagendijk~\cite{DeRaedt1983} & discrete path integral for lattice polarons\\
+1984 & Peeters \& Devreese~\cite{PeetersDevreese1984} & review of polaron mobility theory\\
+1984 & Silbey \& Harris~\cite{SilbeyHarris1984} & variational polaron transformation\\
+1986 & Feynman \& Kleinert~\cite{FeynmanKleinert1986} & variational effective classical potential\\
+1986--1987 & Peeters \& Devreese~\cite{Peeters1987} & Fr\"ohlich polaron in $n$ dimensions\\
+1987 & Leggett et al.~\cite{Leggett1987} & sojourns, blips and the spin--boson problem\\
+1989 & Tanimura \& Kubo~\cite{TanimuraKubo1989} & hierarchical equations of motion\\
+1991 & Verbist, Peeters, Devreese~\cite{Verbist1991} & Feynman-type variational bipolaron\\
+1998--2000 & Prokof'ev, Svistunov, Mishchenko et al.~\cite{Mishchenko2000} & diagrammatic Monte Carlo (DiagMC)\\
+1997--2007 & Kornilovitch~\cite{Kornilovitch1998} & continuous-time path-integral Monte Carlo for lattice polarons\\
+1999 & Bon\v ca, Trugman, Batisti\'c~\cite{Bonca1999} & variational exact diagonalisation for lattice polarons\\
+1999 & Hellwarth \& Biaggio~\cite{Hellwarth1999} & multimode polar lattices\\
+2008 & Cheng \& Silbey~\cite{ChengSilbey2008} & unified band--hopping theory from variational dressing\\
+2009 & Devreese \& Alexandrov; Kleinert~\cite{DevreeseAlexandrov2009,Kleinert2009} & review of Fr\"ohlich polarons; path-integral textbook\\
+2017 & Frost~\cite{Frost2017} & Feynman mobility for a real material (MAPbI$_3$)\\
+2019 & Mishchenko et al.~\cite{Mishchenko2019} & DiagMC mobility beyond the quasiparticle regime\\
+2023--2024 & Martin \& Frost~\cite{MartinFrost2023,MartinThesis} & explicit multimode and Holstein variational theories\\
+\end{tabular}
+\caption{Developments on which this review builds.}
+\label{tab:history}
+\end{table}
+
+\subsection{Organisation of this paper}
+
+The paper has five parts.
+\begin{itemize}
+\item \textbf{Part I} builds the Hamiltonians (\cref{sec:models}) and their imaginary-time path integrals, and integrates out the phonons (\cref{sec:pathint}).
+\item \textbf{Part II} is variational thermodynamics: the Feynman--Jensen inequality and the general Gaussian trial action (\cref{sec:jensen}), free energies, masses and radii (\cref{sec:free}), and improvements to the bound (\cref{sec:beyond}).
+\item \textbf{Part III} is dynamics: real-time path integrals and the influence functional, from which the memory function follows as a mean force (\cref{sec:realtime}); the same result from the Kubo formula, with mobilities and spectra (\cref{sec:response}); and self-consistent dynamics and finite fields (\cref{sec:dynamics}).
+\item \textbf{Part IV} treats the Holstein model on the lattice with jump-process path integrals, from the variational bound to the real-time response (\cref{sec:lattice}), small-polaron hopping from the lattice influence functional, tested against the hierarchical equations of motion (\cref{sec:blips}), a sampling-free variational theory of the conductivity at all couplings (\cref{sec:latcond}), and its extension to Peierls (off-diagonal) coupling (\cref{sec:peierls}).
+\item \textbf{Part V} extends the method to many electrons (\cref{sec:many}) and to transport beyond the Maxwell--Boltzmann restrictions of Thornber and Feynman (\cref{sec:beyondMB}), and then recasts it in the language of probability theory, relative entropy and machine learning, which frames the question of what lies beyond Jensen's inequality (\cref{sec:prob}).
+\end{itemize}
+\Cref{sec:outlook} discusses applications and open problems. Unless stated otherwise, every figure was computed for this work with the code described in \cref{app:code}.
+
+\paragraph{Units and conventions.}
+Unless stated otherwise we use \emph{polaron units} $\hbar=m_0=\omega_0=1$, where $m_0$ is the band mass and $\omega_0$ the phonon frequency. Energies are then in $\hbar\omega_0$, lengths in $r_0=\sqrt{\hbar/m_0\omega_0}$, times in $1/\omega_0$, temperatures in $\hbar\omega_0/k_B$ and mobilities in $e/m_0\omega_0$. The inverse temperature is $\beta=\hbar\omega_0/k_BT$. Imaginary time is $\tau\in[0,\beta]$ and real time is $t$, with $\tau=it$. Bosonic Matsubara frequencies are $\omega_n=2\pi n/\beta$. Electrostatics in \cref{sec:models} uses Gaussian units; SI forms of coupling constants are also given. For optical response we use $E(t)\propto\ee^{-i\Omega t}$.

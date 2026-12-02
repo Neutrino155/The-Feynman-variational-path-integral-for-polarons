@@ -1,0 +1,72 @@
+\section{Many polarons and transport beyond Maxwell--Boltzmann}\label{sec:beyondMB}
+
+The FHIP and Thornber--Feynman theories describe one carrier in equilibrium phonons, with a Gaussian (drifted-Maxwellian) velocity distribution. This section removes these restrictions in turn: many carriers with Fermi statistics and screening, finite fields with energy balance and hot phonons, and distributions that are not Gaussian.
+
+\subsection{The many-polaron memory function}
+
+\paragraph{The force on $N$ electrons.} With $\rho_{\vq}=\sum_i\ee^{i\vq\cdot\vr_i}$, the total force along $x$ is $F=-\sum_i\partial_{x_i}H_{\text{int}}=-i\sum_{\vq}q_x\big(M_{\vq}b_{\vq}\rho_{\vq}-\text{h.c.}\big)$, and the diamagnetic weight is $N\chi_0=N/m_0$.
+
+\paragraph{Factorisation.} As in \cref{sec:response}, with free phonons and the electrons in some reference state,
+\begin{equation}
+\avg{F(t)F(0)}=\sum_{\vq}|M_{\vq}|^2q_x^2\,D(t)\,S_{ee}(\vq,t),\qquad S_{ee}(\vq,t)=\avg{\rho_{\vq}(t)\rho_{\vq}^\dagger(0)} .
+\end{equation}
+For one electron $S_{ee}=\ee^{-q^2G(t)/2}$, which recovers FHIP. For many electrons the electron gas enters only through its dynamic structure factor. The memory function per carrier is \cref{eq:SigmaFHIP} with $\chi_0\to N\chi_0$, and at $\Omega=0$
+\begin{equation}
+\frac1{\mu_{\text{DC}}}=\frac{\beta}{2N}\sum_{\vq}|M_{\vq}|^2q_x^2\Big[(n_B+1)\,S_{ee}(\vq,-\omega_0)+n_B\,S_{ee}(\vq,\omega_0)\Big],
+\end{equation}
+where $S_{ee}(\vq,\omega)=\int\dd t\,\ee^{i\omega t}S_{ee}(\vq,t)$. The two terms are phonon emission (the electron gas loses $\omega_0$) and absorption.
+
+\paragraph{The free electron gas.} For free electrons with Fermi--Dirac occupation $f$ (spin degeneracy 2),
+\begin{equation}
+\frac{S_{ee}(\vq,\omega)}V=2\int\!\frac{\dd^3k}{(2\pi)^3}\,2\pi\,f_{\vk}\big(1-f_{\vk+\vq}\big)\,\delta\big(\omega-\vq\cdot\vk-\tfrac{q^2}2\big).
+\end{equation}
+The delta function fixes $k_\parallel=(\omega-q^2/2)/q$. Writing the transverse integral in terms of $x=\epsilon_{\vk}$ and using $f(x)[1-f(x+\omega)]=[f(x)-f(x+\omega)]/(1-\ee^{-\beta\omega})$,
+\begin{keyresult}{Dynamic structure factor of the free electron gas}
+\begin{equation}
+\frac{S_{ee}(q,\omega)}V=\frac{1}{\pi q}\,\frac{\mathcal F(\epsilon_\parallel)-\mathcal F(\epsilon_\parallel+\omega)}{1-\ee^{-\beta\omega}},
+\end{equation}
+with
+\begin{equation}
+\epsilon_\parallel=\frac{(\omega-q^2/2)^2}{2q^2},\qquad\mathcal F(y)=\frac1\beta\ln\!\big(1+\ee^{-\beta(y-\mu)}\big).
+\end{equation}
+\end{keyresult}
+In the dilute limit $\mathcal F(y)\approx\beta^{-1}\ee^{-\beta(y-\mu)}$ and the Pauli factor $1-f\to1$; the mobility then reduces exactly to the single-polaron FHIP result with the free trial ($v=w$), $\mu=\frac{3\sqrt\pi}{2\alpha}\sinh(\beta/2)/[\beta^{3/2}K_1(\beta/2)]$. Our numerics reproduce this to all printed digits at $n=10^{-6}r_0^{-3}$.
+
+\paragraph{Screening.} The carriers screen the electron--phonon coupling. In the random-phase approximation $M_{\vq}\to M_{\vq}/\epsilon(\vq,\omega_0)$ with $\epsilon=1+v(q)\chi_{ee}(q,\omega_0)$ and $v(q)=4\pi U/q^2$, $U=\sqrt2\alpha/(1-\eta)$. In the Thomas--Fermi limit $\epsilon=1+q_{TF}^2/q^2$ with $q_{TF}^2=4\pi U\,\partial n/\partial\mu$.
+
+\paragraph{Results.} \Cref{fig:manypol} shows the weak-coupling mobility ($\alpha=0.1$) against density. Nothing changes until the Fermi energy exceeds the phonon energy (near $n\approx0.1r_0^{-3}$), even though the gas becomes degenerate much earlier at low temperature (dotted lines): only states within $\hbar\omega_0$ of the Fermi level can emit or absorb a phonon, and Pauli blocking removes the rest. At higher density the mobility rises because blocking suppresses scattering; screening adds a smaller further increase. At strong coupling the free-gas $S_{ee}$ should be replaced by that of a gas of dressed polarons (for instance FHIP-dressed particles with RPA interactions, as in the many-polaron theory of Tempere and Devreese).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/manypolaron.pdf}
+\caption{Weak-coupling ($\alpha=0.1$) many-polaron mobility relative to its dilute limit, from the memory function with the finite-temperature Lindhard structure factor. (a) Pauli blocking only. (b) With Thomas--Fermi screening ($\eta=0.3$). Dotted lines: onset of degeneracy, $n\lambda_T^3=2$.}
+\label{fig:manypol}
+\end{figure}
+
+\subsection{Finite fields: force and energy balance, hot phonons}
+
+\paragraph{Rates with a Doppler shift.} In a steady state with drift $\mathbf V$ and electron temperature $T_e$, take the electron distribution to be a displaced Fermi--Dirac function, $f_{\mathbf V}(\vk)=f_0(\vk-\mathbf V;T_e)$. A transition $\vk\to\vk+\vq$ changes the lab-frame energy by $\Delta=\vq\cdot(\vk-\mathbf V)+q^2/2+\vq\cdot\mathbf V$, so the structure factor of the drifting gas is that of the gas at rest shifted by the Doppler term: $S_{\mathbf V}(\vq,\omega)=S_0(\vq,\omega-\vq\cdot\mathbf V;T_e)$.
+
+\paragraph{Momentum and energy transfer.} Each transition with emission (absorption) of a phonon transfers momentum $\vq$ to the electrons and energy $\omega_0$ to (from) the lattice. To second order in the coupling,
+\begin{keyresult}{Generalised force and energy balance}
+\begin{gather}
+\frac{\mathbf F}{N}=\frac1N\sum_{\vq}\vq\,|M_{\vq}|^2\Big[(n_{\vq}+1)S_{\mathbf V}(\vq,-\omega_0)+n_{\vq}S_{\mathbf V}(\vq,\omega_0)\Big],\\
+\frac PN=\frac1N\sum_{\vq}\omega_0|M_{\vq}|^2\Big[(n_{\vq}+1)S_{\mathbf V}(\vq,-\omega_0)-n_{\vq}S_{\mathbf V}(\vq,\omega_0)\Big],\nonumber
+\end{gather}
+with the steady-state conditions $eE=-F_x/N$ (force balance) and $eEV=P/N$ (energy balance), which fix $V$ and $T_e$ at given $E$.
+\end{keyresult}
+At $\mathbf V=0$ and $T_e=T$ both vanish by detailed balance, $S_0(\vq,-\omega_0)=\ee^{-\beta\omega_0}S_0(\vq,\omega_0)$ and $n_B+1=\ee^{\beta\omega_0}n_B$. For one non-degenerate carrier and $T_e=T$ the force reduces to the Thornber--Feynman result \cref{eq:tfgen} (with the free-particle $S_{ee}$); with the trial correlation $\ee^{-q^2G/2}$ in place of the free one it becomes \cref{eq:meanforce}. The energy-balance condition is the ingredient missing from the lattice-temperature treatment of \cref{sec:tf}: it lets the carriers heat up, and with Fermi statistics it includes Pauli blocking of the hot carriers.
+
+\paragraph{Hot phonons.} The influence functional stays exact for any Gaussian phonon state, so a non-equilibrium occupation $n_{\vq}(t)$ can replace $n_B$ in $D(t)$. Its balance equation follows from the same rates,
+\begin{equation}
+\frac{\dd n_{\vq}}{\dd t}=\frac{|M_{\vq}|^2}{V}\Big[(n_{\vq}+1)S_{\mathbf V}(\vq,-\omega_0)-n_{\vq}S_{\mathbf V}(\vq,\omega_0)\Big]-\frac{n_{\vq}-n_B}{\tau_{\text{ph}}},
+\end{equation}
+with $\tau_{\text{ph}}$ the anharmonic decay time of the optical phonons. Hot phonons reduce energy relaxation (the bottleneck seen in ultrafast experiments on polar semiconductors).
+
+\subsection{Distributions that are not Gaussian}
+
+A Gaussian trial or a displaced Fermi--Dirac function describes the carriers by a few parameters. To go further, keep the full dependence on the difference coordinate $\boldsymbol\xi$ in the influence functional \cref{eq:FV} instead of expanding it. Fourier transforming the reduced density matrix in $\boldsymbol\xi$ at the final time gives the Wigner function $W(\mathbf X,\mathbf p,t)$, and the influence functional generates a collision operator acting on it. In the Markov limit this is a quantum Boltzmann equation with Pauli factors at finite density. Without the Markov limit it is a Levinson-type equation with collisional broadening and the intracollisional field effect. (Sels and Brosens derived a Wigner--Boltzmann equation along these lines; the general framework at finite density is the Kadanoff--Baym equations with a self-consistent polaron self-energy.) These descriptions capture streaming and runaway distributions in strong fields, which no Gaussian closure can.
+
+\subsection{Many hopping carriers on a lattice: exclusion processes}
+
+At finite density on the lattice, spinless carriers cannot hop onto occupied sites. In the hopping regime the NIBA master equation then becomes the symmetric simple exclusion process: each carrier hops to each empty neighbour at rate $W$. Two results follow directly. The collective diffusion constant is unchanged, $D=Wa^2$, because in the symmetric process the density obeys the same linear equation as for independent walkers. The compressibility is that of lattice fermions, $\partial n/\partial\mu=n(1-n)/k_BT$ per site. The Einstein relation $\sigma=e^2D\,\partial n/\partial\mu$ then gives a mobility per carrier $\mu=\sigma/ne=ea^2W(1-n)/k_BT$, reduced by the blocking factor $1-n$, while the tracer (single-particle) diffusion is suppressed much more strongly in 1D (sub-diffusive). This is the lattice counterpart of Pauli blocking in \cref{sec:beyondMB}, and connects the hopping problem to the probability theory of interacting particle systems.

@@ -1,0 +1,182 @@
+\section{A variational theory of the lattice-polaron conductivity}\label{sec:latcond}
+
+The preceding sections give the lattice polaron's free energy rigorously, its band structure through the effective mass, and its transport in two limits: band motion from the memory function and hopping from the influence functional. This section joins them into a single theory of the conductivity of the Holstein model, valid from weak to strong coupling, built from three ingredients of this paper and nothing else: the Feynman--Jensen bound (on path space and in its Gibbs--Bogoliubov operator form), the exact fluctuation--dissipation identities of \cref{sec:FDT}, and Thornber's self-consistent closure. No sampling is involved. We test it against exact imaginary-time data from continuous-time path sampling of the jump process, used only as an external benchmark.
+
+\subsection{The lattice force and Thornber's closure on the lattice}
+
+\paragraph{The force.} For the tight-binding Holstein model $[H_{\text{kin}},j]=0$, so the force in the memory function is $F=i[H_{\text{int}},j]$. With $j=iJ\sum_m(c^\dagger_{m+1}c_m-\text{h.c.})$, $H_{\text{int}}=g\sum_mn_mu_m$ and $u_m=b_m+b_m^\dagger$,
+\begin{equation}
+F=gJ\sum_mK_m\,(u_m-u_{m+1}),\qquad K_m=c^\dagger_{m+1}c_m+c^\dagger_mc_{m+1} ,
+\end{equation}
+a bond operator multiplied by the difference of neighbouring displacements. With free phonons, $\avg{(u_m-u_{m+1})(t)(u_{m'}-u_{m'+1})}=D(t)\,c_{m-m'}$ with $c_0=2$, $c_{\pm1}=-1$.
+
+\paragraph{The bond correlation.} The electron hops across bond $m'$ at time 0 and across bond $m$ at time $t$. Summing the four hop configurations and Fourier transforming, the correlation is the electron's displacement characteristic function $\varphi(q,t)$ weighted by $(2-2\cos q)(2+2\cos q)=4\sin^2q$.
+
+\paragraph{The closure.} Thornber's continuum closure is Gaussian, $\varphi=\ee^{-q^2G/2}$. Its lattice counterpart is the characteristic function of a continuous-time walk with the same mean-square displacement,
+\begin{equation}
+\varphi(q,t)=\exp\big[-(1-\cos q)\,W(it)\big],
+\end{equation}
+exact for the renormalised walk of \cref{sec:T1}. The $q$-integral is then a Bessel function:
+\begin{equation}
+\avg{F(t)F(0)}=g^2\avg{v^2}D(t)\,\frac{4\,\ee^{-W(it)}I_1\big(W(it)\big)}{W(it)},\label{eq:latC}
+\end{equation}
+the lattice analogue of $S(t)\propto D(t)G(t)^{-3/2}$. Both $W(it)$ (by \cref{eq:FDTreal}) and $\avg{v^2}=\pi^{-1}\int_0^\infty\Omega\coth(\beta\Omega/2)\Rea\sigma\,\dd\Omega$ are exact functionals of $\sigma$, so $\sigma\to(W,\avg{v^2})\to\Sigma\to\sigma$ closes.
+
+\subsection{Dressing and two channels}
+
+\paragraph{Variational dressing.} At strong coupling the electron carries its distortion, and factorising with free phonons fails. We therefore apply the closure in a dressed frame, $U=\exp[f\sum_mn_m(b^\dagger_m-b_m)]$, in which
+\begin{equation}
+\begin{gathered}
+\tilde H=\sum_mb_m^\dagger b_m+(g-f)\sum_mn_mu_m+(f^2-2gf)\sum_mn_m\\
+-J\sum_m\big(c^\dagger_{m+1}c_m\,X^\dagger_{m+1}X_m+\text{h.c.}\big),\qquad X_m=\ee^{-f(b^\dagger_m-b_m)} .
+\end{gathered}
+\end{equation}
+The Gibbs--Bogoliubov form of the Feynman--Jensen inequality, with a trial of free phonons and a band of hopping $\tilde J=J\ee^{-f^2(2n_B+1)}$, gives
+\begin{equation}
+F\le-\beta^{-1}\ln I_0(2\beta\tilde J)+f^2-2gf ,
+\end{equation}
+minimised over $f$. The optimum moves continuously from $f/g\approx0.3$ at weak coupling to Lang--Firsov dressing, $f=g$, at strong coupling; $f=0$ recovers the undressed closure.
+
+\paragraph{Two channels.} The bond phonon factor splits exactly,
+\begin{equation}
+\avg{X^\dagger_{m+1}X_m(t)\,X^\dagger_mX_{m+1}(0)}=\ee^{-\Phi(t)},\qquad\Phi(t)=2f^2\big[(2n_B+1)(1-\cos\omega_0t)+i\sin\omega_0t\big],
+\end{equation}
+into a zero-phonon part $\ee^{-\Phi(\infty)}$ and a phonon-assisted part. The zero-phonon part is \emph{coherent} band transport in $\tilde J$, scattered by the residual coupling $g-f$ through \cref{eq:latC}. Following Holstein, every incoherent hop also randomises the band phase, which adds the incoherent hop rate $2W$ to the coherent memory function. The phonon-assisted part is \emph{incoherent} hopping, whose current correlation follows from the return amplitude of the walk closure, $\int\frac{\dd q}{2\pi}\varphi=\ee^{-W}I_0(W)$:
+\begin{equation}
+S_{\text{inc}}(t)=2J^2\,\ee^{-W(it)}I_0\big(W(it)\big)\Big[\ee^{-\Phi(t)}-\ee^{-\Phi(\infty)}\Big],\qquad\Rea\sigma=\Rea\sigma_{\text{coh}}+\frac{1-\ee^{-\beta\Omega}}{2\Omega}\tilde S_{\text{inc}}(\Omega).
+\end{equation}
+For a localised polaron ($W\to0$) the incoherent DC mobility is exactly $\beta W_{\text{NIBA}}$ of \cref{sec:blips}. $W(it)$ is computed from the total $\sigma$, so both channels are self-consistent together (\cref{fig:closureschem}).
+
+\paragraph{The f-sum weight from the memory walk.} The dressed trial is static and misses the kinetic energy of virtual excursions. A trial measure with memory does not. At temperature $T$ the memory walk of \cref{sec:memwalk} is optimised on loops in imaginary time: starting its hidden state from the stationary distribution $\pi$, the loop weight is $Z_Q=\int\frac{\dd q}{2\pi}\pi^{\mathsf T}\ee^{\beta\mathsf M(q)}\mathbf 1$, and every term of the bound (jump counts, occupation times, returns within the loop) is a derivative of $\ln Z_Q$ or a product of $3\times3$ matrix exponentials. By the Hellmann--Feynman theorem the variational f-sum weight is the loop jump rate, $\chi_0=-J\partial F/\partial J=\E_{\hat Q}[N]/\beta$. It is within 0.1\% of the exact value at $\alpha_H=0.25$ and within 2--5\% at $\alpha_H=2$, where the renormalised walk misses 43\% at $k_BT=0.5\hbar\omega_0$. The incoherent channel's weight is fixed so that the total f-sum equals this $\chi_0$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={card=#1,minimum width=3.2cm,minimum height=1.05cm,font=\small}]
+\node[box=slate] (gb) at (-4.6,2.2) {Gibbs--Bogoliubov dressing\\$f$, $\tilde J$ (both channels)};
+\node[box=leaf] (W) at (0,2.2) {$W(it)$, $\avg{v^2}$\\exact identities};
+\node[box=slate] (mw) at (4.6,2.2) {memory walk on loops\\f-sum weight $\chi_0$};
+\node[box=navy] (coh) at (-2.8,0) {coherent channel\\band $\tilde J$, residual $g-f$};
+\node[box=amber] (inc) at (2.8,0) {incoherent channel\\$\ee^{-\Phi(t)}-\ee^{-\Phi(\infty)}$};
+\node[box=brick] (sig) at (0,-2.2) {conductivity $\sigma(\Omega)$};
+\draw[->,thick] (gb.south) -- (coh.north west);
+\draw[->,thick] (mw.south) -- (inc.north east);
+\draw[->,thick] (W.south) -- node[left,font=\footnotesize] {closure} (coh.north east);
+\draw[->,thick] (W.south) -- node[right,font=\footnotesize] {return amplitude} (inc.north west);
+\draw[->,thick,dashed,brick] (inc.west) -- node[above,font=\footnotesize] {dephasing} (coh.east);
+\draw[->,thick] (coh.south) -- (sig.north west);
+\draw[->,thick] (inc.south) -- (sig.north east);
+\draw[->,thick,leaf!70!black] (sig.west) -- (-7.2,-2.2) -- node[left,font=\footnotesize] {FDT} (-7.2,3.3) -- (0,3.3) -- (W.north);
+\end{tikzpicture}
+\caption{Structure of the variational conductivity theory. Two variational inputs (grey) fix the dressing and the f-sum weight; the coherent and incoherent channels are closed self-consistently through the exact fluctuation--dissipation identities (green).}
+\label{fig:closureschem}
+\end{figure}
+
+\subsection{Results}
+
+\paragraph{Benchmark.} \Cref{fig:closureW} compares the imaginary-time displacement implied by the self-consistent $\sigma$ with exact path sampling of the jump process, a comparison that requires no analytic continuation. Over $\alpha_H=0.25$--2 and $k_BT=0.5$--$2\hbar\omega_0$ the maximum deviation is 0.6--2.5\% at weak coupling, 2--13\% at intermediate coupling and 3--9\% at strong coupling (numbers in \cref{fig:closureW}). The largest error is at the band-to-hopping crossover at the lowest temperature, where neither channel dominates. Each point takes a few seconds.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/coplot_W.pdf}
+\caption{Imaginary-time mean-square displacement of the 1D Holstein polaron ($\gamma=1$) from the variational conductivity theory (lines) and from exact path sampling (stars), for three couplings (rows) and three temperatures (columns). Numbers: maximum relative deviation.}
+\label{fig:closureW}
+\end{figure}
+
+\paragraph{Mobility and spectra.} The mobility (\cref{fig:mobmap}a) falls with temperature at weak coupling (band transport, coherent channel), is nearly temperature independent at intermediate coupling, and at strong coupling is carried entirely by the incoherent channel, with a maximum near $k_BT\approx\hbar\omega_0$, the hopping regime. The optical conductivity (\cref{fig:mobmap}b) evolves from a Drude peak to the multi-phonon band of the small polaron; the comb of lines at multiples of $\omega_0$ reflects the dispersionless Einstein mode.
+
+
+
+\subsection{Mobility and conductivity across regimes}
+
+With the method validated, we computed the conductivity on a grid of eight couplings, $\alpha_H=0.1$--3, and eight temperatures, $k_BT=0.25$--$3\hbar\omega_0$, at $\gamma=1$, with spectra up to $\Omega=30\omega_0$. Each point (memory-walk optimisation plus self-consistent closure) takes about five seconds. The exact benchmarks cover $k_BT\ge0.5\hbar\omega_0$, so the lowest temperatures are predictions.
+
+\paragraph{Mobility.} \Cref{fig:mobmap} shows three regimes. At weak coupling transport is coherent band motion, and the mobility falls steeply with temperature, as $T^{-2.1}$ at $\alpha_H=0.1$ and $T^{-1.7}$ at $\alpha_H=0.25$ above $k_BT\approx\hbar\omega_0$, as phonon absorption and emission grow. At strong coupling transport is incoherent hopping over most of the range, and the mobility rises with temperature to a maximum near $k_BT\approx\hbar\omega_0$--$1.4\hbar\omega_0$ before falling. At the lowest temperatures the coherent channel re-emerges: the narrow polaron band carries the current once incoherent hops freeze out, giving a minimum of the mobility near $k_BT\approx0.35\hbar\omega_0$ for $\alpha_H\ge1.5$, which is Holstein's band-to-hopping crossover. The red line in \cref{fig:mobmap}(c), where coherent and incoherent channels contribute equally, traces this crossover across the coupling--temperature plane.
+
+\paragraph{Limits.} \Cref{fig:limits} places the variational mobility between its two limiting theories. At weak coupling it lies close to the memory function of the renormalised walk, which it improves by self-consistency. At strong coupling it approaches small-polaron hopping (the NIBA rate of \cref{sec:blips}) at intermediate temperature. At low temperature it rises above the hopping limit as the coherent polaron band takes over, and at high temperature it falls below the plain memory function.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/coplot_limits.pdf}
+\caption{Variational mobility of the 1D Holstein model ($\gamma=1$) compared with its weak-coupling limit (memory function of the renormalised walk) and its strong-coupling limit (small-polaron hopping, NIBA, with Gaussian broadening $0.1\omega_0$).}
+\label{fig:limits}
+\end{figure}
+
+\paragraph{Retarded dressing.} The Gibbs--Bogoliubov dressing jumps discontinuously from partial ($f/g\approx0.3$--0.45) to full ($f/g\approx1$) dressing along a line in the $(\alpha_H,T)$ plane, because the variational free energy as a function of $f$ has two local minima that exchange stability. The jump leaves kinks in $\mu(T)$ and is an artefact: a moving carrier is only partly dressed because its distortion lags behind it. Linear coupling gives an exact identity for the lag. The imaginary-time equation of motion $(\partial_\tau^2-\omega_0^2)u_m=2\omega_0g\,n_m$ implies
+\begin{equation}
+\langle u_mn_m\rangle=-g\int_0^\beta D_\beta(\tau)\,\langle n_m(\tau)n_m(0)\rangle\,d\tau ,
+\end{equation}
+so the mean displacement at the carrier's own site, in units of the full Lang--Firsov displacement $-2g/\omega_0$, is
+\begin{equation}
+\frac fg=\int_0^{\beta/2}D_\beta(u)\,p(u)\,du ,
+\end{equation}
+with $p(u)$ the imaginary-time return probability. This integral is exactly the attraction term of the worldline bound, $\E_Q[\mathcal S]=\beta g^2\int_0^{\beta/2}D_\beta p$. The optimal memory walk therefore supplies a retarded dressing $f_{\rm ret}=\E_Q[\mathcal S]/(\beta g)$ with no further optimisation. It equals $g$ for a localised carrier and decreases when the carrier escapes faster than $1/\omega_0$. Where two optima of the memory walk exchange, it steps by at most 0.07; we take, at each temperature, the optimum with the lower variational free energy, found by sweeping the temperature in both directions. At high temperature the displacement correlation becomes classical and static, so $f_{\rm ret}\to g$.
+
+Figure~\ref{fig:ret} compares the two dressings over the full grid. The retarded dressing rises smoothly at $\alpha_H\le0.75$, for example from 0.56 to 0.97 at $\alpha_H=0.5$ between $k_BT=0.25$ and $3\hbar\omega_0$. Small steps remain at $\alpha_H=1$ (0.79 to 0.72 near $k_BT=0.3$) and $\alpha_H=1.5$ (0.92 to 0.87 near $k_BT=0.65$), against jumps of up to 0.7 for the static dressing, and the mobility curves are nearly smooth. Holstein's crossover survives: at $\alpha_H=3$ the mobility still has its minimum near $k_BT=0.35\hbar\omega_0$ and its hopping maximum near $1$--$1.4\hbar\omega_0$. Against exact path sampling (Table~\ref{tab:ret}) the retarded dressing removes the large errors at the crossover. The worst deviation over the nine benchmark points falls from 12.6\% to 5.4\%. The price is a few per cent at weak coupling and high temperature, where the equal-time displacement over-dresses a fast carrier.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\textwidth]{figs/figs_ret.pdf}
+\caption{1D mobility (a) and dressing fraction (b) with the retarded dressing from the memory walk (solid) and the static Gibbs--Bogoliubov dressing (dashed), $\gamma=1$.}\label{fig:ret}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Maximum relative deviation of the imaginary-time displacement $W(\tau)$ from exact path sampling, with static (GB) and retarded dressing.}\label{tab:ret}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & \multicolumn{2}{c}{$k_BT=0.5$} & \multicolumn{2}{c}{$k_BT=1$} & \multicolumn{2}{c}{$k_BT=2$}\\
+$\alpha_H$ & GB & retarded & GB & retarded & GB & retarded\\\midrule
+0.25 & 2.5\% & 2.4\% & 1.1\% & 4.5\% & 0.6\% & 1.8\%\\
+1 & 12.6\% & 2.9\% & 6.4\% & 1.7\% & 2.0\% & 1.1\%\\
+2 & 8.6\% & 5.4\% & 9.4\% & 4.9\% & 3.2\% & 2.2\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/closure_mobility_map.pdf}
+\caption{DC mobility of the 1D Holstein model ($\gamma=1$) from the variational conductivity theory. (a) Against temperature for $\alpha_H=0.1$--3; open symbols where the dressing is Lang--Firsov-like ($f/g>\frac12$). (b) Against coupling at four temperatures. (c) Map of the mobility, with the dressing transition (white dashed) and the line where coherent and incoherent channels contribute equally (red).}
+\label{fig:mobmap}
+\end{figure}
+
+\paragraph{Optical conductivity.} \Cref{fig:latspectra} shows the real conductivity, smoothed over $\pm0.5\omega_0$ to remove the comb of lines at multiples of $\omega_0$ that a dispersionless Einstein mode produces. At weak coupling it is a Drude peak with a one-phonon tail. With increasing coupling the weight moves into a broad incoherent band; at $\alpha_H=1.5$ and $k_BT=\hbar\omega_0$ it peaks near $\Omega\approx4.5\omega_0$, below the small-polaron value $2E_p=6\omega_0$, because the polaron in 1D at $\gamma=1$ is not fully localised. As the temperature rises the band broadens and its low-frequency edge fills in, which is the spectral origin of the rising hopping mobility. At the highest couplings the band moves to higher frequency, following $2E_p$ (dashed in panel c).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/closure_spectra.pdf}
+\caption{Optical conductivity from the variational theory (smoothed over $\pm0.5\omega_0$). (a) $k_BT=\hbar\omega_0$, all couplings. (b) $\alpha_H=1.5$, all temperatures. (c) Map over coupling and frequency at $k_BT=\hbar\omega_0$; dashed, $2E_p$.}
+\label{fig:latspectra}
+\end{figure}
+
+\subsection{Exact benchmarks in one dimension}\label{sec:exact1d}
+
+In one dimension the lattice polaron can be computed exactly in several ways, so we collect here every exact comparison of the variational path-integral results. The exact references are exact diagonalisation (ED) of rings and chains, finite-temperature ED with the current operator, and continuous-time path sampling of the jump process.
+
+\paragraph{Static quantities.} (i) \emph{Ground-state energy}: the memory-walk bound lies above ED at every coupling, within 1\% for $\alpha_H\le0.25$ and $\alpha_H\ge2.5$, and within 6.7\% at the crossover (\cref{fig:latED}). (ii) \emph{Dispersion}: the momentum-resolved variational bound follows ED at weak coupling, with masses 1.38 against 1.47 at $\alpha_H=0.5$, but is 0.2 too high and gives masses off by factors of 2--3 at strong coupling (\cref{fig:dispersion}c). (iii) \emph{Finite-temperature free energy}: on a 4-site ring, where the memory-walk loop bound and ED can be evaluated for the same system, the bound lies within 0.002 of the exact value at $\alpha_H=0.25$ and within 0.025 (1\%) at $\alpha_H=1$ for $k_BT\le\hbar\omega_0$ (\cref{tab:ring}). (iv) \emph{f-sum weight}: the memory-walk jump rate gives $\chi_0$ within 0.05--0.1\% of ED at $\alpha_H=0.25$ and within 2--3\% at $\alpha_H=1$ on the ring, and within 0.1\% to 5\% of path sampling on the infinite chain.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\alpha_H$ & $k_BT/\hbar\omega_0$ & $F$ (bound) & $F$ (ED) & $\chi_0$ (variational) & $\chi_0$ (ED)\\
+\midrule
+0.25 & 0.5 & $-1.6235$ & $-1.6257$ & 1.7769 & 1.7777\\
+0.25 & 1.0 & $-1.2640$ & $-1.2635$ & 1.3805 & 1.3821\\
+1.0 & 0.5 & $-2.6323$ & $-2.6578$ & 1.2193 & 1.2549\\
+1.0 & 1.0 & $-2.5159$ & $-2.5071$ & 0.9931 & 1.0143\\
+\bottomrule
+\end{tabular}
+\caption{4-site Holstein ring at $\gamma=1$: memory-walk variational free energy and f-sum weight against finite-temperature ED (phonon cutoff 12). At $k_BT=\hbar\omega_0$ the ED free energy is not fully converged in the cutoff (raising the cutoff to 14 lowers it by 0.011 at $\alpha_H=1$), which accounts for the bound appearing marginally below it.}
+\label{tab:ring}
+\end{table}
+
+\paragraph{Dynamics.} (v) \emph{Imaginary-time displacement on the infinite chain}: against path sampling the variational theory is within 0.6--2.5\% at weak coupling and 2--13\% at intermediate and strong coupling (\cref{fig:closureW}). (vi) \emph{Conductivity on a ring}: on the 4-site ring the variational theory, with all its momentum sums evaluated on the ring, can be compared with the exact Lehmann spectrum, both broadened by the same Lorentzian (\cref{fig:ring}). The optical conductivity above $\hbar\omega_0$ agrees closely at weak coupling. At $\alpha_H=1$ the variational spectrum has the right overall weight and shape but places somewhat more weight at high frequency. The ring's imaginary-time displacement is reproduced to 0.5--0.9\% at $\alpha_H=0.25$ and to 10--23\% at $\alpha_H=1$.
+
+\paragraph{What a small ring cannot test.} The exact ring carries a large zero-frequency Drude weight, 48--81\% of the f-sum at $\alpha_H=0.25$ and 31--54\% at $\alpha_H=1$. A closed few-site system cannot dissipate, so its low-frequency conductivity is a finite-size feature, not the mobility of the infinite chain, and the broadened conductivity at $\Omega\to0$ exceeds the variational value by 7--43\% at weak coupling and by factors of 4--7 at $\alpha_H=1$. An exact infinite-chain DC mobility in 1D requires either much larger systems or real-time methods, and remains the one quantity for which we have no exact benchmark.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/ring_dynamics.pdf}
+\caption{4-site Holstein ring at $\gamma=1$: real conductivity broadened by a Lorentzian of width $0.25\omega_0$ (exact ED including the Drude weight, and the variational theory evaluated on the same ring) and the imaginary-time displacement $W(\tau)$, for two couplings and two temperatures.}
+\label{fig:ring}
+\end{figure}
+
+\paragraph{What the construction shows.} Three lessons carry over to other models. First, energy-optimal trials describe binding, not motion. The effective masses from the tilted bound and the mobilities from the plain memory function are poor even where the free energy is excellent, and accurate dynamics needs the exact fluctuation--dissipation closure. Second, static (Hamiltonian) trials miss virtual excursions, whose kinetic energy dominates at strong coupling. Trial \emph{measures} with memory capture them, and the Hellmann--Feynman jump rate of such a trial is the natural variational input for the f-sum rule. Third, imaginary-time data, however exact, constrain the DC limit only weakly. Unconstrained continuations of the same data give mobilities that differ by an order of magnitude, so the physical structure of the closure, rather than the data alone, determines the transport.

@@ -1,0 +1,233 @@
+\section{The model Hamiltonians}\label{sec:models}
+
+Both models couple a single carrier \emph{linearly} to \emph{harmonic} phonons. That is the property that will let us integrate the phonons out exactly in \cref{sec:pathint}. We derive each Hamiltonian from its physical assumptions.
+
+\subsection{Fr\"ohlich's continuum model}\label{sec:frohlich}
+
+\paragraph{Assumptions.} (i) A single slow electron, charge $e$, near a parabolic band minimum, $\epsilon_{\vk}=\hbar^2k^2/2m_0$. (ii) The electron wavefunction varies over many lattice constants, so the lattice can be replaced by a continuous polarisation field $\mathbf P(\vr)$. (iii) Only longitudinal-optical (LO) polarisation produces a macroscopic field, and its frequency $\omega_0$ is independent of wavevector. (iv) The medium is isotropic.
+
+\paragraph{The electron's field.} The electron at $\vr_{el}$ produces the displacement field of a point charge,
+\begin{equation}
+\mathbf D(\vr)=-e\nabla_{\vr}\frac1{|\vr-\vr_{el}|},\qquad \nabla\cdot\mathbf D=4\pi e\,\delta(\vr-\vr_{el}),\qquad\nabla\times\mathbf D=0 .
+\end{equation}
+$\mathbf D$ is the field the free charge would produce in vacuum; the polarisation responds to it.
+
+\paragraph{Interaction energy.} A dipole $\mathbf p$ in an external field $\mathbf E_{\text{ext}}$ has energy $-\mathbf p\cdot\mathbf E_{\text{ext}}$. The external field acting on the dipole density $\mathbf P$ is the electron's field $\mathbf D$, so
+\begin{equation}
+E_{\text{int}}=-\int\dd^3r\;\mathbf D(\vr)\cdot\mathbf P(\vr).\label{eq:Eint}
+\end{equation}
+
+\paragraph{Fast and slow polarisation.} The polarisation has an electronic part $\mathbf P_{uv}$ (ultraviolet frequency $\omega_{uv}$) and an ionic part $\mathbf P_{ir}$ (infrared frequency $\omega_{ir}$). In linear response each is a harmonic oscillator driven by $\mathbf D$:
+\begin{equation}
+\ddot{\mathbf P}_{ir}+\omega_{ir}^2\mathbf P_{ir}=\frac{\mathbf D}{\gamma},\qquad \ddot{\mathbf P}_{uv}+\omega_{uv}^2\mathbf P_{uv}=\frac{\mathbf D}{\delta}.\label{eq:Pdyn}
+\end{equation}
+The constants $\gamma,\delta$ are fixed by two limits. Using $\mathbf E=\mathbf D-4\pi\mathbf P$ and $\mathbf D=\epsilon\mathbf E$ gives $4\pi\mathbf P=(1-\epsilon^{-1})\mathbf D$.
+\begin{itemize}
+\item \emph{Static limit} (both oscillators follow): $4\pi(\mathbf P_{ir}+\mathbf P_{uv})=(1-\epsilon_0^{-1})\mathbf D$.
+\item \emph{High-frequency limit} $\omega_{ir}\ll\Omega\ll\omega_{uv}$ (ions cannot follow, $\mathbf P_{ir}\approx0$): $4\pi\mathbf P_{uv}=(1-\epsilon_\infty^{-1})\mathbf D$.
+\end{itemize}
+$\mathbf P_{uv}$ is the same in both limits, so subtracting,
+\begin{equation}
+4\pi\mathbf P_{ir}^{\text{static}}=\left(\frac1{\epsilon_\infty}-\frac1{\epsilon_0}\right)\mathbf D .
+\end{equation}
+In the static limit \cref{eq:Pdyn} gives $\omega_{ir}^2\mathbf P_{ir}=\mathbf D/\gamma$ and $\omega_{uv}^2\mathbf P_{uv}=\mathbf D/\delta$. Comparing,
+\begin{equation}
+\frac1\gamma=\frac{\omega_{ir}^2}{4\pi}\left(\frac1{\epsilon_\infty}-\frac1{\epsilon_0}\right),\qquad
+\frac1\delta=\frac{\omega_{uv}^2}{4\pi}\left(1-\frac1{\epsilon_\infty}\right).
+\end{equation}
+The combination $1/\epsilon_\infty-1/\epsilon_0$ is the \emph{Pekar factor}: the fraction of screening that comes from the ions.
+
+\paragraph{Lagrangian.} The Lagrangian
+\begin{equation}
+L=\frac{m_0}2\dot\vr_{el}^2+\frac\gamma2\int\!\dd^3r\left[\dot{\mathbf P}_{ir}^2-\omega_{ir}^2\mathbf P_{ir}^2\right]+\frac\delta2\int\!\dd^3r\left[\dot{\mathbf P}_{uv}^2-\omega_{uv}^2\mathbf P_{uv}^2\right]+\int\!\dd^3r\;\mathbf D\cdot(\mathbf P_{ir}+\mathbf P_{uv})
+\end{equation}
+reproduces \cref{eq:Pdyn}: the Euler--Lagrange equation for $\mathbf P_{ir}(\vr)$ is $\gamma\ddot{\mathbf P}_{ir}=-\gamma\omega_{ir}^2\mathbf P_{ir}+\mathbf D$. Its last term is $-E_{\text{int}}$, as required.
+
+\paragraph{Eliminating the fast polarisation.} For a slow electron $\mathbf P_{uv}$ follows adiabatically, $\mathbf P_{uv}=\mathbf D/\delta\omega_{uv}^2$. Substituting into the $\mathbf P_{uv}$ terms gives $\frac{1}{2\delta\omega_{uv}^2}\int\mathbf D^2$, which depends on $\vr_{el}$ only through $\mathbf D(\vr-\vr_{el})$ and so, by translation invariance, is a constant. It shifts the band edge and is absorbed into it.
+
+\paragraph{Hamiltonian.} Write $\mathbf P\equiv\mathbf P_{ir}$, $\omega_0\equiv\omega_{ir}$. The canonical momenta are $\mathbf p=m_0\dot\vr_{el}$ and $\bm{\Pi}(\vr)=\gamma\dot{\mathbf P}(\vr)$. The Legendre transform $H=\mathbf p\cdot\dot\vr_{el}+\int\bm{\Pi}\cdot\dot{\mathbf P}-L$ gives
+\begin{equation}
+H=\frac{\mathbf p^2}{2m_0}+\frac12\int\dd^3r\left[\frac{\bm{\Pi}^2}{\gamma}+\gamma\omega_0^2\mathbf P^2\right]-\int\dd^3r\;\mathbf D\cdot\mathbf P .
+\end{equation}
+
+\paragraph{Field quantisation.} Impose $[P_i(\vr),\Pi_j(\vr')]=i\hbar\,\delta^{\parallel}_{ij}(\vr-\vr')$ (longitudinal delta function) in a box of volume $V$ with periodic boundary conditions. A longitudinal field has $\mathbf P_{\vq}\parallel\hat\vq$, so we expand
+\begin{equation}
+\mathbf P(\vr)=\sum_{\vq\neq0}\sqrt{\frac{\hbar}{2\gamma\omega_0V}}\;\hat\vq\left(b_{\vq}\ee^{i\vq\cdot\vr}+b^\dagger_{\vq}\ee^{-i\vq\cdot\vr}\right),\qquad
+\bm{\Pi}(\vr)=-i\sum_{\vq\neq0}\sqrt{\frac{\hbar\gamma\omega_0}{2V}}\;\hat\vq\left(b_{\vq}\ee^{i\vq\cdot\vr}-b^\dagger_{\vq}\ee^{-i\vq\cdot\vr}\right),
+\end{equation}
+with $[b_{\vq},b^\dagger_{\vq'}]=\delta_{\vq\vq'}$. Substituting and using $\int\dd^3r\,\ee^{i(\vq-\vq')\cdot\vr}=V\delta_{\vq\vq'}$, cross terms $b_{\vq}b_{-\vq}$ cancel between the two terms of the field energy and
+\begin{equation}
+\frac12\int\dd^3r\left[\frac{\bm{\Pi}^2}{\gamma}+\gamma\omega_0^2\mathbf P^2\right]=\sum_{\vq}\hbar\omega_0\left(b^\dagger_{\vq}b_{\vq}+\tfrac12\right).
+\end{equation}
+
+\paragraph{The interaction in modes.} We need $\int\dd^3r\,\mathbf D\cdot\hat\vq\,\ee^{i\vq\cdot\vr}$. Using $\int\dd^3r\,\ee^{i\vq\cdot\vr}/|\vr-\vr_{el}|=4\pi\ee^{i\vq\cdot\vr_{el}}/q^2$ and integrating by parts,
+\begin{equation}
+\int\dd^3r\,\ee^{i\vq\cdot\vr}\nabla\frac1{|\vr-\vr_{el}|}=-i\vq\,\frac{4\pi}{q^2}\ee^{i\vq\cdot\vr_{el}}
+\quad\Longrightarrow\quad
+\int\dd^3r\;\mathbf D\cdot\hat\vq\,\ee^{i\vq\cdot\vr}=\frac{4\pi ie}{q}\,\ee^{i\vq\cdot\vr_{el}} .
+\end{equation}
+Hence $-\int\mathbf D\cdot\mathbf P=\sum_{\vq}\left(M_{\vq}b_{\vq}\ee^{i\vq\cdot\vr_{el}}+\text{h.c.}\right)$ with $M_{\vq}=-\frac{4\pi ie}{q}\sqrt{\frac{\hbar}{2\gamma\omega_0V}}$. The $\vq=0$ term is excluded because it corresponds to the net charge of the box, compensated by a uniform background.
+
+\paragraph{The coupling constant.} Squaring and inserting $1/\gamma$,
+\begin{equation}
+|M_{\vq}|^2=\frac{16\pi^2e^2}{q^2}\frac{\hbar}{2\gamma\omega_0V}=\frac{2\pi e^2\hbar\omega_0}{Vq^2}\left(\frac1{\epsilon_\infty}-\frac1{\epsilon_0}\right).
+\end{equation}
+Define the dimensionless coupling
+\begin{equation}
+\alpha=\frac{e^2}{\hbar}\left(\frac1{\epsilon_\infty}-\frac1{\epsilon_0}\right)\sqrt{\frac{m_0}{2\hbar\omega_0}}\quad\text{(Gaussian)},\qquad
+\alpha=\frac{e^2}{4\pi\varepsilon_{\text{vac}}\hbar}\left(\frac1{\epsilon_\infty}-\frac1{\epsilon_0}\right)\sqrt{\frac{m_0}{2\hbar\omega_0}}\quad\text{(SI)}.
+\end{equation}
+Then $e^2(\epsilon_\infty^{-1}-\epsilon_0^{-1})=\alpha\hbar\sqrt{2\hbar\omega_0/m_0}$ and, with $r_0=\sqrt{\hbar/m_0\omega_0}$,
+\begin{equation}
+|M_{\vq}|^2=\frac{2\pi\hbar\omega_0\cdot\alpha\hbar\sqrt{2\hbar\omega_0/m_0}}{Vq^2}=\frac{2\sqrt2\,\pi\,\alpha\,(\hbar\omega_0)^2\,r_0}{Vq^2}.
+\end{equation}
+
+\begin{keyresult}{Fr\"ohlich Hamiltonian}
+\begin{equation}\label{eq:Hfroh}
+\begin{gathered}
+H=\frac{\hat{\mathbf p}^2}{2m_0}+\sum_{\vq}\hbar\omega_0\,b^\dagger_{\vq}b_{\vq}+\sum_{\vq}\left(M_{\vq}\,b_{\vq}\,\ee^{i\vq\cdot\hat\vr}+M_{\vq}^*\,b^\dagger_{\vq}\,\ee^{-i\vq\cdot\hat\vr}\right),\\[3pt]
+|M_{\vq}|^2=\frac{2\sqrt2\,\pi\,\alpha}{Vq^2}\ \ \text{(polaron units)}.
+\end{gathered}
+\end{equation}
+\end{keyresult}
+
+All material dependence sits in $\alpha$. Equivalently $\alpha=(e^2/\sqrt2\hbar\omega_0r_0)(\epsilon_\infty^{-1}-\epsilon_0^{-1})$: the Coulomb energy at the length $r_0$, screened by the Pekar factor, in units of the phonon energy. The $1/q$ dependence of $M_{\vq}$ makes the coupling long-ranged. Wavevectors $q\gtrsim\pi/a$ are unphysical in a continuum model, so the model is only valid when the polaron is much larger than $a$; we check this \emph{a posteriori} with the polaron radius (\cref{sec:massradius}).
+
+\subsection{Several phonon branches}\label{sec:multimode}
+
+In a crystal with several polar modes the dielectric function is a sum of Lorentz oscillators,
+\begin{equation}
+\epsilon(\Omega)=\epsilon_\infty+\sum_j\frac{\epsilon_j\,\omega_j^2}{\omega_j^2-\Omega^2},\qquad\epsilon_0=\epsilon(0)=\epsilon_\infty+\sum_j\epsilon_j ,
+\end{equation}
+where $\epsilon_j$ is the oscillator strength (dielectric contribution) of mode $j$. Rewriting the Pekar factor,
+\begin{equation}
+\frac1{\epsilon_\infty}-\frac1{\epsilon_0}=\frac{\epsilon_0-\epsilon_\infty}{\epsilon_\infty\epsilon_0}=\sum_j\frac{\epsilon_j}{\epsilon_\infty\epsilon_0},
+\end{equation}
+suggests assigning each branch its own coupling. Treating each branch as an independent LO-like mode at $\omega_j$ (exact for one branch, a good approximation when LO--TO splittings are small compared with the spread of frequencies) gives
+\begin{keyresult}{Multimode Fr\"ohlich model}
+\begin{equation}\label{eq:alphaj}
+\begin{gathered}
+H=\frac{\hat{\mathbf p}^2}{2m_0}+\sum_{\vq,j}\hbar\omega_jb^\dagger_{\vq j}b_{\vq j}+\sum_{\vq,j}\left(M_{\vq j}b_{\vq j}\ee^{i\vq\cdot\hat\vr}+\text{h.c.}\right),\\[3pt]
+|M_{\vq j}|^2=\frac{2\sqrt2\pi\alpha_j(\hbar\omega_j)^2r_j}{Vq^2},\qquad \alpha_j=\frac{e^2}{\hbar}\frac{\epsilon_j}{\epsilon_\infty\epsilon_0}\sqrt{\frac{m_0}{2\hbar\omega_j}},
+\end{gathered}
+\end{equation}
+with $r_j=\sqrt{\hbar/m_0\omega_j}$. If all $\omega_j$ are equal, $\sum_j\alpha_j=\alpha$.
+\end{keyresult}
+
+\paragraph{An effective single mode.} One often wants a single mode $(\alpha,\omega_{\text{eff}})$ that preserves $\alpha=\sum_j\alpha_j$. Since $\alpha_j\propto\epsilon_j\omega_j^{-1/2}$ and $\alpha\propto(\sum_j\epsilon_j)\,\omega_{\text{eff}}^{-1/2}$ with the same prefactor,
+\begin{equation}
+\Big(\sum_j\epsilon_j\Big)\omega_{\text{eff}}^{-1/2}=\sum_j\epsilon_j\omega_j^{-1/2}\quad\Longrightarrow\quad
+\omega_{\text{eff}}=\left[\frac{\sum_j\epsilon_j}{\sum_j\epsilon_j\,\omega_j^{-1/2}}\right]^2 .\label{eq:weff}
+\end{equation}
+
+\subsection{Holstein's lattice model}\label{sec:holstein}
+
+\paragraph{Assumptions.} A lattice of identical molecules at sites $\mathbf R_n$, each with one internal vibrational coordinate $x_n$ of mass $M$ and frequency $\omega_0$; one extra electron in the tight-binding approximation.
+
+\paragraph{Ingredients.} The vibrations are independent oscillators,
+\begin{equation}
+H_{\text{ph}}=\sum_n\left[-\frac{\hbar^2}{2M}\frac{\partial^2}{\partial x_n^2}+\frac{M\omega_0^2}2x_n^2\right].
+\end{equation}
+The electron sees a sum of short-ranged molecular potentials $U(\vr-\mathbf R_n;x_n)$. Each molecule alone has a localised orbital $\phi_n(\vr;x_n)$ with energy $E(x_n)$:
+\begin{equation}
+\left[-\frac{\hbar^2\nabla^2}{2m}+U(\vr-\mathbf R_n;x_n)\right]\phi_n=E(x_n)\phi_n .
+\end{equation}
+
+\paragraph{Tight-binding ansatz.} Write the electron--lattice wavefunction as
+\begin{equation}
+\Psi(\vr,\{x\},t)=\sum_ma_m(\{x\},t)\,\phi_m(\vr;x_m),
+\end{equation}
+insert into $i\hbar\partial_t\Psi=[H_{\text{ph}}-\frac{\hbar^2\nabla^2}{2m}+\sum_lU_l]\Psi$, multiply by $\phi_n^*$ and integrate over $\vr$. Three approximations are made.
+\begin{enumerate}
+\item Overlaps $\int\phi_n^*\phi_m$ ($n\neq m$) are small and kept only to first order.
+\item Products of a potential on one site with orbitals on another are smaller than same-site terms.
+\item Derivatives of the orbitals with respect to the nuclear coordinates (non-adiabatic terms from $H_{\text{ph}}$ acting on $\phi_m$) are dropped.
+\end{enumerate}
+Using $[-\hbar^2\nabla^2/2m+U_m]\phi_m=E(x_m)\phi_m$ for the same-site part, the remaining terms give the Holstein--Peierls equations
+\begin{equation}
+i\hbar\frac{\partial a_n}{\partial t}=\Big[H_{\text{ph}}+E(x_n)+W_n(\{x\})\Big]a_n+\sum_{m\neq n}J_{nm}(x_n,x_m)\,a_m,
+\end{equation}
+with $W_n=\sum_{l\neq n}\int|\phi_n|^2U_l$ (the shift of site $n$ by its neighbours) and $J_{nm}=\int\phi_n^*U_n\phi_m$ (the transfer integral).
+
+\paragraph{Holstein's simplifications.} Holstein (i) drops $W_n$; (ii) takes $J_{nm}=-J$ constant for nearest neighbours and zero otherwise; (iii) expands $E(x_n)\approx E_0-Ax_n$ to linear order. Coupling of $J$ to the lattice motion (``Peierls'' or off-diagonal coupling) is thereby neglected.
+
+\paragraph{Second quantisation.} Introduce site operators $c_n^\dagger$ for the electron and $x_n=\sqrt{\hbar/2M\omega_0}\,(b_n+b_n^\dagger)$ for the vibrations. Dropping the constant $E_0$:
+\begin{equation}
+H=-J\sum_{\langle n,m\rangle}c_n^\dagger c_m+\hbar\omega_0\sum_nb^\dagger_nb_n+g\sum_nc^\dagger_nc_n\big(b_n+b^\dagger_n\big),\qquad g=-A\sqrt{\frac{\hbar}{2M\omega_0}}.\label{eq:Hhol}
+\end{equation}
+
+\paragraph{Momentum space.} On an $n$-dimensional hypercubic lattice of $N$ sites with spacing $a$, write $c_n=N^{-1/2}\sum_{\vk}\ee^{i\vk\cdot\mathbf R_n}c_{\vk}$ and $b_n=N^{-1/2}\sum_{\vq}\ee^{i\vq\cdot\mathbf R_n}b_{\vq}$, with $\vk,\vq$ in the first Brillouin zone. The hopping term becomes $\sum_{\vk}\epsilon_{\vk}c^\dagger_{\vk}c_{\vk}$ with
+\begin{equation}
+\epsilon_{\vk}=-J\sum_{\boldsymbol\delta}\ee^{i\vk\cdot\boldsymbol\delta}=-2J\sum_{i=1}^n\cos(k_ia),
+\end{equation}
+where $\boldsymbol\delta$ runs over the $2n$ nearest-neighbour vectors. The coupling term becomes
+\begin{equation}
+g\sum_nc_n^\dagger c_n(b_n+b_n^\dagger)=\frac{g}{\sqrt N}\sum_{\vk,\vq}c^\dagger_{\vk+\vq}c_{\vk}\big(b_{\vq}+b^\dagger_{-\vq}\big),
+\end{equation}
+using $\sum_n\ee^{i(\vk-\vk'+\vq)\cdot\mathbf R_n}=N\delta_{\vk',\vk+\vq}$. The coupling $M_{\vq}=g/\sqrt N$ is independent of $\vq$: it is local in real space.
+
+\paragraph{Dimensionless parameters.} The bandwidth is $4nJ$. The energy gained by a static electron on one site, minimising $\hbar\omega_0 b^\dagger b+g(b+b^\dagger)$ with a displaced oscillator $b\to b-g/\hbar\omega_0$, is the small-polaron binding energy $E_p=g^2/\hbar\omega_0$. Two ratios define the model:
+\begin{keyresult}{Holstein parameters}
+\begin{equation}
+\alpha_H=\frac{E_p}{2nJ}=\frac{g^2}{2nJ\hbar\omega_0}\quad\text{(binding over half-bandwidth)},\qquad
+\gamma=\frac{\hbar\omega_0}{J}\quad\text{(adiabaticity)}.
+\end{equation}
+In units $\hbar\omega_0=1$: $J=1/\gamma$ and $g^2=2n\alpha_H/\gamma$.
+\end{keyresult}
+
+\paragraph{The displaced oscillator and the Lang--Firsov transformation.} The binding energy $E_p$ has a simple picture (\cref{fig:displaced}). With the electron on site $m$, the oscillator there feels $\frac{M\omega_0^2}{2}x^2-Ax$, whose minimum is shifted to $x_0=A/M\omega_0^2$ and lowered by $A^2/2M\omega_0^2=g^2/\hbar\omega_0=E_p$ (using $g^2=A^2\hbar/2M\omega_0$). The Lang--Firsov transformation makes this exact for the whole lattice. With $U=\exp\big[\frac{g}{\hbar\omega_0}\sum_mc^\dagger_mc_m(b^\dagger_m-b_m)\big]$, one finds $U^\dagger b_mU=b_m-\frac g{\hbar\omega_0}c^\dagger_mc_m$, so that
+\begin{equation}
+U^\dagger HU=\hbar\omega_0\sum_mb^\dagger_mb_m-E_p\sum_mc^\dagger_mc_m-J\sum_{\langle n,m\rangle}c^\dagger_nc_m\,X^\dagger_nX_m,\qquad X_m=\ee^{-\frac{g}{\hbar\omega_0}(b^\dagger_m-b_m)}.
+\end{equation}
+The coupling has moved into the hopping. Averaging $X^\dagger_nX_m$ over the phonon vacuum gives $\ee^{-g^2/(\hbar\omega_0)^2}$, so at strong coupling the carrier moves in a band narrowed by this factor: $E\approx-E_p-2nJ\ee^{-g^2/(\hbar\omega_0)^2}$. We recover this result variationally in \cref{sec:T1}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=0.9cm]
+\draw[->,thick] (-4.2,0) -- (6.4,0) node[right] {$x_m$};
+\draw[->,thick] (-4.0,-2.6) -- (-4.0,4.6) node[above] {energy};
+\draw[very thick,navy,domain=-2.7:2.7,samples=60] plot (\x,{0.5*\x*\x});
+\draw[very thick,brick,domain=-1.0:4.3,samples=60] plot (\x,{0.5*(\x-1.7)*(\x-1.7)-1.445});
+\draw[densely dashed,slate] (0,0) -- (0,-2.4);
+\draw[densely dashed,slate] (1.7,-1.445) -- (1.7,-2.4);
+\draw[<->,thick] (0,-2.2) -- node[below=1pt] {$x_0=A/M\omega_0^2$} (1.7,-2.2);
+\draw[densely dotted] (1.7,-1.445) -- (5.4,-1.445);
+\draw[<->,thick] (5.2,0) -- node[right] {$E_p=g^2/\hbar\omega_0$} (5.2,-1.445);
+\node[navy,align=center,anchor=south] at (-2.7,3.75) {site empty\\$\tfrac12M\omega_0^2x^2$};
+\node[brick,align=left,anchor=west] at (4.5,2.6) {electron on site\\$\tfrac12M\omega_0^2x^2-Ax$};
+\end{tikzpicture}
+\caption{The displaced oscillator. An electron on site $m$ shifts the equilibrium of the local vibration by $x_0$ and lowers its energy by the small-polaron binding energy $E_p$. Hopping to a neighbour requires the vibrations on both sites to rearrange, which is the origin of the band-narrowing factor $\ee^{-g^2/(\hbar\omega_0)^2}$.}
+\label{fig:displaced}
+\end{figure}
+
+\paragraph{The effective-mass limit.} Near the band bottom $\epsilon_{\vk}\approx-2nJ+Ja^2k^2$, which defines the band mass $m_0=\hbar^2/2Ja^2$ and therefore
+\begin{equation}
+r_0^2=\frac{\hbar}{m_0\omega_0}=\frac{2Ja^2}{\hbar\omega_0}=\frac{2a^2}{\gamma}.\label{eq:r0hol}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.9cm]
+\foreach \i in {0,...,6} {
+  \fill[slate!40] (\i-0.28,-2.0) rectangle (\i+0.28,-1.85);
+  \pgfmathsetmacro{\h}{(\i==3)?-0.42:0}
+  \draw[spring] (\i,-1.85) -- (\i,{-0.33+\h});
+  \node[ion=navy!60,minimum size=8mm] (m\i) at (\i,\h) {};
+  \node[below=12pt,font=\small] at (\i,-2.0) {$x_{\i}$};}
+\node[electron,minimum size=3.6mm] at (3,-0.42) {};
+\node[brick,above=16pt] at (3,-0.42) {$e^-$};
+\draw[->,very thick,brick] (3.25,0.25) to[bend left=40] node[above] {$J$} (3.85,0.25);
+\draw[->,very thick,brick] (2.75,0.25) to[bend right=40] node[above] {$J$} (2.15,0.25);
+\draw[densely dashed,brick] (2.55,0) -- (3.45,0); \draw[->,brick,thick] (3.55,0) -- (3.55,-0.42);
+\end{tikzpicture}
+\caption{Holstein's molecular crystal. Each site carries an independent oscillator (Einstein mode). The electron hops between neighbours with amplitude $J$ and shifts the equilibrium of the oscillator on the site it occupies (red arrow; the dashed line marks the undisplaced position).}
+\label{fig:holsteinchain}
+\end{figure}
+
+\subsection{A general linear electron--phonon Hamiltonian}
+
+Both models are special cases of
+\begin{equation}
+H=\sum_{\vk}\epsilon_{\vk}c^\dagger_{\vk}c_{\vk}+\sum_{\vq,j}\hbar\omega_{\vq j}b^\dagger_{\vq j}b_{\vq j}+\sum_{\vk,\vq,j}M_{\vk,\vq j}\,c^\dagger_{\vk+\vq}c_{\vk}\big(b_{\vq j}+b^\dagger_{-\vq j}\big).\label{eq:Hgen}
+\end{equation}
+The continuum variational method (\cref{sec:jensen,sec:free,sec:response}) needs a parabolic band and a coupling independent of $\vk$. The lattice method (\cref{sec:lattice}) needs only a coupling diagonal in the site basis and hopping with a definite sign. Phonon dispersion $\omega_{\vq j}$ is allowed in both.

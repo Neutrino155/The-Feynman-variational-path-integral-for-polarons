@@ -1,0 +1,343 @@
+\section{The Holstein polaron on the lattice: jump-process path integrals}\label{sec:lattice}
+
+\Cref{sec:holsteinPI} reached the parabolic-Holstein model by approximating the cosine band by a parabola, because the phase-space weight was complex. This section removes that approximation. The tight-binding electron is represented exactly by a continuous-time random walk, which has a positive path measure; phonons are integrated out as before; and the variational principle becomes a relative-entropy bound on the space of walks. Trial measures are then jump processes rather than Gaussian processes, and the change of measure is a stochastic integral against the jumps. We carry this through to the real-time response.
+
+\subsection{The tight-binding electron as a continuous-time random walk}\label{sec:FKjump}
+
+\paragraph{Set-up.} Write the hopping on an $n$-dimensional hypercubic lattice (spacing $a=1$) as
+\begin{equation}
+H_{\text{kin}}=-J\sum_x\sum_{\ve}|x+\ve\rangle\langle x|=-J\,\mathsf A,\qquad\Gamma\equiv2nJ,
+\end{equation}
+where $\ve$ runs over the $2n$ nearest-neighbour vectors and $\mathsf A$ is the adjacency matrix. We take $J>0$; on a bipartite lattice the sign of $J$ can always be changed by the gauge transformation $|x\rangle\to(-1)^{\sum_ix_i}|x\rangle$.
+
+\paragraph{The generator of a random walk.} Let $X(\tau)$ be a continuous-time random walk that jumps to each neighbour at rate $J$. Its generator acts on functions of position as $(\mathsf Lf)(x)=J\sum_{\ve}[f(x+\ve)-f(x)]$, that is,
+\begin{equation}
+\mathsf L=J\mathsf A-\Gamma\,\mathbb 1=-H_{\text{kin}}-\Gamma\,\mathbb 1 .
+\end{equation}
+The transition probabilities are $P_x(X_\tau=y)=(\ee^{\tau\mathsf L})_{yx}$. Since $\mathbb 1$ commutes with everything,
+\begin{keyresult}{Feynman--Kac formula for hopping}
+\begin{equation}
+\langle y|\ee^{-\beta H_{\text{kin}}}|x\rangle=\ee^{\beta\Gamma}\,P_x(X_\beta=y).\label{eq:FKhop}
+\end{equation}
+\end{keyresult}
+
+\paragraph{The same result as a sum over jump paths.} Expanding $\ee^{\beta J\mathsf A}=\sum_N(\beta J)^N\mathsf A^N/N!$ and writing $\beta^N/N!$ as the volume of the ordered simplex $0<t_1<\dots<t_N<\beta$,
+\begin{equation}
+\langle y|\ee^{\beta J\mathsf A}|x\rangle=\sum_{N\ge0}\ \sum_{\ve_1,\dots,\ve_N}\int_{0<t_1<\dots<t_N<\beta}\!\!\dd t_1\cdots\dd t_N\;J^N\;\delta_{y,\,x+\ve_1+\dots+\ve_N}.
+\end{equation}
+Multiplying and dividing by $\ee^{-\beta\Gamma}$, the weight $J^N\ee^{-\beta\Gamma}\dd t_1\cdots\dd t_N$ of a path with jumps $\{(t_k,\ve_k)\}$ is exactly the probability density of that path under the random walk: a Poisson clock of total rate $\Gamma$ with each jump direction chosen with probability $1/2n$ ($\Gamma^N/(2n)^N=J^N$). This recovers \cref{eq:FKhop} and shows that the measure is positive.
+
+\paragraph{Stochastic-integral notation.} Let $N_{\ve}(\tau)$ count the jumps in direction $\ve$ up to time $\tau$. Then $X(\tau)=X(0)+\sum_{\ve}\ve\,N_{\ve}(\tau)=X(0)+\sum_{\ve}\int_0^\tau\ve\,\dd N_{\ve}(s)$, and under the reference walk each $N_{\ve}$ is a Poisson process with \emph{compensator} $J\tau$: for any function $f$ of the past,
+\begin{equation}
+\E\!\left[\int_0^\beta f(s)\,\dd N_{\ve}(s)\right]=\E\!\left[\int_0^\beta f(s)\,J\,\dd s\right].\label{eq:compensator}
+\end{equation}
+
+\paragraph{Adding a diagonal potential.} A potential diagonal in the site basis, $V(x,\tau)$, is added by Trotter splitting exactly as for the continuum Feynman--Kac formula (\cref{sec:freePI}):
+\begin{equation}
+\langle y|\mathcal T\ee^{-\int_0^\beta[H_{\text{kin}}+V(\tau)]\dd\tau}|x\rangle=\ee^{\beta\Gamma}\,\E_x\!\left[\ee^{-\int_0^\beta V(X(\tau),\tau)\dd\tau}\;\mathbb 1\{X_\beta=y\}\right].
+\end{equation}
+
+\subsection{Integrating out the phonons}
+
+The Holstein coupling $g\,c^\dagger_mc_m(b_m+b^\dagger_m)$ is diagonal in the site basis. For a fixed walk $X(\tau)$, the oscillator on site $m$ is driven by $\rho_m(\tau)=\delta_{X(\tau),m}$. Integrating it out as in \cref{sec:driven} (with $M=g$ real) and multiplying over sites,
+\begin{equation}
+\prod_m\exp\left[\frac{g^2}{2}\iint\dd\tau\dd\sigma\,D_\beta(\tau-\sigma)\,\delta_{X(\tau),m}\delta_{X(\sigma),m}\right]=\exp\left[\frac{g^2}2\iint\dd\tau\dd\sigma\,D_\beta(\tau-\sigma)\,\delta_{X(\tau),X(\sigma)}\right].
+\end{equation}
+\begin{keyresult}{Exact lattice representation of the Holstein polaron}
+\begin{gather}
+\frac{Z}{N\,Z_{\text{ph}}}=\ee^{\beta\Gamma}\,\E_0\!\left[\mathbb 1\{X_\beta=0\}\;\ee^{\mathcal S[X]}\right],\qquad
+\mathcal S[X]=\frac{g^2}2\int_0^\beta\!\!\dd\tau\int_0^\beta\!\!\dd\sigma\;D_\beta(\tau-\sigma)\,\delta_{X(\tau),X(\sigma)},\label{eq:latZ}\\
+E_{\text{gs}}=-\Gamma-\lim_{\beta\to\infty}\frac1\beta\ln\E_0\!\left[\ee^{\mathcal S[X]}\right]\qquad(D_\beta\to\ee^{-|\tau-\sigma|}).\nonumber
+\end{gather}
+$\E_0$ is the expectation over the random walk started at the origin. The weight $\ee^{\mathcal S}\ge1$ rewards paths that revisit sites within about $1/\omega_0$.
+\end{keyresult}
+For the ground state the endpoint constraint can be dropped: summing over $X_\beta$ projects onto the uniform ($\vk=0$) state, which overlaps the polaron ground state. Nothing has been approximated: there is no parabolic band and no continuum limit. \Cref{fig:jumppath} shows a typical path.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.3cm,y=0.9cm]
+\draw[->,thick] (0,-0.4) -- (10.8,-0.4) node[below] {$\tau$};
+\draw[->,thick] (0,-0.4) -- (0,4.6) node[left] {site $X(\tau)$};
+\foreach \y in {0,...,4} {\draw[slate!40] (0,\y) -- (10.3,\y); \node[left,font=\footnotesize] at (0,\y) {\y};}
+\draw[very thick,navy] (0,2) -- (1.3,2) (1.3,3) -- (2.1,3) (2.1,2) -- (3.6,2) (3.6,1) -- (4.4,1) (4.4,2) -- (6.0,2) (6.0,3) -- (7.5,3) (7.5,4) -- (8.4,4) (8.4,3) -- (10.2,3);
+\foreach \t/\a/\b in {1.3/2/3,2.1/3/2,3.6/2/1,4.4/1/2,6.0/2/3,7.5/3/4,8.4/4/3} {
+  \draw[navy,densely dotted] (\t,\a) -- (\t,\b); \fill[brick] (\t,-0.4) circle (2.2pt);}
+\node[brick,below=3pt,font=\footnotesize] at (3.6,-0.5) {jump times: Poisson clock of rate $\Gamma=2nJ$};
+\foreach \a/\b/\y/\o/\bend in {0.6/2.8/2/1/55, 2.8/5.2/2/1/50, 1.7/6.8/3/0.6/35, 6.8/9.2/3/1/50} {
+  \draw[phonon,opacity=\o] (\a,\y) to[bend left=\bend] (\b,\y);
+  \fill[amber!80!black,opacity=\o] (\a,\y) circle (1.8pt) (\b,\y) circle (1.8pt);}
+\node[amber!80!black,align=left,font=\footnotesize,anchor=north east] at (10.8,-0.75) {phonon lines join times on the same site:\\ $\frac{g^2}{2}D_\beta(\tau-\sigma)\,\delta_{X(\tau),X(\sigma)}$};
+\end{tikzpicture}
+\caption{A path of the lattice electron in imaginary time: piecewise constant, with jumps to neighbouring sites at Poisson times (red dots). After integrating out the phonons, every pair of times spent on the same site is joined by a phonon propagator, which rewards returning to recently visited sites.}
+\label{fig:jumppath}
+\end{figure}
+
+\subsection{Changing the measure: Girsanov for jump processes}
+
+A trial for this problem is another jump process $Q$ on the same paths: jumps in direction $\ve$ occur at rates $\lambda_{\ve}(\tau)$ that may depend on the path's history (and on auxiliary variables, see below). We need its density relative to the reference walk $P$.
+
+\paragraph{Path densities.} On $[0,\beta]$, a path with jumps $\{(t_k,\ve_k)\}_{k=1}^N$ has density, relative to the Lebesgue measure on jump times,
+\begin{equation}
+q[\text{path}]=\prod_{k=1}^N\lambda_{\ve_k}(t_k^-)\;\exp\left[-\int_0^\beta\sum_{\ve}\lambda_{\ve}(\tau)\dd\tau\right],\qquad p[\text{path}]=J^N\ee^{-\beta\Gamma}.
+\end{equation}
+(The product is the probability of a jump of the right type in each $\dd t_k$; the exponential is the probability of no other jumps.)
+
+\paragraph{The Radon--Nikodym derivative.} Dividing, and writing the product over jumps as a stochastic integral,
+\begin{keyresult}{Girsanov formula for jump processes}
+\begin{equation}
+\ln\frac{\dd Q}{\dd P}=\sum_{\ve}\int_0^\beta\ln\frac{\lambda_{\ve}(\tau^-)}{J}\,\dd N_{\ve}(\tau)-\int_0^\beta\sum_{\ve}\big[\lambda_{\ve}(\tau)-J\big]\dd\tau .
+\end{equation}
+\end{keyresult}
+
+\paragraph{Relative entropy.} Under $Q$, $N_{\ve}$ has compensator $\int\lambda_{\ve}\dd\tau$ (the analogue of \cref{eq:compensator}). Taking the $Q$-expectation of the Girsanov formula,
+\begin{equation}
+\KL(Q\|P)\equiv\E_Q\!\left[\ln\frac{\dd Q}{\dd P}\right]=\E_Q\!\int_0^\beta\sum_{\ve}c\big(\lambda_{\ve}(\tau)\big)\,\dd\tau,\qquad c(\lambda)=\lambda\ln\frac\lambda J-\lambda+J\ \ge0 .\label{eq:KLjump}
+\end{equation}
+$c(\lambda)$ is convex, vanishes only at $\lambda=J$, and $c(0)=J$: switching a direction off entirely costs $J$ per unit time.
+
+\subsection{The lattice variational principle}
+
+\begin{proposition}[Gibbs variational principle on path space]
+For any trial law $Q$ absolutely continuous with respect to $P$,
+\begin{equation}
+\ln\E_P\!\left[\ee^{\mathcal S}\right]\ge\E_Q[\mathcal S]-\KL(Q\|P).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\E_P[\ee^{\mathcal S}]=\E_Q[\ee^{\mathcal S-\ln(\dd Q/\dd P)}]\ge\exp\E_Q[\mathcal S-\ln(\dd Q/\dd P)]$ by Jensen's inequality under the probability measure $Q$.
+\end{proof}
+This is the Feynman--Jensen inequality with $S_0-S$ replaced by $\ln(\dd Q/\dd P)-\mathcal S$. For a stationary $Q$ at zero temperature, divide by $\beta\to\infty$. The interaction term becomes $\frac1\beta\E_Q\mathcal S=\frac{g^2}{2\beta}\iint\ee^{-|\tau-\sigma|}Q(X_\tau=X_\sigma)\to g^2\int_0^\infty\ee^{-u}p_Q(u)\dd u$, where $p_Q(u)=Q(X_u=X_0)$ is the return probability. With \cref{eq:latZ}:
+\begin{keyresult}{Lattice variational inequality (zero temperature)}
+\begin{equation}
+E_{\text{gs}}\le-2nJ+\underbrace{\Big\langle\sum_{\ve}c(\lambda_{\ve})\Big\rangle_Q}_{\text{kinetic cost}}\;-\;\underbrace{g^2\int_0^\infty\dd u\;\ee^{-\omega_0u}\,p_Q(u)}_{\text{binding}},\label{eq:latbound}
+\end{equation}
+where $\langle\cdot\rangle_Q$ is the stationary average of the rates. The first term is the free band bottom; the second is the cost of distorting the walk; the third rewards returns within $1/\omega_0$.
+\end{keyresult}
+
+\paragraph{Auxiliary variables.} Trials with memory need extra variables $s(\tau)$ (a hidden state). The bound survives: for any reference law $R$ of $s$ that leaves the marginal of $X$ equal to $P$ (for example, $s$ evolving by its own clock and deterministic relabelling at the jumps of $X$), $\E_P[\ee^{\mathcal S}]=\E_{P\otimes R}[\ee^{\mathcal S}]$, and the proposition applied to the joint law gives $\ln\E_P[\ee^{\mathcal S}]\ge\E_Q[\mathcal S]-\KL(Q_{X,s}\|P\otimes R)$. If $R$ uses the same spontaneous transition rates for $s$ as $Q$, those transitions cost nothing and only the electron's jump rates enter \cref{eq:KLjump}.
+
+\paragraph{Why Gaussian trials cannot be used.} A Gaussian (Brownian) trial has continuous paths, which have probability zero under the jump process, so $\KL=\infty$. Trials must themselves be jump processes on the lattice. The continuum results are recovered only in the limit $a\to0$, $J\to\infty$ with $Ja^2$ fixed, where the random walk converges to Brownian motion.
+
+\subsection{Trial I: the renormalised walk}\label{sec:T1}
+
+\paragraph{Definition.} All rates equal: $\lambda_{\ve}=J'$. This is the reference walk with renormalised hopping.
+
+\paragraph{Cost.} $\sum_{\ve}c(J')=2n\big(J'\ln\frac{J'}{J}-J'+J\big)$, so $-2nJ+2nc(J')=-2nJ'\big(1+\ln\frac{J}{J'}\big)$.
+
+\paragraph{Return probability.} The displacement after time $u$ has characteristic function $\E[\ee^{i\vq\cdot(X_u-X_0)}]=\exp[-uJ'\tilde\epsilon_{\vq}]$ with $\tilde\epsilon_{\vq}=\sum_{\ve}(1-\ee^{i\vq\cdot\ve})=2\sum_i(1-\cos q_i)$, because each jump direction is a Poisson process. Inverting at the origin,
+\begin{equation}
+p(u)=\frac1N\sum_{\vq}\ee^{-uJ'\tilde\epsilon_{\vq}}=\big[\ee^{-2J'u}I_0(2J'u)\big]^n,
+\end{equation}
+using $\frac1{2\pi}\int_{-\pi}^{\pi}\ee^{z\cos q}\dd q=I_0(z)$.
+
+\paragraph{Binding.} The Laplace transform in $u$ is elementary:
+\begin{keyresult}{Renormalised-walk bound}
+\begin{equation}
+E_{\text{gs}}\le E_{\text{I}}(J')=-2nJ'\left(1+\ln\frac J{J'}\right)-\frac{g^2}N\sum_{\vq}\frac1{\omega_0+J'\tilde\epsilon_{\vq}}.\label{eq:T1}
+\end{equation}
+\end{keyresult}
+
+\paragraph{Weak coupling.} At $J'=J$ the first term is the band bottom $-2nJ$ and the second is $-\frac{g^2}N\sum_{\vq}[\omega_0+\epsilon_{\vq}-\epsilon_0]^{-1}$, with $\epsilon_{\vq}-\epsilon_0=J\tilde\epsilon_{\vq}$. This is exactly second-order Rayleigh--Schr\"odinger perturbation theory for the tight-binding Holstein model (an electron at the band bottom emits a phonon of momentum $-\vq$ and scatters to $\vq$). Minimising over $J'$ can only lower it.
+
+\paragraph{Strong coupling.} For small $J'$, $\frac1N\sum_{\vq}(1+J'\tilde\epsilon_{\vq})^{-1}\approx1-J'\langle\tilde\epsilon\rangle=1-2nJ'$ (with $\omega_0=1$). Then $E_{\text{I}}\approx-2nJ'(1+\ln\frac J{J'})-g^2+2ng^2J'$. Setting $\partial E_{\text{I}}/\partial J'=-2n\ln\frac{J}{J'}+2ng^2=0$:
+\begin{equation}
+J'=J\,\ee^{-g^2/\omega_0^2},\qquad E_{\text{I}}=-\frac{g^2}{\omega_0}-2nJ\,\ee^{-g^2/\omega_0^2}.
+\end{equation}
+This is the Lang--Firsov small-polaron result: binding energy $E_p=g^2/\omega_0$ and a band narrowed by the Holstein reduction factor $\ee^{-g^2/\omega_0^2}$. The renormalised walk therefore interpolates exactly between the two standard limits, with a rigorous bound in between. In 2D and 3D the switch between the two branches is discontinuous (\cref{fig:latenergy}).
+
+\paragraph{Finite temperature.} At finite $\beta$ the trace in \cref{eq:latZ} needs closed paths, so the reference and trial measures must be \emph{bridges}: walks conditioned on $X_\beta=X_0$.
+
+For the reference measure, write $p_J(\beta)=P(X_\beta=0)$ and let $\hat P$ be the reference walk conditioned on $X_\beta=0$. Then $Z/(NZ_{\text{ph}})=\ee^{\beta\Gamma}p_J(\beta)\,\E_{\hat P}[\ee^{\mathcal S}]$.
+
+For the trial, let $\hat Q$ be the bridge of the walk with rate $J'$. On closed paths, conditioning divides each measure by its own return probability, so
+\begin{equation}
+\frac{\dd\hat Q}{\dd\hat P}=\frac{\dd Q}{\dd P}\,\frac{p_J(\beta)}{p_{J'}(\beta)}=\left(\frac{J'}J\right)^{N}\ee^{-(\Gamma'-\Gamma)\beta}\,\frac{p_J(\beta)}{p_{J'}(\beta)},\qquad\Gamma'=2nJ',
+\end{equation}
+with $N$ the number of jumps.
+
+The proposition applied to bridges gives $\ln\E_{\hat P}[\ee^{\mathcal S}]\ge\E_{\hat Q}[\mathcal S]-\E_{\hat Q}[\ln(\dd\hat Q/\dd\hat P)]$. Inserting the Radon--Nikodym derivative, the factors $p_J(\beta)$ cancel against those in $Z$ and
+\begin{equation}
+-\beta F\ge\underbrace{\beta\Gamma'+\ln p_{J'}(\beta)}_{n\ln I_0(2J'\beta)}+\E_{\hat Q}[N]\ln\frac J{J'}+\E_{\hat Q}[\mathcal S].
+\end{equation}
+The first term is $\ln[\frac1N\Tr\ee^{-\beta H_{\text{kin}}(J')}]$, the free band with hopping $J'$.
+
+To evaluate the jump term, note that under the unconditioned walk $N$ is Poisson with mean $\Gamma'\beta$, so $\ee^{\beta\Gamma'}p_{J'}(\beta)=\sum_N\frac{(\Gamma'\beta)^N}{N!}P(\text{return}\,|\,N)$. Applying $J'\partial_{J'}$ brings down a factor $N$ in each term, hence
+\begin{equation}
+\E_{\hat Q}[N]=J'\partial_{J'}\ln\big[\ee^{\beta\Gamma'}p_{J'}(\beta)\big]=J'\partial_{J'}\,n\ln I_0(2J'\beta)=2nJ'\beta\,\frac{I_1(2J'\beta)}{I_0(2J'\beta)} .
+\end{equation}
+
+Finally, by the Markov property and translation invariance, the bridge returns to its position after time $u$ with probability $p_{J'}(u)\,p_{J'}(\beta-u)/p_{J'}(\beta)$. In each direction the factors $\ee^{-2J'u}$ cancel, leaving a ratio of Bessel functions. With the double-integral identity of \cref{app:matsubara}, $\frac1\beta\E_{\hat Q}[\mathcal S]=g^2\int_0^{\beta/2}\dd u\,D_\beta(u)[\cdots]^n$. Collecting terms:
+\begin{keyresult}{Renormalised-walk free energy}
+\begin{equation}
+F\le-\frac n\beta\ln I_0(2J'\beta)-2nJ'\frac{I_1(2J'\beta)}{I_0(2J'\beta)}\ln\frac J{J'}-g^2\int_0^{\beta/2}\dd u\,D_\beta(u)\left[\frac{I_0(2J'u)\,I_0(2J'(\beta-u))}{I_0(2J'\beta)}\right]^n .
+\end{equation}
+As $\beta\to\infty$ this reduces to \cref{eq:T1}; the first term is the free energy of a free band with hopping $J'$.
+\end{keyresult}
+
+\subsection{Trial II: random clocks give nothing}
+
+A natural generalisation lets all rates fluctuate together, $\lambda_{\ve}(\tau)=\lambda(s(\tau))$, driven by an independent Markov chain $s$ (for example, alternating mobile and trapped periods). With the augmentation above and $R$ the law of $s$, the bound becomes an average over clock histories:
+\begin{equation}
+\E_Q[\mathcal S]-\KL(Q\|P\otimes R)=\E_R\Big[\E_{Q|s}[\mathcal S]-\KL(Q_{X|s}\|P)\Big]\le\sup_{s(\cdot)}\Big[\E_{Q|s}[\mathcal S]-\KL(Q_{X|s}\|P)\Big].
+\end{equation}
+The right-hand side is the bound for a walk with \emph{deterministic} time-dependent rates. A random clock can therefore never beat the best deterministic one, and in our numerics the optimum is the homogeneous walk. The reason is physical: a clock that does not know where the electron has been cannot reward returns.
+
+\subsection{Trial III: the memory walk}\label{sec:memwalk}
+
+The binding term rewards returning to recently visited sites, as Feynman's spring does in the continuum. A lattice trial with this property gives the walker a memory of where it came from.
+
+\paragraph{Definition.} Add a hidden state $s\in\{0,1,\dots,2n\}$: $s=0$ means relaxed, $s=\ve$ means ``arrived by a jump in direction $\ve$''. The rates are (\cref{fig:memwalk}):
+\begin{itemize}
+\item from $s=0$: jump in each direction $\ve$ at rate $\lambda_0$, then $s=\ve$;
+\item from $s=\ve$: jump back ($-\ve$) at rate $\lambda_b$, then $s=0$; jump in each of the other $2n-1$ directions $\ve'$ at rate $\lambda_f$, then $s=\ve'$; relax to $s=0$ without moving at rate $\kappa$.
+\end{itemize}
+$\lambda_0=\lambda_b=\lambda_f$ recovers Trial I. $\lambda_b>\lambda_f$ makes the walker return to the site it just left, where the lattice is still distorted, for a time $\sim1/\kappa$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ st/.style={circle,draw=navy,very thick,fill=navy!8,minimum size=1.45cm,align=center,font=\small}]
+\node[st] (z) at (0,0) {$s=0$\\[-1pt]{\footnotesize relaxed}};
+\node[st] (p) at (4.6,0) {$s=+\ve$};
+\node[st] (m) at (-4.6,0) {$s=-\ve$};
+\draw[->,very thick,brick] (z.20) to[bend left=22] node[above,font=\footnotesize] {$\lambda_0$: $X\!\to\!X+\ve$} (p.160);
+\draw[->,very thick,leaf] (p.200) to[bend left=22] node[below,font=\footnotesize] {$\lambda_b$: $X\!\to\!X-\ve$} (z.340);
+\draw[->,very thick,brick] (z.160) to[bend right=22] node[above,font=\footnotesize] {$\lambda_0$: $X\!\to\!X-\ve$} (m.20);
+\draw[->,very thick,leaf] (m.340) to[bend right=22] node[below,font=\footnotesize] {$\lambda_b$: $X\!\to\!X+\ve$} (z.200);
+\draw[->,thick,slate,dashed] (p.270) to[out=-90,in=-90,looseness=0.9] node[below,font=\footnotesize] {$\kappa$: forget, no move} (z.270);
+\draw[->,thick,slate,dashed] (m.270) to[out=-90,in=-90,looseness=0.9] node[below,font=\footnotesize] {$\kappa$: forget, no move} (z.270);
+\draw[->,thick,amber] (p.30) to[out=40,in=-40,looseness=5] node[right,font=\footnotesize,align=left] {$\lambda_f$:\\$X\!\to\!X+\ve$} (p.330);
+\draw[->,thick,amber] (m.150) to[out=140,in=220,looseness=5] node[left,font=\footnotesize,align=right] {$\lambda_f$:\\$X\!\to\!X-\ve$} (m.210);
+\end{tikzpicture}
+\caption{The memory walk in one dimension. After a jump the walker remembers its direction (states $\pm\ve$). It jumps back at rate $\lambda_b$ (green), continues at rate $\lambda_f$ (orange), or forgets at rate $\kappa$ (dashed). From the relaxed state it jumps either way at rate $\lambda_0$ (red). In $n$ dimensions there are $2n$ remembered directions and $2n-1$ continuing moves from each.}
+\label{fig:memwalk}
+\end{figure}
+
+\paragraph{Cost.} The relaxation $s=\ve\to0$ is an auxiliary transition; with the augmented reference it costs nothing. The jump rates enter \cref{eq:KLjump}. With stationary probabilities $\pi_0$ and $\pi_{\ve}$ ($\sum_{\ve}\pi_{\ve}=1-\pi_0$),
+\begin{equation}
+\Big\langle\sum_{\ve}c(\lambda_{\ve})\Big\rangle=2n\,\pi_0\,c(\lambda_0)+(1-\pi_0)\big[c(\lambda_b)+(2n-1)\,c(\lambda_f)\big].
+\end{equation}
+
+\paragraph{The tilted generator.} $(X,s)$ is a Markov-additive process: $s$ is a finite Markov chain and $X$ increments only when $s$ jumps (or at the $s\to s$ ``continue'' moves). Let $\mathsf M(\vq)$ be the generator of $s$ with every transition that moves $X$ by $\ve$ multiplied by $\ee^{i\vq\cdot\ve}$. By the Feynman--Kac formula for the joint process,
+\begin{equation}
+\E_\pi\!\left[\ee^{i\vq\cdot(X_u-X_0)}\right]=\pi^{\mathsf T}\ee^{u\mathsf M(\vq)}\mathbf 1,
+\end{equation}
+where $\pi$ is the stationary vector of $\mathsf M(0)$. This is the lattice analogue of $\ee^{-q^2G(u)/2}$: everything about the trial enters through one small matrix.
+
+\paragraph{Binding.} Averaging over $\vq$ and doing the Laplace integral gives a resolvent:
+\begin{keyresult}{Memory-walk bound}
+\begin{equation}
+E_{\text{gs}}\le-2nJ+2n\,\pi_0\,c(\lambda_0)+(1-\pi_0)\big[c(\lambda_b)+(2n-1)c(\lambda_f)\big]-\frac{g^2}N\sum_{\vq}\pi^{\mathsf T}\big[\omega_0-\mathsf M(\vq)\big]^{-1}\mathbf 1 .
+\end{equation}
+Four parameters $(\lambda_0,\lambda_b,\lambda_f,\kappa)$; each evaluation costs one $(2n+1)\times(2n+1)$ solve per $\vq$-point.
+\end{keyresult}
+
+\paragraph{Results.} \Cref{fig:latenergy} compares the two trials with second-order perturbation theory and with strong-coupling perturbation theory in $J$ about the atomic limit,
+\begin{equation}
+E\approx-\frac{g^2}{\omega_0}-2nJ\ee^{-g^2/\omega_0^2}-\frac{2nJ^2}{\omega_0}\ee^{-2g^2/\omega_0^2}\sum_{m\ge1}\frac{(2g^2/\omega_0^2)^m}{m\cdot m!}.
+\end{equation}
+The last term comes from virtual hops to a neighbour: the overlap of the two displaced oscillators gives Poisson weights $\ee^{-g^2}g^{2m_1}/m_1!$ and $\ee^{-g^2}g^{2m_2}/m_2!$ for leaving $m_1$ and $m_2$ phonons, with energy denominator $(m_1+m_2)\omega_0$; it tends to $-nJ^2/E_p$ at large $g$. The memory walk improves on the renormalised walk everywhere, most at intermediate coupling. At strong coupling it captures about 96\% of this virtual-hopping correction, which the renormalised walk (Lang--Firsov) misses entirely: for 1D, $\gamma=1$, $\alpha_H=3$, it gives $-4.182$ against $-4.189$ from perturbation theory and $-4.005$ from Trial I. The optimal memory has $\lambda_b\gg J$ and $\kappa\to0$: brief excursions to a neighbour followed by a rapid return, the lattice picture of virtual hopping.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/lat_energy.pdf}
+\caption{Ground-state energy per unit coupling of the tight-binding Holstein model at $\gamma=1$ in (a) 1D and (b) 3D: renormalised walk (Trial I), memory walk (Trial III), second-order perturbation theory, and strong-coupling perturbation theory (shown where it lies below the weak-coupling result; at weak coupling, where it does not apply, it runs off the bottom of the frame). Both trials are rigorous upper bounds. In 3D both show a discontinuous large-to-small polaron switch near $\alpha_H\approx1.2$--1.4.}
+\label{fig:latenergy}
+\end{figure}
+
+\paragraph{The general family.} Any finite Markov-additive process gives a trial of this kind: the cost is a stationary average of $c(\lambda)$ over its jump rates, and the binding is a resolvent of its tilted generator. Memories longer than one step, several relaxation times, or hidden ``dressing'' states are all included. This family plays the role on the lattice that Gaussian processes with general $\Sigma(\tau)$ play in the continuum (\cref{fig:hierarchy}), and its optimisation over the generator is the lattice analogue of the self-consistent Gaussian of \cref{sec:optimal}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ box/.style={card=#1,minimum width=5.0cm,minimum height=0.85cm,font=\small}]
+\node[font=\bfseries] at (-4.4,4.6) {continuum (Brownian reference)};
+\node[font=\bfseries] at (4.4,4.6) {lattice (Poisson reference)};
+\node[box=slate] (c0) at (-4.4,3.6) {free electron};
+\node[box=navy] (c1) at (-4.4,2.4) {Feynman: one fictitious particle};
+\node[box=navy] (c2) at (-4.4,1.2) {$N$ fictitious particles};
+\node[box=navy] (c3) at (-4.4,0.0) {optimal Gaussian, $\rho_{\text{opt}}(\nu)$};
+\node[box=slate] (l0) at (4.4,3.6) {reference walk ($\lambda=J$)};
+\node[box=leaf] (l1) at (4.4,2.4) {renormalised walk ($J'$)};
+\node[box=leaf] (l2) at (4.4,1.2) {memory walk};
+\node[box=leaf] (l3) at (4.4,0.0) {general Markov-additive process};
+\foreach \a/\b in {c0/c1,c1/c2,c2/c3,l0/l1,l1/l2,l2/l3} \draw[->,thick] (\a) -- (\b);
+\draw[<->,thick,brick,dashed] (c3.east) -- node[above,font=\footnotesize,text=brick,align=center] {$a\to0$,\\$Ja^2$ fixed} (l3.west);
+\node[font=\footnotesize,text=slate,align=center] at (-4.4,-0.9) {bound: Jensen with Gaussian measure};
+\node[font=\footnotesize,text=slate,align=center] at (4.4,-0.9) {bound: relative entropy of jump processes};
+\end{tikzpicture}
+\caption{The two families of trial measures. In the continuum, trials are Gaussian processes characterised by a kernel $\Sigma(\tau)$ or spectral function $\rho(\nu)$. On the lattice, trials are jump processes characterised by a (tilted) generator. Each family is ordered by inclusion, so the bounds improve going down. The lattice family reduces to the continuum one only in the effective-mass limit.}
+\label{fig:hierarchy}
+\end{figure}
+
+\subsection{Benchmark against exact diagonalisation}\label{sec:latED}
+
+\paragraph{Method.} For one electron on a ring of $N$ sites the total momentum $K$ is conserved. Translating each configuration so that the electron sits at site 0, a basis state is specified by the phonon occupations $(n_0,\dots,n_{N-1})$, truncated at $\sum_in_i\le M$. In this basis the phonon energy and the on-site coupling $g(b_0+b_0^\dagger)$ act as usual, and a hop to $\pm1$ becomes a cyclic shift of the phonon configuration with amplitude $-J\ee^{\pm iK}$. The $K=0$ ground state is found by sparse Lanczos diagonalisation. We used $N=5$--10 and $M$ up to 34 (up to $6\times10^5$ states), and estimated the error from the spread between two choices of $(N,M)$; it is below $2\times10^{-3}\hbar\omega_0$ everywhere.
+
+\paragraph{Results.} \Cref{fig:latED} compares both trials with the exact energies in 1D at $\gamma=1$. Both lie above the exact result at every coupling, as rigorous bounds must. The memory walk improves on the renormalised walk everywhere, roughly halving its error at weak coupling and reducing it by one to two orders of magnitude at strong coupling. Its error is below 1\% for $\alpha_H\le0.25$ and for $\alpha_H\ge2.5$ (0.04\% at $\alpha_H=4$), and largest, about 6.7\%, at intermediate coupling ($\alpha_H\approx1.5$--1.75), just before its parameters switch to the strong-coupling form. The renormalised walk's error peaks at 14\% near $\alpha_H\approx2$. Strong-coupling perturbation theory is within 0.5\% for $\alpha_H\ge2.5$ but fails below $\alpha_H\approx1$. At intermediate coupling there is therefore room for richer trial generators (longer memories, several relaxation rates).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/lat_ed.pdf}
+\caption{(a) Ground-state energy of the 1D tight-binding Holstein model at $\gamma=1$: exact diagonalisation (stars), both variational bounds, and second-order and strong-coupling perturbation theory. (b) Relative error of the bounds at the exact-diagonalisation points; the exact values are converged in system size and phonon cutoff to better than $1.5\times10^{-3}\hbar\omega_0$.} \label{fig:latED}
+\end{figure}
+
+\paragraph{Optimal rates.} \Cref{fig:latparams} shows how the optimal memory walk changes with coupling. At weak coupling all rates are close to $J$ and the forgetting rate is $\kappa\approx1.2\omega_0$: memory lasts about one phonon period. Near $\alpha_H\approx1.75$ the structure changes abruptly: $\kappa\to0$, the outward rate $\lambda_0$ and the continuing rate $\lambda_f$ fall, and the return rate $\lambda_b$ grows well above $J$. The walker then sits on one site and makes brief excursions to a neighbour, returning quickly. The renormalised walk's $J'$ falls through the same region to the Lang--Firsov value $J\ee^{-g^2}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/lat_params.pdf}
+\caption{Optimal rates of the memory walk in 1D at $\gamma=1$, and the renormalised walk's $J'$. $\kappa$ is plotted at a floor of $10^{-3}$ where it vanishes.}
+\label{fig:latparams}
+\end{figure}
+
+\paragraph{Monte Carlo check of the formulas.} The binding term of the memory walk rests on the tilted-generator formula $\E_\pi[\ee^{i\vq\cdot(X_u-X_0)}]=\pi^{\mathsf T}\ee^{u\mathsf M(\vq)}\mathbf 1$. We checked it by simulating the walk directly with the Gillespie algorithm (exponential waiting times, then a jump chosen in proportion to its rate) over $4\times10^5$ time units and measuring the return probability. \Cref{fig:latmc} shows agreement to about $10^{-3}$ for both trials, together with sample paths: the memory walk spends long periods oscillating between two neighbouring sites.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/lat_mc.pdf}
+\caption{(a) Sample paths of the optimal renormalised walk and memory walk at $\alpha_H=1.5$ (1D, $\gamma=1$). (b) Return probability from the analytic formulas (lines) and from direct simulation (symbols).}
+\label{fig:latmc}
+\end{figure}
+
+\subsection{Real-time response on the lattice}\label{sec:latresponse}
+
+\paragraph{Current and diamagnetic weight.} With $X$ the position operator (lattice units), $j=i[H,X_x]=iJ\sum_{\ve}e_x|x+\ve\rangle\langle x|$, diagonal in momentum with $j=\sum_{\vk}v_{\vk}n_{\vk}$, $v_{\vk}=2J\sin k_x$. In the jump representation a current insertion is a jump in direction $\pm\hat x$, the stochastic differential $\dd X_x=\sum_{\ve}e_x\,\dd N_{\ve}$. The diamagnetic weight in \cref{eq:kubo} is the kinetic energy per direction,
+\begin{equation}
+\chi_0=\avg{i[j,X_x]}=\sum_{\vk}n_{\vk}\,\partial^2_{k_x}\epsilon_{\vk}=\avg{2J\cos k_x},
+\end{equation}
+and replaces $1/m_0$. In the walk it is the mean rate of jumps along $\pm\hat x$, $\chi_0=\E[N_{+\hat x}+N_{-\hat x}]/\beta$, because the Feynman--Kac weight carries $J^N$ and so $\avg{-H_{\text{kin}}}=J\partial_J\ln Z/\beta=\E[N]/\beta$.
+
+\paragraph{An exact link between conductivity and the walk.} The identity \cref{eq:FDT} holds for any Hamiltonian, so it holds here with $x$ the lattice coordinate and $W(\tau)$ the mean-square displacement of the \emph{interacting} walk, computed with the exact measure of \cref{eq:latZ}. The lattice conductivity is therefore encoded in imaginary-time displacement statistics of the jump process, which lattice Monte Carlo samples directly; its analytic continuation is ill-posed, which is why we again use the memory function.
+
+\paragraph{The lattice force.} For a single band $[H_{\text{kin}},j]=0$, so $F=i[H_{\text{int}},j]$. With $H_{\text{int}}=\frac g{\sqrt N}\sum_{\vq}\rho_{\vq}\varphi_{\vq}$, $\rho_{\vq}=\sum_{\vk}c^\dagger_{\vk+\vq}c_{\vk}$, $\varphi_{\vq}=b_{\vq}+b^\dagger_{-\vq}$, and $[c^\dagger_{\vk+\vq}c_{\vk},n_{\vk'}]=c^\dagger_{\vk+\vq}c_{\vk}(\delta_{\vk\vk'}-\delta_{\vk+\vq,\vk'})$,
+\begin{equation}
+F=\frac{ig}{\sqrt N}\sum_{\vq}\varphi_{\vq}\sum_{\vk}\big(v_{\vk}-v_{\vk+\vq}\big)c^\dagger_{\vk+\vq}c_{\vk}.
+\end{equation}
+For a parabolic band $v_{\vk+\vq}-v_{\vk}=q_x$ and this reduces to the continuum force.
+
+\paragraph{Factorised force correlation.} As in \cref{sec:response}, evaluate $\avg{F(t)F(0)}$ with free phonons and the electron in the trial system. For a trial with a band $\epsilon'_{\vk}$ and occupation $n_{\vk}\propto\ee^{-\beta\epsilon'_{\vk}}$:
+\begin{equation}
+\avg{F(t)F(0)}=\frac{g^2}N\sum_{\vq}D(t)\sum_{\vk}n_{\vk}\big(v_{\vk+\vq}-v_{\vk}\big)^2\ee^{i(\epsilon'_{\vk}-\epsilon'_{\vk+\vq})t}.
+\end{equation}
+The vertex uses the true velocity (the operator is exact); the dynamics and occupations are those of the trial. Fourier transforming and using \cref{eq:SigmaFHIP}:
+\begin{keyresult}{Lattice memory function with the renormalised-walk trial}
+\begin{gather}
+\Gamma(\Omega)=\frac{1-\ee^{-\beta\Omega}}{2\Omega\chi_0}\,\tilde C(\Omega),\\
+\tilde C(\Omega)=\frac{2\pi g^2}N\sum_{\vq,\vk}n_{\vk}\big(v_{\vk+\vq}-v_{\vk}\big)^2\nonumber\\
+\times\Big[(n_B+1)\,\delta\big(\Omega-\omega_0-\epsilon'_{\vk+\vq}+\epsilon'_{\vk}\big)+n_B\,\delta\big(\Omega+\omega_0-\epsilon'_{\vk+\vq}+\epsilon'_{\vk}\big)\Big],\nonumber
+\end{gather}
+with $\epsilon'_{\vk}=-2J'\sum_i\cos k_i$, $n_B=(\ee^{\beta\omega_0}-1)^{-1}$, $\chi_0=\avg{2J\cos k_x}_{n}$, and $\mu_{\text{DC}}=\chi_0/\Gamma(0)=2\chi_0^2/\beta\tilde C(0)$ in units $ea^2/\hbar$.
+\end{keyresult}
+In 1D the $\vq$-integral is done on the energy shell: for each $k$ the final momenta solve $\cos k'=\cos k\pm\omega_0/2J'$ and contribute $1/(2J'|\sin k'|)$. \Cref{fig:latmobility} shows the result with $J'$ minimised at each temperature. The optimal $J'$ is non-monotonic: thermal phonons first narrow the band and then, above $k_BT\approx\hbar\omega_0$, the walk recovers its bare hopping.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/lat_mobility.pdf}
+\caption{Tight-binding Holstein model in 1D at $\gamma=1$ with the renormalised-walk trial. (a) DC mobility from the lattice memory function (solid) and with the bare band $J'=J$ in the dynamics (dotted). (b) The optimal renormalised hopping $J'/J$ from the finite-temperature bound.}
+\label{fig:latmobility}
+\end{figure}
+
+\paragraph{The narrow-band limit.} When $4nJ'<\omega_0$, no one-phonon transition fits inside the trial band, $\tilde C(0)=0$ and $\mu_{\text{DC}}=\infty$. Transport in this regime is by multi-phonon processes (small-polaron hopping), which a trial with no internal structure cannot supply at this order. This is the lattice counterpart of the fact that FHIP needs the fictitious particle: the internal frequency $v$ provides the thresholds $1+nv$ of \cref{sec:DSG}.
+
+\paragraph{Memory walks in real time.} For a Markov-additive trial the electron correlator is built from the tilted generator. In imaginary time, between the two current-vertex insertions, the trial evolves as $\ee^{\tau\mathsf M(\vq)}$. Writing $-\mathsf M(\vq)=\sum_m\nu_m(\vq)\,\mathsf P_m(\vq)$ in terms of its eigenvalues and spectral projectors, every trial correlator is a sum $\sum_mc_m(\vq)\ee^{-\tau\nu_m(\vq)}$, and the continuation $\tau\to it$ gives transitions at $\Omega=\pm\omega_0+\Rea\nu_m(\vq)$. The relaxation rates of the hidden state thus act as internal excitation energies, opening multi-phonon-like channels in a narrow band, exactly as $v$ does for Feynman's model. If the trial is time-reversal symmetric (reversible), $\mathsf M(\vq)$ is similar to a Hermitian matrix, the $\nu_m$ are real and non-negative, and the $c_m$ are non-negative: the trial then defines a positive spectral function, and the continuation is a bona fide set of transition energies with weights. The memory walk above is not reversible, because its rates after a jump depend on the jump's direction, which breaks detailed balance on the joint $(X,s)$ space; accordingly its $\mathsf M(\vq)$ has complex eigenvalues at large $q$; its continuation contains damped oscillations rather than sharp lines. Constructing reversible memory walks, and optimising them self-consistently in the spirit of \cref{sec:optimal2}, is the natural next step for a lattice theory of polaron transport.

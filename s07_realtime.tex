@@ -1,0 +1,151 @@
+\section{Real-time path integrals and the influence functional}\label{sec:realtime}
+
+The free energy needs only imaginary time. Transport needs the evolution of the electron in real time, coupled to a phonon bath that it continually excites. This section derives the reduced density matrix of the electron as a double path integral, integrates out the phonons exactly to obtain the Feynman--Vernon influence functional, and uses it to derive the memory function and mobility from the mean force on the electron. \Cref{sec:response} then rederives the same result from the Kubo formula.
+
+\subsection{The density matrix as a double path integral}
+
+\paragraph{Evolution.} A density matrix evolves as $\rho(t)=U(t)\rho(0)U^\dagger(t)$ with $U(t)=\mathcal T\ee^{-i\int_0^tH(s)\dd s}$. In the position representation,
+\begin{equation}
+\langle x_f|\rho(t)|x_f'\rangle=\int\dd x_i\,\dd x_i'\;K(x_f,t;x_i,0)\,\langle x_i|\rho(0)|x_i'\rangle\,K^*(x_f',t;x_i',0),
+\end{equation}
+where $K=\langle x_f|U(t)|x_i\rangle$ is the propagator.
+
+\paragraph{Two paths.} Each propagator is a real-time path integral, obtained exactly as in \cref{sec:freePI} with $\Delta\tau\to i\Delta t$: $K=\int\mathcal Dx\,\ee^{iS[x]}$ with $S=\int(\frac12\dot x^2-V)\dd t$. The density matrix is therefore a double path integral over a \emph{forward} path $x(s)$ (from $U$) and a \emph{backward} path $x'(s)$ (from $U^\dagger$):
+\begin{equation}
+\langle x_f|\rho(t)|x_f'\rangle=\int\dd x_i\,\dd x_i'\int_{x_i}^{x_f}\!\mathcal Dx\int_{x_i'}^{x_f'}\!\mathcal Dx'\;\ee^{\,i(S[x]-S[x'])}\,\langle x_i|\rho(0)|x_i'\rangle .
+\end{equation}
+Expectation values follow from the diagonal, e.g.\ $\avg{x(t)}=\int\dd x_f\,x_f\langle x_f|\rho(t)|x_f\rangle$, so the two paths are joined at the final time (\cref{fig:keldysh}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm,decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=2.6mm]}}}]
+\draw[ultra thick,navy,postaction={decorate}] (0,0.45) -- (8,0.45);
+\draw[ultra thick,brick,postaction={decorate}] (8,-0.45) -- (0,-0.45);
+\draw[ultra thick,slate] (8,0.45) arc (90:-90:0.45);
+\node[navy,left] at (0,0.45) {$x(s)$, forward: $\ee^{iS[x]}$};
+\node[brick,left] at (0,-0.45) {$x'(s)$, backward: $\ee^{-iS[x']}$};
+\node[right,align=left] at (8.6,0) {join at $t$:\\$x(t)=x'(t)$};
+\draw[ultra thick,leaf,postaction={decorate}] (0,-0.45) -- (0,-2.0);
+\node[leaf,right,align=left] at (0.15,-1.4) {initial state $\rho(0)$ (thermal: an imaginary-time leg of length $\beta$)};
+\foreach \a/\b in {1.6/3.4,2.8/5.6,4.6/6.8} \draw[phonon] (\a,0.42) to[bend right=12] (\b,-0.42);
+\node[amber!80!black,font=\small] at (4.0,1.15) {influence functional $\ee^{\Phi[x,x']}$ couples the two branches};
+\end{tikzpicture}
+\caption{The closed time path. The density matrix at time $t$ is a sum over forward and backward paths, weighted by $\ee^{i(S[x]-S[x'])}$ and, after the phonons are traced out, by the influence functional. If the initial state is thermal for the coupled system, an imaginary-time leg is attached; the factorised approximation drops it.}
+\label{fig:keldysh}
+\end{figure}
+
+\subsection{Tracing out the bath: the influence functional}
+
+\paragraph{Factorised initial state.} Take $\rho(0)=\rho_{\text{el}}(0)\otimes\rho_{\text{ph}}$ with $\rho_{\text{ph}}=\ee^{-\beta H_{\text{ph}}}/Z_{\text{ph}}$, the free phonons in equilibrium. (The coupled equilibrium state is not a product; the consequences of this approximation are discussed in \cref{sec:FHIPfact}.) Tracing over the phonons gives the reduced density matrix of the electron:
+\begin{keyresult}{Reduced density matrix and influence functional}
+\begin{equation}
+\langle x_f|\rho_{\text{el}}(t)|x_f'\rangle=\int\dd x_i\,\dd x_i'\iint\mathcal Dx\,\mathcal Dx'\;\ee^{\,i(S_{\text{el}}[x]-S_{\text{el}}[x'])}\;\mathcal F[x,x']\;\langle x_i|\rho_{\text{el}}(0)|x_i'\rangle,
+\end{equation}
+\begin{equation}
+\mathcal F[x,x']=\Tr_{\text{ph}}\!\Big[U_{\text{ph}}[x](t)\;\rho_{\text{ph}}\;U^\dagger_{\text{ph}}[x'](t)\Big],
+\end{equation}
+where $U_{\text{ph}}[x]$ evolves the phonons in the presence of the electron moving along the classical path $x(s)$.
+\end{keyresult}
+For a given pair of paths the electron is just a time-dependent classical source for the phonons, and $\mathcal F$ measures how much the phonon states produced by the two sources overlap. $\mathcal F[x,x]=1$ for identical paths (unitarity).
+
+\paragraph{Interaction picture.} With $H_{\text{ph}}+V_x(s)$ and $V_x(s)=\sum_{\vq}\big(M_{\vq}\rho_{\vq}(s)b_{\vq}+\text{h.c.}\big)$, $\rho_{\vq}(s)=\ee^{i\vq\cdot\vr(s)}$, write $U_{\text{ph}}[x]=\ee^{-iH_{\text{ph}}t}\,\mathcal T\exp[-i\int_0^tV_x(s)\dd s]$ with $b_{\vq}\to b_{\vq}\ee^{-i\omega_0s}$ inside $V_x$. The free factors cancel in the trace:
+\begin{equation}
+\mathcal F[x,x']=\avg{\tilde{\mathcal T}\ee^{\,i\int_0^tV_{x'}(s)\dd s}\;\mathcal T\ee^{-i\int_0^tV_x(s)\dd s}}_{\text{ph}},
+\end{equation}
+with $\tilde{\mathcal T}$ anti-time ordering. This is a time-ordered exponential on the closed contour of \cref{fig:keldysh}.
+
+\paragraph{The cumulant expansion terminates.} $V$ is linear in the phonon operators and the phonon state is Gaussian, so by Wick's theorem all contour cumulants beyond the second vanish. $\ln\mathcal F$ is therefore exactly the second-order cumulant. On the contour, operators on the backward branch stand to the left of those on the forward branch, and each branch carries its own ordering:
+\begin{equation}
+\ln\mathcal F=-\!\int_0^t\!\!\dd s\!\int_0^s\!\!\dd u\avg{V_x(s)V_x(u)}-\!\int_0^t\!\!\dd s\!\int_0^s\!\!\dd u\avg{V_{x'}(u)V_{x'}(s)}+\!\int_0^t\!\!\dd s\!\int_0^t\!\!\dd u\avg{V_{x'}(s)V_x(u)} .
+\end{equation}
+The first-order terms vanish because $\avg{b}=0$.
+
+\paragraph{The bath correlation.} Using $\avg{b_{\vq}(s)b^\dagger_{\vq}(u)}=(n+1)\ee^{-i\omega_0(s-u)}$, $\avg{b^\dagger_{\vq}(s)b_{\vq}(u)}=n\,\ee^{i\omega_0(s-u)}$ and symmetrising over $\pm\vq$ ($\rho_{-\vq}=\rho^*_{\vq}$):
+\begin{equation}
+\avg{V_y(s)V_z(u)}=\sum_{\vq}|M_{\vq}|^2\,\rho^y_{\vq}(s)\,\rho^{z*}_{\vq}(u)\,D(s-u),\qquad D(\tau)=(n+1)\ee^{-i\omega_0\tau}+n\,\ee^{i\omega_0\tau},
+\end{equation}
+with $D(-\tau)=D(\tau)^*$; $D(\tau)=D_\beta(i\tau)$ is the real-time continuation of \cref{eq:Dbeta}.
+
+\paragraph{Collect.} Split the last double integral into $u<s$ and $u>s$ and relabel the second part. With $\rho\equiv\rho^x_{\vq}$ and $\rho'\equiv\rho^{x'}_{\vq}$ the four terms are, for $u<s$,
+\begin{equation}
+-\rho(s)\rho^*(u)D,\quad-\rho'(u)\rho'^*(s)D^*,\quad+\rho'(s)\rho^*(u)D,\quad+\rho'(u)\rho^*(s)D^*,
+\end{equation}
+with $D\equiv D(s-u)$. The first and third combine to $-[\rho(s)-\rho'(s)]\rho^*(u)D$. The second and fourth combine to $D^*\rho'(u)[\rho(s)-\rho'(s)]^*$, which becomes $D^*[\rho(s)-\rho'(s)]\rho'^*(u)$ after $\vq\to-\vq$. Hence:
+\begin{keyresult}{Feynman--Vernon influence functional for the Fr\"ohlich coupling}
+\begin{equation}
+\begin{gathered}
+\ln\mathcal F[x,x']=-\sum_{\vq}|M_{\vq}|^2\int_0^t\!\!\dd s\int_0^s\!\!\dd u\;\Big[\ee^{i\vq\cdot\vr(s)}-\ee^{i\vq\cdot\vr'(s)}\Big]\\
+\times\Big[D(s-u)\,\ee^{-i\vq\cdot\vr(u)}-D^*(s-u)\,\ee^{-i\vq\cdot\vr'(u)}\Big].\label{eq:FV}
+\end{gathered}
+\end{equation}
+For a coupling linear in the coordinate ($\ee^{i\vq\cdot\vr}\to\vr$) this is the familiar form $-\int\!\!\int[\vr-\vr'](s)\cdot[\alpha(s-u)\vr(u)-\alpha^*(s-u)\vr'(u)]$ with $\alpha\propto D$.
+\end{keyresult}
+
+\paragraph{Check: imaginary time.} Setting $t=-i\beta$, dropping the backward path and continuing $D(s-u)\to D_\beta(\tau-\sigma)$, the double integral over $u<s$ with the factor $-i\cdot-i$ from $\dd s\,\dd u$ reproduces $+\frac12\sum|M_{\vq}|^2\iint D_\beta\,\ee^{i\vq\cdot[\vr(\tau)-\vr(\sigma)]}$, the exponent of \cref{eq:Seff}. The imaginary-time and real-time results come from the same bath.
+
+\subsection{Sum and difference coordinates: friction and noise}
+
+Write $\mathbf X=(\vr+\vr')/2$ (the ``classical'' path) and $\boldsymbol\xi=\vr-\vr'$ (the quantum deviation). Exactly,
+\begin{equation}
+\ee^{i\vq\cdot\vr(s)}-\ee^{i\vq\cdot\vr'(s)}=2i\sin\!\big(\tfrac12\vq\cdot\boldsymbol\xi(s)\big)\,\ee^{i\vq\cdot\mathbf X(s)} .
+\end{equation}
+
+\paragraph{First order in $\xi$: friction.} Setting $\boldsymbol\xi(u)=0$ in the second bracket of \cref{eq:FV} gives $(D-D^*)\ee^{-i\vq\cdot\mathbf X(u)}=2i\Img D\,\ee^{-i\vq\cdot\mathbf X(u)}$, and $2i\sin(\vq\cdot\boldsymbol\xi/2)\approx i\vq\cdot\boldsymbol\xi$. Hence
+\begin{equation}
+\ln\mathcal F\approx i\int_0^t\dd s\;\boldsymbol\xi(s)\cdot\mathbf F_{\text{cl}}[\mathbf X](s),
+\end{equation}
+with
+\begin{equation}
+\mathbf F_{\text{cl}}(s)=2\sum_{\vq}\vq|M_{\vq}|^2\int_0^s\dd u\;\Img D(s-u)\,\sin\!\big(\vq\cdot[\mathbf X(s)-\mathbf X(u)]\big),
+\end{equation}
+after symmetrising over $\pm\vq$. A term $i\int\boldsymbol\xi\cdot\mathbf F$ in the exponent is exactly how an external force enters the double path integral ($S[x]-S[x']\ni\int\boldsymbol\xi\cdot\mathbf F$ to first order), so $\mathbf F_{\text{cl}}[\mathbf X]$ is the retarded force the phonons exert on a classical path. Its memory kernel is $\Img D$, the dissipative part of the bath response.
+
+\paragraph{Second order in $\xi$: noise.} The terms quadratic in $\boldsymbol\xi$ involve $\Rea D$, the symmetrised bath correlation, and give the Gaussian weight of a fluctuating force. For a linear coupling the expansion stops here and the double path integral is equivalent to a generalised Langevin equation $\ddot{\mathbf X}=\mathbf F_{\text{cl}}[\mathbf X]+\boldsymbol\eta$, whose noise $\boldsymbol\eta$ has correlations $\propto\Rea D$. The relation between $\Img D$ (friction) and $\Rea D=\coth(\beta\omega_0/2)\cos\omega_0\tau$ against $-\sin\omega_0\tau$ (noise) is the fluctuation--dissipation theorem. For the Fr\"ohlich coupling the expansion does not stop, and the higher orders in $\boldsymbol\xi$ are the quantum (recoil) corrections that the FHIP approximation keeps through the trial correlation $\ee^{-q^2G/2}$.
+
+\subsection{The mean force and the FHIP memory function}\label{sec:meanforce}
+
+\paragraph{An exact equation of motion.} From the Heisenberg equations, with a field $E(t)$ along $x$,
+\begin{equation}
+\frac{\dd^2}{\dd t^2}\avg{x(t)}=E(t)+\avg{F_x(t)},\qquad F_x=-\partial_xH_{\text{int}} .
+\end{equation}
+In the double path integral this is the stationarity condition in $\boldsymbol\xi$ at the endpoint. All the difficulty is in $\avg{F_x(t)}$.
+
+\paragraph{Second order in the coupling.} To second order in $M_{\vq}$ (one phonon line, the order kept in \cref{eq:FV}),
+\begin{equation}
+\avg{F_x(t)}=2\int_0^\infty\dd s\;\Img\avg{F_x(t)\,H_{\text{int}}(t-s)} .
+\end{equation}
+Equivalently, it is $-i$ times the functional derivative of $\ln\mathcal F$ with respect to $\xi(t)$, averaged over the electron's paths.
+
+\paragraph{The FHIP ensemble.} The electron's paths are taken from the trial system \emph{driven by the field}. The trial system is harmonic, so a classical force shifts its position operator by a c-number: $\vr(t)=\bar{\mathbf X}(t)+\vr_0(t)$, with $\bar{\mathbf X}$ the mean trajectory and $\vr_0$ the undriven fluctuations. Then
+\begin{equation}
+\avg{\ee^{i\vq\cdot\vr(t)}\ee^{-i\vq\cdot\vr(t-s)}}=\ee^{i\vq\cdot[\bar{\mathbf X}(t)-\bar{\mathbf X}(t-s)]}\,\ee^{-q^2G(s)/2},
+\end{equation}
+exactly for the trial, with $G(s)$ its real-time correlation. Repeating the pairing of \cref{sec:tf} (with $\mathbf Vs$ replaced by $\bar{\mathbf X}(t)-\bar{\mathbf X}(t-s)$):
+\begin{equation}
+\avg{F_x(t)}=2\sum_{\vq}q_x|M_{\vq}|^2\int_0^\infty\dd s\;\sin\!\big(q_x[\bar X(t)-\bar X(t-s)]\big)\,\Img\!\big[D(s)\ee^{-q^2G(s)/2}\big].\label{eq:meanforce}
+\end{equation}
+For a uniform drift $\bar X=Vt$ this is the Thornber--Feynman force of \cref{eq:tfgen}.
+
+\paragraph{Linear response.} For a weak field $\sin(q_x\Delta\bar X)\approx q_x\Delta\bar X$. Defining the force correlation
+\begin{equation}
+S(s)=2\sum_{\vq}q_x^2|M_{\vq}|^2D(s)\,\ee^{-q^2G(s)/2},
+\end{equation}
+the mean force becomes
+\begin{equation}
+\avg{F_x(t)}=\int_0^\infty\dd s\;\Img S(s)\,\big[\bar X(t)-\bar X(t-s)\big].
+\end{equation}
+
+\paragraph{The impedance.} Take $\bar X(t)=X_\Omega\ee^{-i\Omega t}$ and identify $\bar X$ with $\avg x$ in the exact equation of motion (this closure is FHIP's impedance choice). Then $\avg{F_x}=X_\Omega\ee^{-i\Omega t}\int_0^\infty\Img S(s)(1-\ee^{i\Omega s})\dd s=-\Omega\Sigma(\Omega)\,X_\Omega\ee^{-i\Omega t}$ with $\Sigma$ exactly as in \cref{eq:SigmaFHIP}. The equation of motion becomes $-\Omega^2X_\Omega=E_\Omega-\Omega\Sigma X_\Omega$. With the velocity $v_\Omega=-i\Omega X_\Omega$:
+\begin{keyresult}{Memory function and mobility from the mean force}
+\begin{equation}
+v_\Omega\big[-i\Omega+i\Sigma(\Omega)\big]=E_\Omega\quad\Longrightarrow\quad\sigma(\Omega)=\frac{v_\Omega}{E_\Omega}=\frac{i}{\Omega-\Sigma(\Omega)},
+\end{equation}
+\begin{equation}
+\frac1{\mu_{\text{DC}}}=-\Img\Sigma(0)=-\int_0^\infty t\,\Img S(t)\,\dd t .
+\end{equation}
+\end{keyresult}
+This is the FHIP result. The influence-functional route makes the physical content clear: the electron feels the retarded friction of \cref{eq:FV} acting on its mean motion, evaluated with the quantum fluctuations of the trial system.
+
+\subsection{What the factorised initial state costs}\label{sec:FHIPfact}
+
+Two approximations enter. (i) The initial state is a product of electron and free-phonon equilibria, and the phonon correlation $D$ is that of free phonons; the imaginary-time leg that would build in the initial electron--phonon correlations (\cref{fig:keldysh}) is dropped. (ii) The electron's fluctuations are those of the trial system. At high temperature, and at any temperature for the bulk of the spectrum, these are mild. At low temperature and weak coupling the first is not. The resulting mobility has the prefactor $3/2\beta$ relative to the Boltzmann result (\cref{sec:contour}), a known artefact traced by Los and Sels to the initial condition and to the relaxation-time approximation. Thornber's self-consistent theory (\cref{sec:thornber}) relaxes (ii); relaxing (i) requires the full contour, including the imaginary-time leg.

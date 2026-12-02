@@ -1,0 +1,312 @@
+\section{Linear response: the Kubo memory function, mobility and spectra}\label{sec:response}
+
+\Cref{sec:meanforce} derived the FHIP memory function from the mean force in the influence-functional picture. Here we derive it a second way, from the Kubo formula through an exact memory-function identity (G\"otze and W\"olfle). The two routes give the same $\Sigma(\Omega)$; the Kubo route states the approximation as a statement about one correlation function, carries over unchanged to the lattice (\cref{sec:latresponse}), and leads to the contour representation used in practice.
+
+\subsection{Kubo formula and the exact memory-function identity}
+
+\paragraph{Set-up.} A uniform field $E(t)=E_0\ee^{-i\Omega t}$ along $x$ couples to the dipole $-x$ (charge $e=1$). Define the retarded correlator $\langle\!\langle A;B\rangle\!\rangle_\Omega=-i\int_0^\infty\dd t\,\ee^{i\Omega t}\avg{[A(t),B]}$, the current $j=i[H,x]$ and the force $F=i[H,j]=\dot j$. For one carrier, linear response gives
+\begin{equation}
+\sigma(\Omega)=\frac{i}{\Omega}\Big[\chi_0+\langle\!\langle j;j\rangle\!\rangle_\Omega\Big],\qquad\chi_0=\avg{i[j,x]},\label{eq:kubo}
+\end{equation}
+where $\chi_0$ is the diamagnetic (f-sum) weight: $\chi_0=1/m_0=1$ for a parabolic band.
+
+\paragraph{Derivation of \cref{eq:kubo}.} The perturbation is $H'(t)=-x\,E(t)$. Linear response gives $\delta\avg{j}(\Omega)=-\langle\!\langle j;x\rangle\!\rangle_\Omega E(\Omega)$. Differentiating $\langle\!\langle A;B\rangle\!\rangle_\Omega$ by parts in $t$, using $\dot A=i[H,A]$ and the step function at $t=0$, gives the two equation-of-motion identities
+\begin{equation}
+\Omega\langle\!\langle A;B\rangle\!\rangle_\Omega=\avg{[A,B]}+\langle\!\langle[A,H];B\rangle\!\rangle_\Omega=\avg{[A,B]}-\langle\!\langle A;[B,H]\rangle\!\rangle_\Omega .\label{eq:EOM}
+\end{equation}
+With $A=j$, $B=x$ and $[x,H]=ij$ (since $j=i[H,x]$), the second form gives $\Omega\langle\!\langle j;x\rangle\!\rangle=\avg{[j,x]}-i\langle\!\langle j;j\rangle\!\rangle$. Writing $\avg{[j,x]}=-i\chi_0$ and dividing by $-\Omega$ gives $\sigma=\delta\avg j/E=\frac i\Omega[\chi_0+\langle\!\langle j;j\rangle\!\rangle_\Omega]$.
+
+\paragraph{Equations of motion.} Apply \cref{eq:EOM} with $[j,H]=-[H,j]=iF$. The first form with $A=B=j$ gives $\Omega\langle\!\langle j;j\rangle\!\rangle=i\langle\!\langle F;j\rangle\!\rangle$, since $[j,j]=0$. The second form with $A=F$, $B=j$ gives $\Omega\langle\!\langle F;j\rangle\!\rangle=\avg{[F,j]}-i\langle\!\langle F;F\rangle\!\rangle$. Combining, $\Omega^2\langle\!\langle j;j\rangle\!\rangle=i\avg{[F,j]}+\langle\!\langle F;F\rangle\!\rangle_\Omega$. Setting $\Omega=0$ (where the left side vanishes) fixes $i\avg{[F,j]}=-\langle\!\langle F;F\rangle\!\rangle_0$, so
+\begin{equation}
+\langle\!\langle j;j\rangle\!\rangle_\Omega=\frac{1}{\Omega^2}\Big[\langle\!\langle F;F\rangle\!\rangle_\Omega-\langle\!\langle F;F\rangle\!\rangle_0\Big].\label{eq:jjFF}
+\end{equation}
+This is exact; the subtraction at $\Omega=0$ arises from the equal-time commutators.
+
+\paragraph{The memory function.} Write, without approximation,
+\begin{equation}
+\sigma(\Omega)=\frac{i\chi_0}{\Omega-\Sigma(\Omega)}.\label{eq:sigmaSigma}
+\end{equation}
+Comparing with \cref{eq:kubo} at lowest order in the coupling, $\sigma\approx\frac{i\chi_0}\Omega(1+\Sigma/\Omega)$, identifies $\chi_0\Sigma/\Omega=\langle\!\langle j;j\rangle\!\rangle_\Omega$, so with \cref{eq:jjFF}:
+\begin{equation}
+\Sigma(\Omega)\approx\frac{\langle\!\langle F;F\rangle\!\rangle_\Omega-\langle\!\langle F;F\rangle\!\rangle_0}{\chi_0\,\Omega}.\label{eq:GW}
+\end{equation}
+This is the G\"otze--W\"olfle approximation~\cite{GotzeWolfle1972}. The force $F$ is proportional to the coupling, so the error is of higher order in the coupling \emph{if} the correlator is evaluated in the uncoupled system. FHIP's approximation, in this language, is to evaluate $\langle\!\langle F;F\rangle\!\rangle$ not in the uncoupled system but with the electron moving according to the optimised trial model, and to place the result in the denominator of \cref{eq:sigmaSigma} (the impedance) rather than expand $\sigma$. This is the same closure as identifying the trial-driven mean path with $\avg x$ at the end of \cref{sec:meanforce}. For a harmonic bath linearly coupled to $x$ it is exact for any harmonic trial system, because impedances of linearly coupled oscillators add.
+
+\paragraph{From correlators to correlation functions.} Let $C(t)=\avg{F(t)F(0)}$. Then $\avg{[F(t),F]}=C(t)-C(-t)=2i\Img C(t)$, so $\langle\!\langle F;F\rangle\!\rangle_\Omega=2\int_0^\infty\ee^{i\Omega t}\Img C(t)\dd t$. Defining $S(t)=2C(t)/\chi_0$:
+\begin{keyresult}{Memory function in terms of the force correlation}
+\begin{equation}
+\Sigma(\Omega)=\frac1\Omega\int_0^\infty\dd t\,\left(\ee^{i\Omega t}-1\right)\Img S(t),\qquad S(t)=\frac{2}{\chi_0}\avg{F(t)F(0)},\label{eq:SigmaFHIP}
+\end{equation}
+\begin{equation}
+\begin{gathered}
+\Rea\sigma(\Omega)=\frac{\chi_0\,\Gamma(\Omega)}{[\Omega-\Rea\Sigma(\Omega)]^2+\Gamma(\Omega)^2},\qquad\Gamma\equiv-\Img\Sigma\ge0,\\[3pt]
+\mu_{\text{DC}}=\frac{\chi_0}{\Gamma(0)},\qquad M(T)=1-\lim_{\Omega\to0}\frac{\Rea\Sigma}{\Omega}.
+\end{gathered}
+\end{equation}
+\end{keyresult}
+
+\subsection{The force correlation for the continuum model}
+
+\paragraph{The force.} For $H$ of \cref{eq:Hfroh}, $j=p_x$ and $F=i[H,p_x]=-\partial_xH_{\text{int}}$:
+\begin{equation}
+F=-i\sum_{\vq}q_x\left(M_{\vq}b_{\vq}\ee^{i\vq\cdot\vr}-M_{\vq}^*b^\dagger_{\vq}\ee^{-i\vq\cdot\vr}\right).
+\end{equation}
+
+\paragraph{Factorisation.} (\Cref{fig:bubble}.) Evaluate $\avg{F(t)F(0)}$ with free phonons and with the electron in the trial system. Only terms pairing $b_{\vq}$ with $b^\dagger_{\vq}$ survive. Using $\avg{b_{\vq}(t)b^\dagger_{\vq}}=(n+1)\ee^{-it}$, $\avg{b_{\vq}^\dagger(t)b_{\vq}}=n\ee^{it}$, and the symmetry $\vq\to-\vq$:
+\begin{equation}
+\avg{F(t)F(0)}=\sum_{\vq}|M_{\vq}|^2q_x^2\,D(t)\,\avg{\ee^{i\vq\cdot\vr(t)}\ee^{-i\vq\cdot\vr(0)}}_0,\qquad D(t)=(n+1)\ee^{-it}+n\ee^{it}=D_\beta(\tau\!=\!it).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+\coordinate (L) at (0,0); \coordinate (R) at (6,0);
+\draw[phonon] (L) to[bend left=50] node[above=7pt,text=amber!80!black] {phonon $D(t)=(n+1)\ee^{-i\omega_0t}+n\,\ee^{i\omega_0t}$} (R);
+\draw[navy,double,double distance=1.6pt,thick] (L) to[bend right=50] node[below=7pt,text=navy] {trial electron $\avg{\ee^{i\vq\cdot\vr(t)}\ee^{-i\vq\cdot\vr(0)}}_0=\ee^{-q^2G(t)/2}$} (R);
+\fill[brick] (L) circle (3pt) node[left=4pt,yshift=6pt,text=brick] {$F(0)$};
+\fill[brick] (R) circle (3pt) node[right=4pt,yshift=6pt,text=brick] {$F(t)$};
+\node[brick,font=\footnotesize,left=4pt] at (0,-0.38) {$-iq_xM_{\vq}$};
+\node[brick,font=\footnotesize,right=4pt] at (6,-0.38) {$iq_xM^*_{\vq}$};
+\end{tikzpicture}
+\caption{The force--force correlation $\avg{F(t)F(0)}$ in the factorised approximation: the two force vertices are joined by a free phonon propagator (wavy) and by the trial electron's density correlation (double line). Summing over $\vq$ gives $S(t)$.}
+\label{fig:bubble}
+\end{figure}
+
+\paragraph{Trial correlator in real time.} The trial system is harmonic, so its real-time correlators are the analytic continuations $\tau\to it$ of the imaginary-time ones (\cref{eq:densdens}): $\avg{\ee^{i\vq\cdot\vr(t)}\ee^{-i\vq\cdot\vr(0)}}_0=\ee^{-q^2G(t)/2}$ with $G(t)=G_\beta(it)$. Then \cref{eq:qsum2} with $q_x^2\to q^2/3$ gives:
+\begin{keyresult}{FHIP force correlation (Fr\"ohlich, one mode)}
+\begin{gather}
+S(t)=\frac{2\alpha}{3\sqrt\pi}\,D(t)\,G(t)^{-3/2},\qquad D(t)=\frac{\cosh(\beta/2-it)}{\sinh(\beta/2)},\\
+G(t)=\frac{w^2}{v^2}\,it\left(1-\frac{it}\beta\right)+\frac{v^2-w^2}{v^3}\,\frac{\cosh(v\beta/2)-\cosh\big(v(\beta/2-it)\big)}{\sinh(v\beta/2)},\nonumber\\
+G(t)\xrightarrow{T=0}\frac{w^2}{v^2}it+\frac{v^2-w^2}{v^3}\left(1-\ee^{-ivt}\right).\nonumber
+\end{gather}
+The branch of $G^{-3/2}$ is fixed by continuity from $G\approx it$ at small $t$.
+\end{keyresult}
+$S(t)$ is the correlation of the phonon force on the electron, with the electron moving as in the trial model. It is identical to the kernel of the mean force in \cref{sec:meanforce}, which confirms that the Kubo and influence-functional routes give the same memory function. The non-linear $\ee^{i\vq\cdot\vr}$ is treated through the trial propagator in the exponent, which includes multi-phonon processes in an averaged way.
+
+\subsection{The contour representation}\label{sec:contour}
+
+\paragraph{Symmetric form.} Since $\Img\Sigma=\frac1\Omega\int_0^\infty\sin(\Omega t)\Img S(t)\dd t$ and $S(-t)=S(t)^*$, writing $\Img S=(S-S^*)/2i$ and extending to the whole real line,
+\begin{equation}
+\Gamma(\Omega)=-\Img\Sigma(\Omega)=\frac{1}{4\Omega}\left[\tilde S(\Omega)-\tilde S(-\Omega)\right],\qquad\tilde S(\Omega)=\int_{-\infty}^\infty\ee^{i\Omega t}S(t)\,\dd t .
+\end{equation}
+
+\paragraph{Contour shift.} The imaginary-time function $S_\tau(\tau)$ is analytic for $0<\Rea\tau<\beta$, so $S(t)=S_\tau(it)$ is analytic in the strip $-\beta<\Img t<0$ and decays at large $|\Rea t|$. Moving the integration line to $t=x-i\beta/2$ (\cref{fig:contour}),
+\begin{equation}
+\tilde S(\pm\Omega)=\ee^{\pm\beta\Omega/2}\int_{-\infty}^\infty\ee^{\pm i\Omega x}\,S(x-i\beta/2)\,\dd x .
+\end{equation}
+On this line $S(x-i\beta/2)=S_\tau(\beta/2+ix)$, which is real and even in $x$ because $S_\tau(\tau)=S_\tau(\beta-\tau)$. Subtracting the two terms:
+\begin{keyresult}{Contour form of the memory function and DC mobility}
+\begin{equation}
+\Gamma(\Omega)=\frac{\sinh(\beta\Omega/2)}{\Omega}\int_0^\infty\dd x\,\cos(\Omega x)\,S(x-i\beta/2),\qquad
+\frac{\chi_0}{\mu_{\text{DC}}}=\Gamma(0)=\frac\beta2\int_0^\infty\dd x\,S(x-i\beta/2).\label{eq:contour}
+\end{equation}
+\end{keyresult}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+\fill[navy!8] (-4.5,-2.2) rectangle (4.5,0);
+\draw[->,thick] (-4.8,0) -- (5.0,0) node[right] {$\Rea t$};
+\draw[->,thick] (0,-2.9) -- (0,0.9) node[above] {$\Img t$};
+\draw[dashed,thick] (-4.5,-2.2) -- (4.5,-2.2) node[right] {$-\beta$};
+\draw[ultra thick,navy,->] (-4.3,0.08) -- (4.3,0.08);
+\draw[ultra thick,brick,->] (-4.3,-1.1) -- (4.3,-1.1) node[right] {$x-i\beta/2$};
+\node[navy,above] at (-2.8,0.1) {original contour};
+\node[navy!70!black] at (2.4,-1.7) {$S(t)$ analytic in strip};
+\draw[->,brick,thick] (2.6,-0.12) -- (2.6,-0.95);
+\end{tikzpicture}
+\caption{The integral defining $\Gamma(\Omega)$ is moved from the real axis to $\Img t=-\beta/2$, where the integrand is real, even and decays as $x^{-3}$.}
+\label{fig:contour}
+\end{figure}
+
+\paragraph{The Feynman trial model on the contour.} At $\tau=\beta/2+ix$: $D_\beta=\cos x/\sinh(\beta/2)$; $\tau(1-\tau/\beta)=(x^2+\beta^2/4)/\beta$; and $\cosh(v(\beta/2-\tau))=\cos(vx)$. Collecting terms,
+\begin{equation}
+\begin{gathered}
+G(x-i\beta/2)=\frac{w^2}{v^2\beta}\left[x^2+a^2-b\cos(vx)\right],\\[3pt]
+a^2=\frac{\beta^2}4+R\beta\coth\frac{\beta v}2,\quad b=\frac{R\beta}{\sinh(\beta v/2)},\quad R=\frac{v^2-w^2}{w^2v}.
+\end{gathered}
+\end{equation}
+Inserting into \cref{eq:contour}:
+\begin{keyresult}{FHIP DC mobility (Fr\"ohlich, one mode)}
+\begin{equation}
+\mu_{\text{DC}}=\frac{3\sqrt\pi}{\alpha}\,\frac{\sinh(\beta/2)}{\beta^{5/2}}\,\frac{w^3}{v^3}\,\frac1K,\qquad K=\int_0^\infty\dd x\,\frac{\cos x}{\left[x^2+a^2-b\cos(vx)\right]^{3/2}}\qquad[e/m_0\omega_0].\label{eq:muFHIP}
+\end{equation}
+\end{keyresult}
+We checked \cref{eq:muFHIP} against brute-force real-time integration of \cref{eq:SigmaFHIP} (agreement better than 0.3\%) and against the f-sum rule below.
+
+\paragraph{Low temperature.} As $\beta\to\infty$: $b\to0$, $a\approx\beta/2+R$ and $K\approx K_1(a)/a\approx\sqrt{\pi/2a}\,\ee^{-a}/a$ (using $\int_0^\infty\cos x\,(x^2+a^2)^{-3/2}\dd x=K_1(a)/a$). With $\sinh(\beta/2)\approx\ee^{\beta/2}/2$,
+\begin{equation}
+\mu_{\text{DC}}\approx\frac{3}{4\alpha\beta}\left(\frac wv\right)^3\ee^{R}\,\ee^{\beta}.
+\end{equation}
+The mobility rises exponentially as LO phonons freeze out. The Boltzmann equation gives $\mu\approx\ee^\beta/2\alpha$ at weak coupling; the factor $3/2\beta$ between them is an artefact of the factorised (electron $\times$ phonon) ensemble used to evaluate the force correlation, which neglects the initial correlations between electron and phonons. In practice \cref{eq:muFHIP} should not be used for $k_BT\ll\hbar\omega_0$ at weak coupling.
+
+\paragraph{High temperature.} When $k_BT\gg\hbar\omega_0$ the cloud is stripped ($v^2/w^2\to1$) and $\mu\propto T^{-1/2}$, the classical result for scattering by a thermal phonon field.
+
+\subsection{Real part, thermal mass and sum rule}\label{sec:ReSigma}
+
+$\Sigma$ is analytic in the upper half plane (it is a Fourier transform over $t>0$) and vanishes as $|\Omega|\to\infty$. With $\Gamma$ even in $\Omega$, the Kramers--Kronig relation reads
+\begin{equation}
+\Rea\Sigma(\Omega)=\frac1\pi\mathcal P\!\int_{-\infty}^\infty\frac{\Img\Sigma(\Omega')}{\Omega'-\Omega}\dd\Omega'=-\frac{2\Omega}{\pi}\,\mathcal P\!\int_0^\infty\dd\Omega'\,\frac{\Gamma(\Omega')}{\Omega'^2-\Omega^2}.
+\end{equation}
+
+\paragraph{The low-frequency mass.} Define $M(T)=1-\lim_{\Omega\to0}\Rea\Sigma(\Omega)/\Omega$, so that $\Omega-\Rea\Sigma\approx M\Omega$. At zero temperature $\Gamma(\Omega)=0$ below the one-phonon threshold and the limit can be taken inside the integral. At finite temperature $\Gamma(0)=\chi_0/\mu_{\text{DC}}\neq0$, and the constant part must be handled with care: since $\mathcal P\!\int_0^\infty\dd\Omega'/(\Omega'^2-\Omega^2)=0$ for every $\Omega>0$, we may subtract $\Gamma(0)$ inside the principal value before letting $\Omega\to0$. This gives
+\begin{equation}
+M(T)=1+\frac2\pi\int_0^\infty\dd\Omega'\,\frac{\Gamma(\Omega')-\Gamma(0)}{\Omega'^2}.\label{eq:Mimp}
+\end{equation}
+Without the subtraction the integral diverges. With it, $M$ can be smaller than 1, and even negative, whenever $\Gamma$ decreases from its zero-frequency value. We checked \cref{eq:Mimp} against $1-\Rea\Sigma(\Omega)/\Omega$ evaluated directly at $\Omega=0.02$ (agreement to about $10^{-2}$, limited by the high-frequency tail of the Kramers--Kronig integral).
+
+\Cref{fig:thermmass} compares this impedance mass with the trial mass $v^2/w^2$. At low temperature the two are close and the impedance mass is the larger, approaching Feynman's mass (1.889 at $\alpha=3$). Near $k_BT\approx0.3\hbar\omega_0$ it peaks; above $k_BT\approx\hbar\omega_0$ it falls below 1 and, for $\alpha\gtrsim3$, becomes negative. A negative $M$ means that the low-frequency response is not that of a heavy quasiparticle with a Drude peak: the reactive part of the impedance changes sign. This happens in the same range where the mobility violates the Planckian bound (\cref{fig:mobplanck}). The trial mass $v^2/w^2$ carries no such information and should not be read as a transport mass at these temperatures.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figs/thermmass.pdf}
+\caption{Low-frequency mass $1-\Rea\Sigma(\Omega)/\Omega$ at $\Omega=0.02\omega_0$ from the FHIP memory function (points), compared with the trial mass $v^2/w^2$ (dashed), for $\alpha=1,3,5$.}
+\label{fig:thermmass}
+\end{figure}
+
+$\sigma$ itself is analytic in the upper half plane and behaves as $i\chi_0/\Omega$ at large $\Omega$; closing the Kramers--Kronig contour gives the f-sum rule
+\begin{equation}
+\int_0^\infty\Rea\sigma(\Omega)\,\dd\Omega=\frac\pi2\chi_0 ,
+\end{equation}
+shared between a Drude peak (weight $\pi\chi_0/2M$) and an incoherent part. With \cref{eq:SigmaFHIP} at $\alpha=3$, $\beta=2$, integrating to $\Omega=40$ gives 1.564, against $\pi/2=1.571$.
+
+\subsection{An exact link between conductivity and displacement}\label{sec:FDT}
+
+Before continuing with the FHIP spectrum, we derive an exact identity that is used twice later: for Thornber's self-consistent theory (\cref{sec:thornber}) and for the lattice model (\cref{sec:latresponse}).
+
+\paragraph{Spectral representation.} Let $C_{xx}(\tau)=\avg{x(\tau)x(0)}$ in imaginary time and $S_{xx}(\Omega)=\int\dd t\,\ee^{i\Omega t}\avg{x(t)x(0)}$. Inserting energy eigenstates, $C_{xx}(\tau)=\frac1{2\pi}\int_{-\infty}^\infty\dd\Omega\,S_{xx}(\Omega)\ee^{-\tau\Omega}$.
+
+\paragraph{From position to current.} Since $j=\dot x$, $S_{jj}=\Omega^2S_{xx}$. The fluctuation--dissipation theorem for the current, $S_{jj}(\Omega)=2\Omega\Rea\sigma(\Omega)/(1-\ee^{-\beta\Omega})$, then gives $S_{xx}=2\Rea\sigma/[\Omega(1-\ee^{-\beta\Omega})]$.
+
+\paragraph{The mean-square displacement.} In imaginary time $\avg{x(0)x(\tau)}=C_{xx}(\beta-\tau)$, so
+\begin{equation}
+\begin{gathered}
+W(\tau)\equiv\avg{[x(\tau)-x(0)]^2}=2C_{xx}(0)-C_{xx}(\tau)-C_{xx}(\beta-\tau)\\
+=\frac1\pi\int_{-\infty}^{\infty}\dd\Omega\,\frac{\Rea\sigma(\Omega)}{\Omega}\,\frac{2-\ee^{-\tau\Omega}-\ee^{-(\beta-\tau)\Omega}}{1-\ee^{-\beta\Omega}} .
+\end{gathered}
+\end{equation}
+Multiplying numerator and denominator by $\ee^{\beta\Omega/2}$ and adding the contributions of $\pm\Omega$ ($\Rea\sigma$ is even):
+\begin{keyresult}{Conductivity and imaginary-time displacement (exact)}
+\begin{equation}
+W(\tau)=\frac2\pi\int_0^\infty\dd\Omega\;\frac{\Rea\sigma(\Omega)}{\Omega}\;\frac{\cosh(\beta\Omega/2)-\cosh\big(\Omega(\beta/2-\tau)\big)}{\sinh(\beta\Omega/2)} .\label{eq:FDT}
+\end{equation}
+In real time ($\tau\to it$), in a form that is stable for large $\beta\Omega$:
+\begin{equation}
+W(it)=\frac2\pi\int_0^\infty\dd\Omega\;\frac{\Rea\sigma(\Omega)}{\Omega}\;\frac{\big(1-\ee^{-i\Omega t}\big)+\ee^{-\beta\Omega}\big(1-\ee^{i\Omega t}\big)}{1-\ee^{-\beta\Omega}} .\label{eq:FDTreal}
+\end{equation}
+\end{keyresult}
+
+\paragraph{Checks and limits.} (i) For a free particle, $\Rea\sigma=\pi\chi_0\delta(\Omega)$ and the $\Omega\to0$ limit of the bracket gives $W=\chi_0\tau(1-\tau/\beta)$, the Brownian bridge. (ii) At short real times the bracket is $\approx i\Omega t$, so $W(it)\approx it\cdot\frac2\pi\int_0^\infty\Rea\sigma=i\chi_0t$ by the f-sum rule: the motion is ballistic with the bare mass. (iii) At long real times only $\Omega\lesssim1/t$ contributes; there $\Rea\sigma\approx\chi_0\mu_{\text{DC}}$ and the bracket is $\approx2(1-\cos\Omega t)/\beta\Omega$, so
+\begin{equation}
+\Rea W(it)\approx\frac2\pi\int_0^\infty\dd\Omega\,\frac{2\mu_{\text{DC}}(1-\cos\Omega t)}{\beta\Omega^2}=2\mu_{\text{DC}}k_BT\,t ,
+\end{equation}
+diffusion with the Einstein relation $D=\mu_{\text{DC}}k_BT$. The identity therefore links the conductivity to a quantity that path-integral simulations compute directly; inverting it numerically is ill-posed, which is why the memory-function route is used instead.
+
+\subsection{Optical absorption and the DSG expansion}\label{sec:DSG}
+
+\paragraph{Expansion.} At $T=0$, $G(t)=i\frac{w^2}{v^2}\big[t-iR+iR\ee^{-ivt}\big]$ and $D(t)=\ee^{-it}$. Expanding $G^{-3/2}$ by the binomial series in $iR\ee^{-ivt}$,
+\begin{equation}
+S(t)=\frac{2\alpha}{3\sqrt\pi}\left(\frac vw\right)^3\ee^{-3i\pi/4}\sum_{n=0}^\infty\binom{-3/2}{n}(iR)^n\,\ee^{-i(1+nv)t}\,(t-iR)^{-3/2-n}.
+\end{equation}
+
+\paragraph{Fourier transform.} From $\int_0^\infty s^{\nu-1}\ee^{-s(R+it)}\dd s=\Gamma(\nu)(R+it)^{-\nu}$ and $R+it=i(t-iR)$, we have $(t-iR)^{-\nu}=\frac{\ee^{i\pi\nu/2}}{\Gamma(\nu)}\int_0^\infty s^{\nu-1}\ee^{-sR}\ee^{-ist}\dd s$, we get
+\begin{equation}
+\int_{-\infty}^\infty\ee^{i\kappa t}(t-iR)^{-\nu}\dd t=\frac{2\pi\,\ee^{i\pi\nu/2}}{\Gamma(\nu)}\,\kappa^{\nu-1}\ee^{-R\kappa}\,\theta(\kappa).
+\end{equation}
+Each term of $S$ therefore contributes to $\tilde S(\Omega)$ only for $\Omega>1+nv$. The phases combine to $\ee^{-3i\pi/4}(-1)^ni^n\ee^{i\pi(3/2+n)/2}=1$, and at $T=0$, $\tilde S(-\Omega)=0$ for $\Omega>0$, so $\Gamma=\tilde S/4\Omega$:
+\begin{keyresult}{Zero-temperature memory function (Devreese, De Sitter and Goovaerts)}
+\begin{equation}
+\Gamma(\Omega)=\frac{\alpha\sqrt\pi}{3\Omega}\left(\frac vw\right)^3\sum_{n=0}^{\infty}\frac{(2n+1)!!}{2^nn!}\,\frac{R^n\,\kappa_n^{\,n+1/2}\,\ee^{-R\kappa_n}}{\Gamma(n+3/2)}\,\theta(\kappa_n),\qquad\kappa_n=\Omega-1-nv .
+\end{equation}
+\Cref{fig:dsgcheck} compares this series with direct numerical integration of \cref{eq:SigmaFHIP} at $T=0$; they agree to four significant figures.
+\end{keyresult}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{figs/dsg_check.pdf}
+\caption{Zero-temperature memory function from the DSG threshold series (lines) and from direct numerical integration of \cref{eq:SigmaFHIP} (circles) for $\alpha=1,3,5$. The thresholds at $\Omega=1+nv$ are visible as kinks.}
+\label{fig:dsgcheck}
+\end{figure}
+
+\paragraph{Interpretation.} A photon of energy $\Omega$ is absorbed while one real phonon is emitted (threshold $\Omega=1$) and the internal motion of the trial polaron is excited by $n$ quanta of $v$ (thresholds $1+nv$; \cref{fig:levels}). DSG called the resulting features scattering states, relaxed excited states (RES) and Franck--Condon states. As $\alpha$ grows, $v\propto\alpha^2$ separates the thresholds and the RES peak, where $\Omega-\Rea\Sigma(\Omega)=0$ with small $\Gamma$, becomes very sharp.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[y=0.95cm]
+\draw[very thick] (0,0) -- (2.6,0) node[right] {polaron ground state};
+\foreach \n/\l in {1/{$+\hbar\omega_0$},2/{$+\hbar\omega_0+\hbar v$},3/{$+\hbar\omega_0+2\hbar v$},4/{$+\hbar\omega_0+3\hbar v$}} {
+  \draw[very thick,navy] (5.4,{0.7+1.05*(\n-1)}) -- (8.0,{0.7+1.05*(\n-1)}) node[right] {\l};}
+\foreach \n in {1,2,3,4} \draw[->,brick,thick,shorten >=1pt] (1.8,0.05) -- (5.4,{0.7+1.05*(\n-1)});
+\node[brick,align=center] at (1.6,2.6) {photon absorbed\\at $\Omega\ge1+nv$};
+\draw[decorate,decoration={brace,amplitude=5pt},thick] (10.4,3.85) -- (10.4,0.7) node[midway,right=7pt,align=left] {one emitted phonon\\ $+\ n$ internal quanta};
+\end{tikzpicture}
+\caption{Origin of the thresholds in the zero-temperature memory function: the final state contains one emitted LO phonon and $n$ quanta of the trial polaron's internal oscillator of frequency $v$.}
+\label{fig:levels}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/my_spectra.pdf}
+\caption{(a) Memory function $\Gamma=-\Img\Sigma$ and (b) optical conductivity at $k_BT=0.1\hbar\omega_0$ for $\alpha=1$--5, from \cref{eq:SigmaFHIP}; (a) uses a logarithmic scale so that the weak-coupling curves are visible. Dotted lines mark $\Omega=1+nv$ for $\alpha=5$. The Drude peak at $\Omega\to0$ is off scale.}
+\label{fig:spectra}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/cond_map.pdf}
+\caption{(a) Real conductivity of the 3D Fr\"ohlich polaron against frequency and coupling at $k_BT=\hbar\omega_0/3$, from \cref{eq:SigmaFHIP} with $v,w$ minimised at each $\alpha$ (log colour scale; values below $10^{-3}$, including small negative discretisation errors at $\alpha\ge7.75$, are clipped). (b) Cuts at $\alpha=1,3,5,7$; the $\alpha=1$ Drude peak and the narrow $\alpha=7$ peak near $\Omega\approx6.4\omega_0$ extend above the frame. At strong coupling the spectrum is dominated by narrow relaxed-excited-state peaks.}
+\label{fig:thcond}
+\end{figure}
+
+These sharp peaks are where the method is least reliable: DiagMC spectra at the same couplings show one broad peak. A single undamped fictitious particle has a discrete internal spectrum, and the free-energy bound is insensitive to spectral shape, so minimising it cannot fix this (\cref{sec:multiNresults}).
+
+\subsection{DC mobility: results and accuracy}
+
+\Cref{fig:mobility} shows the DC mobility. At low temperature it rises exponentially; at high temperature it falls as $T^{-1/2}$; at $\alpha\gtrsim3$ a shoulder and a shallow minimum develop near $k_BT\approx\hbar\omega_0$, from the competition between fewer thermal phonons and a heavier carrier.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/my_mobility.pdf}
+\caption{FHIP DC mobility of the 3D Fr\"ohlich polaron from \cref{eq:muFHIP}, with $v,w$ minimised at each temperature. Dotted: low-temperature asymptote. Dashed: $T^{-1/2}$.}
+\label{fig:mobility}
+\end{figure}
+
+Mishchenko and co-workers computed the Fr\"ohlich mobility with DiagMC at $\alpha=2.5$, 4 and 6~\cite{Mishchenko2019}. They found that FHIP follows their temperature dependence closely, including the delayed onset of the exponential regime and a shallow minimum at strong coupling, and that the agreement holds even where the mobility violates the Planckian bound $\tau_{\text{tr}}\ge\hbar/k_BT$, where a Boltzmann quasiparticle picture should fail. \Cref{fig:mobplanck}(a) shows the FHIP curves at these couplings with the Planckian line $\mu=e\hbar/m_0k_BT$ (in polaron units $\mu=1/T$); the region below the line is the one where DiagMC and FHIP still agree. The frequency-dependent mobility is less accurate. \Cref{fig:mobplanck}(b) shows FHIP at $\alpha=6$: at low temperature a sharp RES peak dominates, whereas DiagMC finds a broad maximum at lower frequency, so the FHIP spectrum is blue-shifted and too sharp.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/mob_planck.pdf}
+\caption{(a) FHIP DC mobility of the 3D Fr\"ohlich polaron at $\alpha=2.5$, 4 and 6, the couplings studied by DiagMC in Ref.~\cite{Mishchenko2019}, with the Planckian line $\mu=e\hbar/m_0k_BT$. (b) FHIP frequency-dependent mobility at $\alpha=6$ for $k_BT/\hbar\omega_0=0.5$, 1 and 2.}
+\label{fig:mobplanck}
+\end{figure}
+
+\subsection{Generalisations of the memory function}\label{sec:respgen}
+
+\Cref{eq:SigmaFHIP,eq:contour} depend on the model only through $F$ and on the trial model only through $G$. Define, for any $\vk$-independent coupling and parabolic band,
+\begin{equation}
+Q(G)=\sum_{\vq}|M_{\vq}|^2q_x^2\,\ee^{-q^2G/2},\qquad S(x-i\beta/2)=2\,D(x-i\beta/2)\,Q\big(G(x-i\beta/2)\big).
+\end{equation}
+\begin{itemize}
+\item \textbf{Fr\"ohlich:} $Q=\alpha G^{-3/2}/3\sqrt\pi$ by \cref{eq:qsum2}.
+\item \textbf{Multimode:} $S(x-i\beta/2)=\sum_j\frac{2\alpha_j\omega_j^{3/2}}{3\sqrt\pi}\frac{\cos(\omega_jx)}{\sinh(\beta\omega_j/2)}G(x-i\beta/2)^{-3/2}$; $\Gamma$ is a sum of branch contributions sharing one $G$.
+\item \textbf{$N$ fictitious particles:} on the contour $G(x-i\beta/2)=\frac{a_0}{\beta}\big(x^2+\frac{\beta^2}4\big)+\sum_p\frac{b_p}{v_p}\frac{\cosh(v_p\beta/2)-\cos(v_px)}{\sinh(v_p\beta/2)}$.
+\item \textbf{Parabolic Holstein:} with $I_0=\int_{-\pi/a}^{\pi/a}\ee^{-q^2G/2}\dd q=\sqrt{2\pi/G}\,\erf(\frac\pi a\sqrt{G/2})$ and, integrating by parts, $I_2=\int q^2\ee^{-q^2G/2}\dd q=\frac1G\big[I_0-\frac{2\pi}a\ee^{-\pi^2G/2a^2}\big]$,
+\begin{equation}
+Q_H(G)=g^2\left(\frac a{2\pi}\right)^nI_2\,I_0^{\,n-1}.
+\end{equation}
+On the contour $G$ is real and positive, so the DC mobility needs only real error functions.
+\end{itemize}
+
+\subsection{The optimal Gaussian and the force correlation}\label{sec:optimal2}
+
+The optimal Gaussian of \cref{sec:optimal,sec:optimpl} has a direct relation to the FHIP force correlation.
+
+For an isotropic model $Q(G)=\frac1d\sum_{\vq}|M_{\vq}|^2q^2\ee^{-q^2G/2}$, so comparing \cref{eq:Sopt} with \cref{eq:SigmaFHIP} and $S=2DQ$:
+\begin{keyresult}{Force correlation and optimal self-energy}
+\begin{equation}
+S(t)=2\,\Sigma_{\text{opt}}[G](\tau\to it),
+\end{equation}
+where $\Sigma_{\text{opt}}[G]$ is the right-hand side of \cref{eq:Sopt} evaluated with whatever $G$ is used.
+\end{keyresult}
+For the optimal Gaussian the same kernel therefore drives the trial dynamics and the response. This is the variational counterpart of Thornber's self-consistent memory function, and suggests computing response functions with the self-consistent $G$ rather than Feynman's.
+

@@ -1,0 +1,19 @@
+\section{From toy models to materials, and open problems}\label{sec:outlook}
+
+\subsection{From toy models to materials}\label{sec:materials}
+
+Every quantity the continuum method needs can be computed from first principles: the band mass, the high-frequency and static dielectric constants, and the frequencies and infrared activities of the polar modes, which give the partial couplings $\alpha_j$ of \cref{eq:alphaj}. The free-energy minimisation and the memory-function integral then take seconds per temperature. This has been used, for example, for halide perovskites~\cite{Frost2017,MartinFrost2023}, for cubic semiconductors with degenerate and anisotropic bands~\cite{Guster2021}, and for high-throughput screening of large materials databases~\cite{deMelo2023}. For molecular crystals the Holstein parameters $g$, $J$ and $\omega_0$ can be fitted to electronic-structure calculations~\cite{Ordejon2017}, but there the neglected Peierls coupling and band anisotropy are often the dominant physics, and the lattice theory of \cref{sec:lattice} is the more appropriate starting point. In all cases two checks should accompany a calculation: the polaron radius should be several lattice constants if a continuum model is used, and results at $\alpha\gtrsim6$ or for very flat bands describe the model more reliably than the material.
+
+\subsection{Open problems}
+
+\paragraph{The trial action.} One fictitious particle gives the polaron one internal frequency and hence sharp Franck--Condon and RES peaks that exact methods do not show. More particles and the optimal Gaussian soften the peaks but do not remove them, because none of these trial models dissipates. The optimal spectral function of \cref{sec:spectral} is continuous, and continuing it to real time through $S(t)=2\Sigma_{\text{opt}}(it)$ is the natural next step; the self-consistent closure of \cref{sec:thornber} already introduces dissipation, and should now be compared directly with DiagMC spectra.
+
+\paragraph{The response theory.} The factorised ensemble gives the wrong low-temperature, weak-coupling mobility. The theory is also linear response at equilibrium for one carrier. The force balance of \cref{sec:tf} treats finite fields but takes the trial fluctuations at the lattice temperature; adding energy balance, with an electron temperature distinct from the lattice, is the next step for non-equilibrium problems.
+
+\paragraph{Lattice polarons.} The jump-process formulation gives rigorous bounds without the effective-mass approximation. Open directions are reversible Markov-additive trials (which give positive spectral functions in real time), their self-consistent optimisation, Peierls coupling (which makes the hopping rates themselves depend on the phonons and enters the same Girsanov formula), and anisotropic lattices.
+
+\paragraph{Many carriers.} A rigorous variational bound for retarded, phonon-mediated interactions between many electrons is still missing.
+
+\paragraph{Sharper bounds.} The bound-preserving cumulant series of \cref{sec:cumulant} should recover the exact $\alpha^2$ coefficient while keeping a rigorous bound; it has not yet been evaluated.
+
+The method's practical asset is that it stays cheap after each of these extensions: a minimisation and a low-dimensional integral per temperature. That keeps non-perturbative polaron physics within reach of systematic studies, with numerically exact methods reserved for benchmarks.

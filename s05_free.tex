@@ -1,0 +1,245 @@
+\section{Free energy, mass and size of the continuum polaron}\label{sec:free}
+
+Inserting a specific model into the master inequality (\cref{eq:master}) gives the free energy as a low-dimensional integral to be minimised over the trial parameters.
+
+\subsection{The Fr\"ohlich polaron at finite temperature}\label{sec:frohF}
+
+\paragraph{The $\vq$-sums.} With $|M_{\vq}|^2=2\sqrt2\pi\alpha/Vq^2$ the $q^2$ of $\dd^3q$ cancels the $1/q^2$:
+\begin{align}
+\sum_{\vq}|M_{\vq}|^2\ee^{-q^2G/2}&=\frac{2\sqrt2\pi\alpha}{(2\pi)^3}\,4\pi\int_0^\infty\dd q\,\ee^{-q^2G/2}=\frac{\sqrt2\alpha}{\pi}\sqrt{\frac{\pi}{2G}}=\frac{\alpha}{\sqrt{\pi G}},\label{eq:qsum0}\\
+\sum_{\vq}|M_{\vq}|^2q^2\ee^{-q^2G/2}&=\frac{\sqrt2\alpha}{\pi}\int_0^\infty\dd q\,q^2\ee^{-q^2G/2}=\frac{\sqrt2\alpha}{\pi}\sqrt{\frac\pi2}\,G^{-3/2}=\frac{\alpha}{\sqrt\pi}G^{-3/2}.\label{eq:qsum2}
+\end{align}
+
+\paragraph{The resulting bound.} Insert \cref{eq:qsum0} and the Feynman trial results of \cref{sec:feynmantrial} into \cref{eq:master} with $d=3$:
+\begin{keyresult}{\=Osaka's free energy (in the form of Hellwarth and Biaggio)}
+\begin{equation}
+F\le-(A+B+C),\qquad
+\begin{aligned}
+A&=\frac3\beta\left[\ln\frac vw-\frac12\ln(2\pi\beta)-\ln\frac{\sinh(v\beta/2)}{\sinh(w\beta/2)}\right],\\
+B&=\frac{\alpha}{\sqrt\pi}\int_0^{\beta/2}\dd u\;\frac{D_\beta(u)}{\sqrt{G_\beta(u)}},\qquad D_\beta(u)=\frac{\cosh(\beta/2-u)}{\sinh(\beta/2)},\\
+C&=\frac34\,\frac{v^2-w^2}{v}\left[\coth\frac{v\beta}2-\frac2{v\beta}\right],
+\end{aligned}
+\label{eq:Osaka}
+\end{equation}
+with $G_\beta$ from \cref{eq:GF}. The term $-\frac3{2\beta}\ln(2\pi\beta)$ in $-A$ is the free-electron free energy (volume term dropped) and is omitted when only the polaronic part is wanted.
+\end{keyresult}
+
+\paragraph{Zero temperature.} As $\beta\to\infty$, $\sinh(v\beta/2)/\sinh(w\beta/2)\to\ee^{(v-w)\beta/2}$, so the polaronic part of $-A$ tends to $\frac32(v-w)$; $C\to\frac34(v^2-w^2)/v$; $D_\beta(u)\to\ee^{-u}$ and $G_\beta\to G$. Combining the first two,
+\begin{equation}
+\frac32(v-w)-\frac34\frac{(v-w)(v+w)}{v}=\frac34(v-w)\,\frac{2v-v-w}{v}=\frac{3}{4v}(v-w)^2 .
+\end{equation}
+\begin{keyresult}{Feynman's ground-state energy}
+\begin{equation}\label{eq:EF}
+\begin{gathered}E\le\frac{3}{4v}(v-w)^2-\frac{\alpha}{\sqrt\pi}\int_0^\infty\dd\tau\,\frac{\ee^{-\tau}}{\sqrt{G(\tau)}}\\
+=\frac{3}{4v}(v-w)^2-\frac{\alpha v}{\sqrt\pi}\int_0^\infty\dd\tau\,\frac{\ee^{-\tau}}{\sqrt{w^2\tau+\frac{v^2-w^2}{v}(1-\ee^{-v\tau})}}.
+\end{gathered}
+\end{equation}
+\end{keyresult}
+The first term is the kinetic cost of the internal motion of the pair; the second is the phonon-mediated attraction. Both are smooth in $v$ and $w$; a minimal implementation is given in \cref{app:code}.
+
+\subsection{Weak and strong coupling}\label{sec:limits}
+
+\paragraph{Weak coupling.} At $v=w$ the trial model is a free electron, $G=\tau$, and $\int_0^\infty\ee^{-\tau}\tau^{-1/2}\dd\tau=\Gamma(\tfrac12)=\sqrt\pi$, so $E=-\alpha$. To go further, set $v=w(1+\varepsilon)$ and expand to first order in $\varepsilon$. Then $\frac3{4v}(v-w)^2\approx\frac{3w}4\varepsilon^2$, $w^2/v^2\approx1-2\varepsilon$, $(v^2-w^2)/v^3\approx2\varepsilon/w$, and
+\begin{equation}
+G(\tau)\approx\tau-2\varepsilon\left[\tau-\frac{1-\ee^{-w\tau}}{w}\right],\qquad
+G^{-1/2}\approx\tau^{-1/2}\left[1+\varepsilon\,\frac{\tau-(1-\ee^{-w\tau})/w}{\tau}\right].
+\end{equation}
+The correction to the attraction needs $\int_0^\infty\ee^{-\tau}\tau^{-1/2}=\sqrt\pi$ and $\int_0^\infty\tau^{-3/2}(\ee^{-a\tau}-\ee^{-b\tau})\dd\tau=2\sqrt\pi(\sqrt b-\sqrt a)$ (\cref{app:integrals}):
+\begin{equation}
+\int_0^\infty\ee^{-\tau}\tau^{-3/2}\left[\tau-\frac{1-\ee^{-w\tau}}{w}\right]\dd\tau=\sqrt\pi\left[1-\frac{2(\sqrt{1+w}-1)}{w}\right]\equiv\sqrt\pi\,f(w).
+\end{equation}
+Hence $E\approx\frac{3w}4\varepsilon^2-\alpha-\alpha f(w)\varepsilon$. Minimising over $\varepsilon$ gives $\varepsilon=2\alpha f/3w$ and $E=-\alpha-\alpha^2f(w)^2/3w$. The function $f^2/3w$ is largest at $w=3$, where $f=1/3$:
+\begin{equation}
+E=-\alpha-\frac{\alpha^2}{81}+O(\alpha^3)=-\alpha-0.01235\,\alpha^2 .
+\end{equation}
+(The full minimisation at $\alpha=0.1$ gives $-0.1001241$, against $-0.1001235$.) The exact coefficient is $-0.01592$, so the bound is close but not exact at second order.
+
+\paragraph{Strong coupling.} For $\alpha\gg1$ take $w\to1$, $v\gg1$. Then $G(\tau)\approx(1-\ee^{-v\tau})/v\approx1/v$ over the range $\tau\lesssim1$ that dominates the integral, so
+\begin{equation}
+E\approx\frac34v-\frac32-\alpha\sqrt{\frac v\pi},\qquad\frac{\partial E}{\partial v}=0\Rightarrow\sqrt v=\frac{2\alpha}{3\sqrt\pi},\qquad E\approx-\frac{\alpha^2}{3\pi}=-0.1061\,\alpha^2 .
+\end{equation}
+To get the constant, keep $w=1$ and expand to the next order in $1/v$. Writing $G=v^{-1}\big[1-\ee^{-v\tau}+\tau/v\big]$,
+\begin{equation}
+\int_0^\infty\frac{\ee^{-\tau}\dd\tau}{\sqrt G}=\sqrt v\left[\int_0^\infty\frac{\ee^{-\tau}\dd\tau}{\sqrt{1-\ee^{-v\tau}}}-\frac1{2v}\int_0^\infty\tau\ee^{-\tau}\dd\tau+\dots\right]=\sqrt v\left[1+\frac{2\ln2-\frac12}{v}+O(v^{-2})\right],
+\end{equation}
+where the first integral was evaluated as $1+\frac1v\int_0^\infty[(1-\ee^{-x})^{-1/2}-1]\dd x$ and, with $y=\ee^{-x}$, $\int_0^1[(1-y)^{-1/2}-1]\frac{\dd y}y=2\ln2$. With $\frac3{4v}(v-1)^2=\frac34v-\frac32+O(v^{-1})$,
+\begin{equation}
+E\approx\frac34v-\frac32-\frac{\alpha\sqrt v}{\sqrt\pi}-\frac{\alpha}{\sqrt{\pi v}}\Big(2\ln2-\frac12\Big).
+\end{equation}
+At the leading-order optimum $\sqrt v=2\alpha/3\sqrt\pi$, $\alpha/\sqrt{\pi v}=\frac32$, and the first three terms give $-\alpha^2/3\pi-\frac32$. The last term gives $-3\ln2+\frac34$. Altogether
+\begin{equation}
+E=-\frac{\alpha^2}{3\pi}-3\ln2-\frac34+O(\alpha^{-2})=-0.1061\,\alpha^2-2.829,
+\end{equation}
+Feynman's strong-coupling result. The internal frequency $v$ grows as $\alpha^2$: the electron is tightly bound to a heavy cloud.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{2.6cm}L{4.0cm}L{4.4cm}L{3.4cm}@{}}
+\toprule
+Quantity & Feynman variational & Best known & Comment\\
+\midrule
+$E$, $\alpha\to0$ & $-\alpha-0.01235\alpha^2$ & $-\alpha-0.01592\alpha^2$ & exact first order\\
+$E$, $\alpha\to\infty$ & $-0.1061\alpha^2-2.83$ & $-0.108513\alpha^2-2.836$ & 2\% low in $\alpha^2$\\
+$M$, $\alpha\to0$ & $1+\alpha/6+\dots$ & $1+\alpha/6+0.0236\alpha^2$ & exact first order\\
+$M$, $\alpha\to\infty$ & $202(\alpha/10)^4$ & $0.0227\alpha^4$ & same power, 11\% low\\
+\bottomrule
+\end{tabular}
+\caption{Limits of the Feynman solution compared with the best available results. At intermediate coupling the variational energy agrees with diagrammatic Monte Carlo to within a few per cent.}
+\label{tab:limits}
+\end{table}
+
+\subsection{Effective mass and radius}\label{sec:massradius}
+
+\paragraph{Mass.} A free particle of mass $M$ whose path is forced to advance by $\mathbf X$ in imaginary time $\beta$ carries the factor $\ee^{-M\mathbf X^2/2\beta}$, so $F(\mathbf X)=F(0)+M\mathbf X^2/2\beta^2$. We therefore compute the variational bound with this constraint and read off the coefficient of $\mathbf X^2/2\beta^2$.
+
+We first separate the drift by writing each path as $\vr(\tau)=\mathbf X\tau/\beta+\mathbf y(\tau)$ with $\mathbf y$ periodic. The kinetic term splits exactly: $\frac12\int\dot\vr^2=\frac{\mathbf X^2}{2\beta}+\frac12\int\dot{\mathbf y}^2$, because $\int_0^\beta\dot{\mathbf y}\,\dd\tau=0$.
+
+We then apply \cref{eq:FJ} to the $\mathbf y$ paths with the same Gaussian trial action as before. The trial terms ($F_0$ and $\avg{S_{0,\text{int}}}_0$) do not involve $\mathbf X$. The model interaction depends on $\vr(\tau)-\vr(\sigma)=\mathbf X(\tau-\sigma)/\beta+\mathbf y(\tau)-\mathbf y(\sigma)$, so each factor $\ee^{-q^2G/2}$ acquires $\cos(\vq\cdot\mathbf Xu/\beta)$ at $T=0$, with $u=\tau-\sigma$.
+
+Expanding to second order, $\cos(\vq\cdot\mathbf Xu/\beta)\approx1-(\vq\cdot\mathbf X)^2u^2/2\beta^2$, and averaging over directions replaces $(\vq\cdot\mathbf X)^2$ by $q^2X^2/3$. The attraction is reduced, which raises the bound by
+\begin{equation}
+\frac{X^2}{6\beta^2}\sum_{\vq}|M_{\vq}|^2q^2\int_0^\infty\dd u\,u^2\ee^{-u}\ee^{-q^2G(u)/2}=\frac{X^2}{2\beta^2}\cdot\frac{\alpha}{3\sqrt\pi}\int_0^\infty\dd u\,u^2\ee^{-u}G(u)^{-3/2},
+\end{equation}
+using \cref{eq:qsum2}. Adding the kinetic contribution $X^2/2\beta^2$ obtained above gives the mass.
+\begin{keyresult}{Polaron mass at zero temperature}
+\begin{equation}
+\frac{M}{m_0}=1+\frac{\alpha}{3\sqrt\pi}\int_0^\infty\dd\tau\,\tau^2\ee^{-\tau}G(\tau)^{-3/2}
+=1+\frac{\alpha v^3}{3\sqrt\pi}\int_0^\infty\dd\tau\,\frac{\tau^2\ee^{-\tau}}{\left[w^2\tau+\frac{v^2-w^2}{v}(1-\ee^{-v\tau})\right]^{3/2}} .
+\end{equation}
+\end{keyresult}
+At $v=w$, $G=\tau$ and the integral is $\Gamma(\tfrac32)=\sqrt\pi/2$, giving $M=1+\alpha/6$. The simpler estimate $M_0=v^2/w^2$ treats the trial pair as the whole polaron; it is close at weak coupling but too small at strong coupling (\cref{fig:T0}c). At finite temperature the mass is taken from the low-frequency impedance (\cref{sec:ReSigma}).
+
+\paragraph{Radius.} Schultz defined the radius as the root-mean-square separation of electron and fictitious particle in the ground state of their relative motion. That motion is a three-dimensional oscillator of reduced mass $\mu_r=m_f/(1+m_f)$ and frequency $v$, whose ground state has $\avg{\Delta r^2}=3/(2\mu_rv)$. Using $\mu_r=(v^2-w^2)/v^2$:
+\begin{equation}
+R=\sqrt{\frac{3}{2\mu_rv}}\,r_0=\sqrt{\frac{3v}{2(v^2-w^2)}}\;r_0 .
+\end{equation}
+The continuum model is self-consistent only if $R$ is several lattice constants.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/my_T0.pdf}
+\caption{Zero-temperature Feynman solution of the 3D Fr\"ohlich model. (a) Energy per unit coupling with the weak- and strong-coupling expansions. (b) Variational parameters: $w$ falls from 3 to 1, $v$ grows as $\alpha^2$. (c) Feynman mass, the trial-pair mass $v^2/w^2$, and the limiting forms. (d) Schultz radius and spring constant. The crossover is near $\alpha\approx6$.}
+\label{fig:T0}
+\end{figure}
+
+\subsection{Other dimensions}\label{sec:ndim}
+
+\paragraph{The $n$-dimensional coupling.} In $n$ dimensions the polarisation field still produces a Coulomb interaction $\propto1/r$ with the electron (the field lines are not confined), and the Fourier transform of $1/r$ in $n$ dimensions is $\propto q^{1-n}$. Hence $|M_{\vq}|^2\propto\alpha/q^{n-1}$. The prefactor in \cref{eq:Mn} fixes the meaning of $\alpha$: it is chosen so that second-order perturbation theory gives
+\begin{equation}
+E^{(2)}_n=-\sum_{\vq}\frac{|M_{\vq}|^2}{1+q^2/2}=-\frac{\sqrt\pi\,\Gamma\!\left(\frac{n-1}2\right)}{2\,\Gamma\!\left(\frac n2\right)}\,\alpha ,
+\end{equation}
+which is $-\alpha$ in 3D and $-\frac\pi2\alpha$ in 2D. (This follows from the $\vq$-sum below with $G=\tau$ and $\int_0^\infty\ee^{-\tau}\tau^{-1/2}\dd\tau=\sqrt\pi$.)
+
+
+With the $n$-dimensional coupling \cref{eq:Mn} and $\int\dd^nq=S_{n-1}\int q^{n-1}\dd q$, $S_{n-1}=2\pi^{n/2}/\Gamma(n/2)$, the powers of $q$ cancel again:
+\begin{equation}
+\sum_{\vq}|M_{\vq}|^2\ee^{-q^2G/2}=\frac{\Gamma\left(\frac{n-1}2\right)2^{n-3/2}\pi^{(n-1)/2}\alpha}{(2\pi)^n}\,\frac{2\pi^{n/2}}{\Gamma(n/2)}\sqrt{\frac{\pi}{2G}}
+=\begin{cases}\alpha/\sqrt{\pi G},&n=3,\\[2pt] \alpha\sqrt\pi/(2\sqrt G),&n=2.\end{cases}
+\end{equation}
+The 2D attraction is $\pi/2$ times the 3D one at the same $G$, while the trial terms $A$ and $C$ carry the factor $d=n$. Since $\frac23\cdot\frac{3\pi}4=\frac\pi2$, every term of the 2D bound equals $\frac23$ of the 3D bound evaluated at coupling $\frac{3\pi}4\alpha$:
+\begin{equation}
+F_{2D}(\alpha)=\tfrac23F_{3D}\!\left(\tfrac{3\pi}4\alpha\right),\qquad v_{2D}(\alpha)=v_{3D}\!\left(\tfrac{3\pi}4\alpha\right),\qquad M_{2D}(\alpha)=M_{3D}\!\left(\tfrac{3\pi}4\alpha\right).
+\end{equation}
+The crossover moves from $\alpha\approx6$ in 3D to $\alpha\approx2.5$ in 2D.
+
+\subsection{Finite temperature}\label{sec:thermal}
+
+\Cref{fig:thermal,fig:thermalmaps} show the thermal solution. Three features have no zero-temperature counterpart. (i) At weak coupling there is a window where the polaronic free energy is slightly positive, which closes above $\alpha\approx2$ in 3D. (ii) For $\alpha\lesssim6$, $v$ and $w$ have a minimum near $k_BT\approx0.25\hbar\omega_0$, where the trial mass is largest. (iii) At high temperature $v^2/w^2\to1$: thermal phonons strip the cloud.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/my_thermal.pdf}
+\caption{Finite-temperature solution of the 3D Fr\"ohlich model: (a) polaronic free energy, (b) $v$ (solid) and $w$ (dashed), (c) trial mass $v^2/w^2$.}
+\label{fig:thermal}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/thermal_maps.pdf}
+\caption{Temperature--coupling maps of $F/\alpha$, $v$, $w$ and the trial mass $v^2/w^2$ for the 3D (top) and 2D (bottom) Fr\"ohlich polaron. The 2D maps were obtained from the 3D solution with the scaling relations of \cref{sec:ndim} ($F_{2D}(\alpha)/\alpha=\frac\pi2F_{3D}(\alpha')/\alpha'$, $\alpha'=3\pi\alpha/4$), which hold at every temperature.}
+\label{fig:thermalmaps}
+\end{figure}
+
+\subsection{Several phonon branches}\label{sec:multimodeF}
+
+For the multimode model, measure all frequencies in a reference $\omega_{\text{ref}}$. Branch $j$ has $|M_{\vq j}|^2=2\sqrt2\pi\alpha_j\omega_j^{3/2}/Vq^2$ (since $(\hbar\omega_j)^2r_j\propto\omega_j^2\omega_j^{-1/2}$) and its own propagator $D^{(\omega_j)}_\beta$. Evaluating the $\vq$-sums of \cref{sec:frohF} branch by branch gives
+\begin{keyresult}{Multimode free energy}
+\begin{equation}
+F\le-(A+C)-\sum_jB_j,\qquad B_j=\frac{\alpha_j\,\omega_j^{3/2}}{\sqrt\pi}\int_0^{\beta/2}\dd u\;\frac{\cosh\big(\omega_j(\beta/2-u)\big)}{\sinh(\omega_j\beta/2)}\,\frac1{\sqrt{G_\beta(u)}},
+\end{equation}
+with $A$, $C$ and $G_\beta$ unchanged. The cost grows linearly with the number of branches.
+\end{keyresult}
+
+\subsection{The parabolic Holstein polaron}\label{sec:holF}
+
+\paragraph{The Brillouin-zone sum.} For \cref{eq:SHol} on a hypercubic lattice the $\vq$-sum factorises over directions:
+\begin{equation}
+\frac1N\sum_{\vq\in\text{BZ}}\ee^{-q^2G/2}=\prod_{i=1}^n\left[\frac a{2\pi}\int_{-\pi/a}^{\pi/a}\dd q_i\,\ee^{-q_i^2G/2}\right]=\left[\frac{a}{\sqrt{2\pi G}}\,\erf\!\left(\frac{\pi}{a}\sqrt{\frac G2}\right)\right]^n .
+\end{equation}
+
+\paragraph{The resulting bound.} With $g^2=2n\alpha_H/\gamma$ and $a=\sqrt{\gamma/2}$ in polaron units:
+\begin{keyresult}{Parabolic-Holstein free energy}
+\begin{equation}
+F_H\le-(A+C)-B_H,\qquad B_H=\frac{2n\alpha_H}{\gamma}\int_0^{\beta/2}\dd u\;D_\beta(u)\left[\sqrt{\frac{\gamma}{4\pi G_\beta(u)}}\;\erf\!\left(\pi\sqrt{\frac{G_\beta(u)}{\gamma}}\right)\right]^n,
+\end{equation}
+with $A$ and $C$ from \cref{eq:Osaka} with the factor 3 replaced by $n$. Energies are measured from the band bottom $-2nJ$.
+\end{keyresult}
+The error function is the Brillouin-zone cut-off. When $G\ll\gamma$ the bracket tends to 1 and the attraction saturates at $g^2$ (the electron stays on one site); when $G\gg\gamma$ it falls as $G^{-n/2}$.
+
+\paragraph{Weak coupling.} At $v=w$, $G=\tau$, and $\int_0^\infty\ee^{-\tau(1+x)}\dd\tau=1/(1+x)$ gives
+\begin{equation}
+E_H\approx-\frac{g^2}N\sum_{\vq\in\text{BZ}}\int_0^\infty\dd\tau\,\ee^{-\tau}\ee^{-q^2\tau/2}=-\frac{g^2}N\sum_{\vq\in\text{BZ}}\frac1{1+q^2/2},
+\end{equation}
+which is second-order Rayleigh--Schr\"odinger perturbation theory for the parabolic-band model. In 1D at $\gamma=1$ it equals $-\frac{2\alpha_H}{\pi}\arctan\pi=-0.804\,\alpha_H$.
+
+\paragraph{Behaviour.} \Cref{fig:holstein} shows the solution at $\gamma=1$. Three differences from the Fr\"ohlich polaron stand out. (i) The strong-coupling energy is linear in $\alpha_H$, approaching the single-site binding $-g^2=-2n\alpha_HJ$; between $\alpha_H=10$ and 12 the slopes are $-1.6$, $-2.9$ and $-4.0$ in 1--3D. (ii) $v$ grows as $\alpha_H$ rather than $\alpha^2$. (iii) In 3D the solution jumps discontinuously from a large to a small polaron; in 2D the crossover near $\alpha_H\approx2$ is smooth.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/my_holstein.pdf}
+\caption{Parabolic-Holstein polaron at $\gamma=1$ in 1--3D, with the 3D Fr\"ohlich polaron for comparison. (a) Ground-state energy from the band bottom. (b) Variational parameters; the 3D solution jumps near $\alpha\approx3.2$.}
+\label{fig:holstein}
+\end{figure}
+
+\paragraph{The variational landscape and the first-order jump.} The jump can be understood from the landscape of the bound in the $(v,w)$ plane (\cref{fig:landscape}). For the Fr\"ohlich model there is a single smooth minimum at every coupling. For the 3D parabolic-Holstein model, following each branch continuously in $\alpha_H$ shows that a large-polaron minimum (large $w$) and a small-polaron minimum (small $w$, $v$ shifted up) coexist for $3.17\lesssim\alpha_H\lesssim3.23$ at $\gamma=1$, and that their free energies cross at $\alpha_H\approx3.197$. At the crossing the two minima are degenerate to within $6\times10^{-4}\hbar\omega_0$. The optimal parameters therefore jump while the free energy is continuous with a kink, the signature of a first-order transition \emph{of the variational solution}. Exact calculations show a sharp but continuous crossover; the jump reflects the restricted trial family, which cannot interpolate between the two shapes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/landscape.pdf}
+\caption{Contours of the variational bound in the $(v,w)$ plane. (a) Fr\"ohlich model at $\alpha=7$, $T=0$: one minimum. (b) 3D parabolic-Holstein model at $\gamma=1$, $\beta=40$, at the crossing coupling $\alpha_H=3.197$: two degenerate minima, a large polaron (red) and a small polaron (magenta).}
+\label{fig:landscape}
+\end{figure}
+
+\subsection{Anisotropic bands}
+
+For a uniaxial band with masses $m_\perp$ and $m_\parallel$ the Fr\"ohlich model is no longer isotropic. A simple approximation applies the isotropic method separately in each direction, obtaining $(v_\perp,w_\perp)$ and $(v_\parallel,w_\parallel)$, and combines them as $E=\frac13(2E_\perp+E_\parallel)$ and $R=(R_\perp^2R_\parallel)^{1/3}$, which reduce to Feynman's results when the masses are equal. A consistent treatment uses an anisotropic version of \cref{eq:S0gen} with a separate kernel for each principal direction; the derivation of \cref{sec:gauss} goes through unchanged, direction by direction, except that $\ee^{-q^2G/2}$ becomes $\ee^{-\sum_iq_i^2G_i/2}$.
+
+\subsection{The polaron dispersion from tilted path integrals}\label{sec:dispersion}
+
+\paragraph{Imaginary momentum.} The dispersion $E(\vk)$ is the lowest energy at fixed total momentum. In the path integral a real momentum enters as the oscillating weight $\ee^{i\vk\cdot[\vr(\beta)-\vr(0)]}$, which spoils positivity. At imaginary momentum, $\vk=i\boldsymbol\kappa$, the weight $\ee^{\boldsymbol\kappa\cdot[\vr(\beta)-\vr(0)]}$ is positive, so
+\begin{equation}
+E(i\boldsymbol\kappa)=-\lim_{\beta\to\infty}\frac1\beta\ln\E_P\Big[\ee^{\boldsymbol\kappa\cdot[\vr(\beta)-\vr(0)]+\mathcal S}\Big]
+\end{equation}
+obeys the Gibbs variational principle of \cref{sec:prob} for every $\boldsymbol\kappa$.
+
+\paragraph{Fr\"ohlich: the drifted Feynman trial.} Take Feynman's trial measure with a constant drift $\mathbf V$ added, $\vr(\tau)=\mathbf V\tau+\mathbf y(\tau)$. By Girsanov the drift costs $\frac12V^2$ per unit time and gains $\boldsymbol\kappa\cdot\mathbf V$; the internal motion costs the usual $\frac3{4v}(v-w)^2$. In the attraction, $\avg{\ee^{i\vq\cdot\Delta\vr}}=\ee^{i\vq\cdot\mathbf Vu}\ee^{-q^2G/2}$, and the angular average gives $\sin(qVu)/qVu$, so the $\vq$-sum is an error function:
+\begin{equation}
+E(i\kappa)\le\min_{v,w,V}\left[\frac3{4v}(v-w)^2+\frac{V^2}2-\kappa V-\frac{\alpha}{\sqrt2}\int_0^\infty\dd u\,\ee^{-u}\,\frac{\erf\big(Vu/\sqrt{2G(u)}\big)}{Vu}\right].
+\end{equation}
+For small $V$ the bracket is $E_0+\frac12MV^2-\kappa V$ with exactly Feynman's mass $M$ of \cref{sec:frohF}, so $E(i\kappa)=E_0-\kappa^2/2M+O(\kappa^4)$. Numerically the curvature reproduces Feynman's mass to four digits at $\alpha=1$--7. Fitting $E(i\kappa)$ as a polynomial in $\kappa^2$ and continuing $\kappa^2\to-K^2$ gives $E(K)$ over the fitted range (\cref{fig:dispersion}a,b). The dispersion is flatter than the parabola at larger $K$, and it must saturate at the one-phonon threshold $E_0+\hbar\omega_0$, beyond which the polaron decays into a slower polaron and a phonon.
+
+\paragraph{Holstein.} On the lattice the tilted bound with walk trials (\cref{sec:lattice}) is rigorous at every $\kappa$, but the curvature it gives is not controlled: energy-optimal walks at strong coupling make excursions and return, and carry almost no dispersion. For real momentum we therefore use the operator form of the same inequality at $T=0$, the Rayleigh--Ritz bound, with a momentum eigenstate whose phonon cloud depends on both phonon and total momentum (the Toyozawa or Lee--Low--Pines form), $|K\rangle\propto\sum_m\ee^{iKm}c^\dagger_m\exp[\sum_qf_q(b^\dagger_q\ee^{-iqm}-\text{h.c.})]|0\rangle$. Its energy is closed form,
+\begin{equation}
+E(K)\le\sum_qf_q^2-\frac{2g}{\sqrt N}\sum_qf_q-2J\ee^{-A}\cos(K-B),\qquad A=\sum_qf_q^2(1-\cos q),\quad B=\sum_qf_q^2\sin q,
+\end{equation}
+and stationarity gives $f_q=(g/\sqrt N)/\{1+2J\ee^{-A}[\cos(K-B)-\cos(K-B-q)]\}$. This reduces to second-order perturbation theory at weak coupling and to Lang--Firsov at strong coupling. Because the $K=0$ polaron plus one free phonon of momentum $K$ is also a trial state in sector $K$, $E(K)\le E(0)+\hbar\omega_0$ as well.
+
+\paragraph{Comparison with exact diagonalisation.} At $\alpha_H=0.5$ ($\gamma=1$) the variational dispersion follows the exact one and flattens at the threshold (\cref{fig:dispersion}c); the masses from the lowest momentum are 1.38 and 1.47. At $\alpha_H=1.5$ and 2.5 the variational energies are 0.18--0.24 too high and the masses are off by factors of 2--3. A single cloud per electron position misses the energy of virtual hops, the same physics that a static dressing misses in the conductivity (\cref{sec:latcond}), and it cannot reproduce the non-cosine shape of the exact strong-coupling band.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/dispersions.pdf}
+\caption{Polaron dispersions. (a) Rigorous upper bound on $E(i\kappa)$ for the Fr\"ohlich polaron from the drifted Feynman trial (dotted: $-\kappa^2/2M$ with Feynman's mass). (b) The same continued to real momentum within the fitted range (dotted: $K^2/2M$; dashed: one-phonon threshold). (c) 1D Holstein polaron at $\gamma=1$: momentum-resolved variational bound (lines) and exact diagonalisation (stars).}
+\label{fig:dispersion}
+\end{figure}

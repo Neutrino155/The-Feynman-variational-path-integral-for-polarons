@@ -1,0 +1,188 @@
+\section{Holstein--Peierls coupling}\label{sec:peierls}
+
+Organic molecular crystals have, besides the local (Holstein) coupling to intramolecular modes, an off-diagonal (Peierls) coupling: intermolecular vibrations modulate the transfer integral, the dynamic disorder that dominates transport in many high-mobility organic semiconductors~\cite{Troisi2006}. This section adds it to the worldline theory of the preceding sections.
+
+\subsection{Model}
+\begin{multline}
+H=-\sum_b(J-g_Pu_b)(c^\dagger_{b+1}c_b+\text{h.c.})+\omega_H\sum_mb^\dagger_mb_m+\omega_P\sum_ba^\dagger_ba_b +g_H\sum_mn_m(b_m+b^\dagger_m),
+\end{multline}
+with $u_b=a_b+a^\dagger_b$ the displacement of the Einstein mode on bond $b$, joining sites $b$ and $b+1$. We use $\hbar=\omega_0=J=1$ in one dimension. Site and bond modes are independent. They share the frequency $\omega_0$ in the first results below; unequal frequencies are treated in Sec.~\ref{sec:multibond}.
+
+\subsection{Worldline representation}
+After Trotter decomposition the electron hops at rate $J$ as before, but each hop across bond $b$ at time $\tau_k$ carries the amplitude $(J-g_Pu_b(\tau_k))/J$. The bond modes are Gaussian and appear only through these hop factors, so by Wick's theorem
+\begin{equation}
+\Big\langle\prod_k(J-g_Pu_{b_k}(\tau_k))\Big\rangle=\sum_{\mathcal P}J^{N-2|\mathcal P|}\!\!\prod_{(k,l)\in\mathcal P}\!\!g_P^2D_\beta(\tau_k-\tau_l),
+\end{equation}
+where the sum runs over all partial pairings $\mathcal P$ of hops on the same bond, and $D_\beta(\tau)=(n_B+1)e^{-|\tau|}+n_Be^{|\tau|}$ for $|\tau|\le\beta/2$ (made periodic). Each pair is a bond phonon emitted on one hop and absorbed on another. Every term is positive, so the Holstein--Peierls partition function is an expectation over a positive measure on worldlines decorated with pairings:
+\begin{equation}
+\frac{Z}{NZ_{\rm ph}}=e^{2J\beta}\E\Big[e^{\mathcal S_H[X]}\sum_{\mathcal P}\prod_{\mathcal P}\frac{g_P^2}{J^2}D_\beta\Big].
+\end{equation}
+This is exact and is the starting point for both path sampling and variational bounds. It reduces to the Holstein worldline at $g_P=0$.
+
+\subsection{Variational bound}
+\paragraph{Assisted hops as separate events.} Expanding the product, each hop is either \emph{bare} (weight $J$) or \emph{assisted} (weight $g_P$, to be paired). Assisted hops have no survival factor in the reference measure. The Gibbs principle on this augmented space gives, for any trial jump process $Q$ that generates both kinds of event,
+\begin{equation}
+-\beta F\ge2J\beta+\E_Q[\mathcal S_H]+\E_Q\Big[\sum_{\rm pairs}\ln D_\beta\Big]-\mathcal K(Q),
+\end{equation}
+where $\mathcal K$ charges $\lambda\ln(\lambda/J)-\lambda+J$ per unit time for each bare channel and $\lambda\ln(\lambda/g_P)-\lambda$ for each assisted channel. Restricting the trial to configurations with at most one excited bond, where an assisted pair is opened and later closed on the same bond, only drops positive terms, so the bound stays rigorous.
+
+\paragraph{Finite temperature.} Since $D_\beta$ is a sum of two exponentials, Jensen's inequality gives
+\begin{equation}
+\ln D_\beta(\Delta)\ge\ln(2n_B+1)-\frac{\Delta}{2n_B+1}.
+\end{equation}
+The pair weight therefore becomes linear in the excursion duration $\Delta$: an assisted channel with reference intensity $g_P\sqrt{2n_B+1}$, and a cost $\omega_0/(2n_B+1)$ per unit time while the bond phonon exists. Thermal phonons enhance assisted hopping, as in Holstein's phonon-assisted rates. At $T=0$ the cost is simply $\omega_0$ per unit time with the bond excited.
+
+\paragraph{Trial process.} We extend the memory walk (relaxed state; ``came by $\pm1$'' states with return, continue and forget rates) by excursion states $E_r$, which record the electron's position $r$ relative to the excited bond (sites 0 and 1, truncated at $|r|\le3$). From the relaxed state, assisted hops at rate $\lambda_a$ open an excursion. Inside it the electron hops barely, at rates $k_{\rm in}$ towards the bond and $k_{\rm out}$ away from it (a drift that keeps it near the bond), and closes the excursion by an assisted crossing of the bond at rate $\mu$. The $9\times9$ generator $\mathsf M(q)$ gives every term in closed form, through the stationary resolvent at $T=0$ and the loop expressions of the Holstein theory at finite $T$. Two features proved essential. A frozen electron during the excursion recovers only half of the second-order Peierls energy, because its energy denominator is $\omega_0+2J$ instead of $\omega_0+\epsilon_q$. A uniform hop rate during the excursion lets the electron wander away from the bond; the drift fixes this.
+
+\subsection{Conductivity}
+The current is $j=j_J+j_P$ with $j_P=-ig_P\sum_bu_b(T_b-T_b^\dagger)$, and the two parts do not cross-correlate because $j_P$ is odd in $u_b$. In the frame dressed by the Holstein Gibbs--Bogoliubov transformation, the Peierls coupling adds two pieces to the closure.
+
+\paragraph{Peierls force on band carriers.} In momentum space the coupling has vertex $M(k,q)=-g_P(e^{ik}+e^{-i(k+q)})$, and $|M|^2(v_k-v_{k+q})^2=64g_P^2J^2\cos^4(k+q/2)\sin^2(q/2)$. Averaging over thermal band momenta and closing on the walk gives
+\begin{equation}
+C_P(t)=\tilde g_P^2\tilde J^2D_P(t)\,\frac1N\sum_qV(q)\,e^{-(1-\cos q)W(it)},
+\end{equation}
+with $V(q)=64\langle\cos^4(k+q/2)\rangle_k\sin^2(q/2)$ and $\tilde g_P^2=g_P^2e^{-2f^2(2n_B+1)}$. This adds to the Holstein force correlation in the coherent memory function. Replacing $V(q)$ by its momentum average overestimates the force eightfold at $k=0$, which is why the vertex must stay $q$-resolved.
+
+\paragraph{Phonon-assisted current.} The bond-modulated current gives a separate incoherent channel,
+\begin{equation}
+S_P(t)=2g_P^2D_P(t)\,e^{-\Phi(t)}\,e^{-W}I_0(W),
+\end{equation}
+with the full Holstein bond factor $e^{-\Phi}$, because the bond phonon makes the hop dynamic. This is the dynamic-disorder (phonon-assisted) transport channel familiar from organic semiconductors. The total conductivity is $\sigma=\sigma_{\rm coh}+\sigma_{\rm hop}+\sigma_P$, iterated to self-consistency with $W(it)$ and $\langle v^2\rangle$ from the total $\mathrm{Re}\,\sigma$.
+
+\paragraph{Weak-coupling check.} At $\alpha_H=0$ and small $g_P$, the closure is compared with the exact second-order (golden-rule) memory function using the full $k$-dependent vertex and energy conservation (Table~\ref{tab:grP}). The agreement at $g_P=0.1$ is within 11\%, and both scale as $g_P^{-2}$. Larger deviations at $g_P=0.2$ reflect self-consistent broadening, which is an effect beyond lowest order.
+
+\begin{table}[t]\centering\small
+\caption{Peierls-only mobility ($\alpha_H=0$): golden rule against the self-consistent closure.}\label{tab:grP}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$g_P$ & $k_BT$ & golden rule & closure & ratio\\\midrule
+0.1 & 0.5 & 61.6 & 68.3 & 1.11\\
+0.1 & 1.0 & 19.2 & 21.9 & 1.14\\
+0.1 & 2.0 & 5.73 & 6.25 & 1.09\\
+0.2 & 0.5 & 15.4 & 18.9 & 1.23\\
+0.2 & 1.0 & 4.79 & 5.85 & 1.22\\
+0.2 & 2.0 & 1.43 & 1.71 & 1.19\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results}
+
+\paragraph{Ground state.} Exact diagonalisation on a 6-site ring with both site and bond modes (up to 10 phonons; converged to $10^{-4}$ in the cutoff) is compared with the bound in Fig.~\ref{fig:gsP}. The error grows roughly as $g_P^2$: 0.007--0.05 for $g_P\le0.4$ at $\alpha_H\le0.5$ (0.09 at $\alpha_H=1$), and 0.23--0.30 at $g_P=0.8$. There, states with several bond phonons, which the single-excursion trial excludes, carry much of the energy; Sec.~\ref{sec:multibond} adds them. At $\alpha_H=1.5$ the residual Holstein error of the memory walk (0.11) adds to this.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\textwidth]{figs/figs_gsP.pdf}
+\caption{Ground-state energy with Peierls coupling: variational bound (lines) and exact diagonalisation (stars); error of the bound.}\label{fig:gsP}
+\end{figure}
+
+\paragraph{Free energy.} With the finite-temperature excursion cost, the loop bound reproduces the free walk exactly ($F=-1.2123$ at $k_BT=0.5$ and $-0.4718$ at $k_BT=2$ for $g_P=\alpha_H=0$). At $g_P=0.4$, $k_BT=0.5$ it lowers $F$ to $-1.3723$, a Peierls contribution of $-0.160$, close to its zero-temperature value ($-0.160$ at $\alpha_H=0$), with an assisted kinetic weight $\chi_P=0.28$ alongside the bare-hop weight $\chi_0=1.65$. A systematic finite-temperature map is computationally heavier (about ten minutes per point here) and remains to be done.
+
+\paragraph{Mobility.} Figure~\ref{fig:mobP} shows the main results. Without Holstein coupling the Peierls coupling gives band transport with $\mu\propto g_P^{-2}$ at weak coupling. As $g_P$ grows, the assisted channel takes over and the temperature dependence weakens, from roughly $T^{-1.8}$ at $g_P=0.2$ to $T^{-0.9}$ at $g_P=0.8$ (end-point fits over $k_BT=0.35$--2). At $\alpha_H=0.25$, a Peierls coupling $g_P=0.8$ makes the temperature dependence weak: $\mu$ falls from 3.9 to 1.4 between $k_BT=0.35$ and $2\hbar\omega_0$, roughly as $T^{-0.6}$. Band transport is suppressed by scattering while assisted hopping grows with temperature, the behaviour often seen in high-mobility organic crystals. In the small-polaron regime ($\alpha_H=1$--2), Peierls coupling \emph{raises} the mobility (by 67\% at $\alpha_H=1$, $g_P=0.8$, $k_BT=1$), because assisted hops bypass the exponential Holstein band narrowing. At $\alpha_H=2$ the mobility peaks near $k_BT\approx\hbar\omega_0$ for every $g_P$, and $g_P=0.8$ raises it by about 70\%. The kink at the peak marks a switch between two optima of the memory walk that supplies the retarded dressing (see the caption of Fig.~\ref{fig:mobP}). Figure~\ref{fig:specP}(a) separates the channels. The coherent mobility falls with $g_P$, the Holstein hopping falls slightly (the band carries less weight), and the assisted channel rises roughly as $g_P^2$. The optical conductivity gains a broad incoherent band that extends to high frequency.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figs/figs_mobP.pdf}
+\caption{Mobility of the 1D Holstein--Peierls polaron ($\gamma=1$, bond and site modes at $\omega_0$) from the self-consistent variational closure, for four Holstein couplings and four Peierls couplings. The Holstein dressing is the retarded dressing from the memory walk. At $\alpha_H=2$ the kink near $k_BT\approx\hbar\omega_0$ marks a switch between two optima of the memory walk (excursions below, relocations above): it changes $f/g$ by only 0.03, but through the exponential band narrowing it changes the coherent channel by about 45\%.}\label{fig:mobP}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figs/figs_specP.pdf}
+\caption{(a) Mobility channels at $k_BT=\hbar\omega_0$ against $g_P$: coherent (solid), Holstein hopping (dashed) and Peierls-assisted (dotted), for $\alpha_H=0.25$, 1, 2. (b, c) Optical conductivity at $k_BT=\hbar\omega_0$ for $\alpha_H=0.25$ and 1, smoothed over $\pm0.5\omega_0$. Computed with the static Gibbs--Bogoliubov dressing.}\label{fig:specP}
+\end{figure}
+
+\subsection{Multi-bond excursions and unequal frequencies}\label{sec:multibond}
+
+\paragraph{Richer trial processes.} The single-excursion trial keeps at most one excited bond. We extend it in three steps, each of which still drops only positive terms, so every step gives a rigorous bound.
+(i) \emph{Two different bonds.} States $E_2(r,s)$ record the electron's position $r$ relative to the first excited bond and the position $s$ of the second. Either phonon can be reabsorbed first, by an assisted crossing of its own bond.
+(ii) \emph{Distance-resolved rates.} During a one-bond excursion the bare hop rates depend on the distance from the excited bond, through five rates related by the mirror symmetry about the bond. This approximates the Doob transform of the walk conditioned to return.
+(iii) \emph{Several phonons on one bond.} The bond may carry up to four phonons at once. Closing from level $n$ has $n$ pairing choices, which enters the relative-entropy cost as a reference intensity $ng_P$, and level $n$ costs $n\omega_P$ per unit time.
+The largest generator has 57 states and every term remains a closed-form resolvent.
+
+\paragraph{Unequal frequencies.} The bond-mode frequency $\omega_P$ now enters independently of the Holstein frequency $\omega_H$ (used as the unit): through the excursion cost $\omega_P$ per excited bond (at finite temperature $\omega_P/(2n_P+1)$ with the assisted intensity $g_P\sqrt{2n_P+1}$, $n_P$ the Bose occupation at $\omega_P$), through the exact diagonalisation, and through the bond propagator $D_P(t)=(n_P+1)e^{-i\omega_Pt}+n_Pe^{i\omega_Pt}$ in the Peierls force and the assisted current.
+
+\paragraph{Ground state.} Figure~\ref{fig:mb} compares the three trial levels with exact diagonalisation. Two different excited bonds help only modestly (0.01--0.11), but several phonons on the same bond are decisive. At $g_P=0.8$ and $\omega_P=\omega_H$ the error falls from 0.24 (one bond) to 0.085--0.09, and at $\omega_P=2\omega_H$ to 0.026. Strong Peierls coupling therefore forms a bond polaron: a multiphonon displacement localised on the bond the carrier occupies. Soft bond modes remain hard. At $\omega_P=0.5\omega_H$ and $g_P=0.8$ the error is still 0.33, because long-lived bond phonons let the electron move beyond the $\pm3$-site excursion window. For $\omega_P\ll J$ the Peierls disorder is nearly static, and a trial with several excited bonds spread over a localisation length would be needed. We tested three further extensions for the soft-mode case: widening the excursion window from $\pm3$ to $\pm5$ sites, allowing up to eight phonons on one bond, and letting the reabsorption rate grow with the phonon number. Each changes the error by less than 0.005 (0.328 to 0.324--0.327). The missing weight therefore lies in states where the carrier moves together with its bond distortion, with several bonds excited along its path, beyond any trial with at most two open bonds.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figs/figs_mb.pdf}
+\caption{Error of the ground-state bound against exact diagonalisation (6-site ring with site and bond modes) for three trial levels: one excited bond, two different excited bonds, and additionally several phonons on one bond. For $(\alpha_H,g_P,\omega_P)=(0.5,0.8,1)$ the extended trial's optimiser did not reach the two-bond optimum, so the lower of the two is shown (the family contains both).}\label{fig:mb}
+\end{figure}
+
+\paragraph{Mobility and frequency.} The frequency of the bond modes changes the transport qualitatively (Fig.~\ref{fig:wP}). At $\alpha_H=0.25$ and $g_P=0.8$, soft bond modes ($\omega_P=0.5\omega_H$) give a mobility that is flat to within 10\% between $k_BT=0.35$ and $2\hbar\omega_H$ (1.77--1.95) with the static dressing used in Fig.~\ref{fig:wP}, and falls only from 2.0 to 1.4 with the retarded dressing. Stiff modes ($\omega_P=2\omega_H$) leave strongly band-like behaviour, falling from 12.4 to 0.57 (static) or from 14 to 0.87 (retarded). Soft modes are thermally excited and assist hopping already at low temperature, while scattering limits the band channel; the compensation of the two is the origin of the flat mobility. In the small-polaron regime ($\alpha_H=1$) the frequency matters less, but soft bond modes again flatten the high-temperature mobility. At low temperature ($k_BT=0.35$) coherent polaron-band transport returns in all cases.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figs/figs_wP.pdf}
+\caption{Mobility against temperature for bond-mode frequencies $\omega_P=0.5$, 1 and $2\,\omega_H$, at two Holstein and two Peierls couplings (1D, $J=\hbar\omega_H$), with the static Gibbs--Bogoliubov dressing.}\label{fig:wP}
+\end{figure}
+
+\paragraph{Weak-coupling check at unequal frequency.} Table~\ref{tab:grwP} repeats the golden-rule comparison at $\omega_P\ne\omega_H$ ($\alpha_H=0$, $g_P=0.1$). Agreement is within 12--19\% at $\omega_P=0.5$ and within 7--12\% at $\omega_P=2$ for $k_BT\ge\hbar\omega_H$. At $\omega_P=2$ and $k_BT=0.5$ the closure overestimates the mobility tenfold. There scattering is rare and kinematically restricted (absorption only, with $n_P=0.02$), and the walk closure does not enforce energy conservation sharply enough. Mobilities in that corner (stiff bond modes, low temperature, weak coupling) are not reliable.
+
+\begin{table}[htbp]\centering\small
+\caption{Peierls-only mobility at $g_P=0.1$ and unequal frequencies: golden rule against the self-consistent closure.}\label{tab:grwP}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$\omega_P/\omega_H$ & $k_BT$ & golden rule & closure & ratio\\\midrule
+0.5 & 0.5 & 17.0 & 20.2 & 1.19\\
+0.5 & 1.0 & 7.08 & 8.31 & 1.17\\
+0.5 & 2.0 & 2.34 & 2.62 & 1.12\\
+2.0 & 0.5 & 613 & 5990 & 9.8\\
+2.0 & 1.0 & 95.3 & 88.4 & 0.93\\
+2.0 & 2.0 & 22.5 & 19.9 & 0.88\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Anisotropic lattices: self-consistent closures in two and three dimensions}\label{sec:aniso}
+
+Real molecular crystals have several inequivalent neighbours. We write the lattice through primitive vectors $\mathbf a_i$ and bond vectors $\boldsymbol\delta=\sum_in_i\mathbf a_i$, each with a transfer integral $J_\delta$ and Peierls coupling $g_\delta$ (one bond mode per bond). The band is $\epsilon_{\mathbf k}=-\sum_\delta2J_\delta\cos(\mathbf k\cdot\boldsymbol\delta)$ and the velocity is $v_\alpha(\mathbf k)=\partial_{k_\alpha}\epsilon_{\mathbf k}$.
+
+\paragraph{Dressing and f-sum.} The Gibbs--Bogoliubov dressing $f$ minimises $-\beta^{-1}\ln\langle e^{-\beta\tilde\epsilon_{\mathbf k}}\rangle_{\mathbf k}+f^2-2g_Hf$ over the full dressed band ($\tilde J_\delta=J_\delta e^{-f^2(2n_H+1)}$). The coherent f-sum weight along $\alpha$ is the thermal inverse mass, $\chi_\alpha=\langle\partial^2_{k_\alpha}\tilde\epsilon_{\mathbf k}\rangle$.
+
+\paragraph{Walk closure for the incoherent channels.} The return probability that controls hopping is closed on the walk $\varphi(\mathbf q,t)=\exp[-\sum_\delta(1-\cos\mathbf q\cdot\boldsymbol\delta)w_{F(\delta)}(it)]$, with one function per bond family. Expanding to second order gives $\langle X_\alpha^2\rangle=\sum_\delta\delta_\alpha^2w_{F(\delta)}$, so the family functions are fixed exactly by the self-consistent directional displacements $W_\alpha(it)$. Each $W_\alpha$ follows from $\mathrm{Re}\,\sigma_{\alpha\alpha}$ by the fluctuation--dissipation identity. The Holstein hopping and Peierls-assisted channels are then $S_\alpha(t)=2\sum_\delta J_\delta^2\delta_\alpha^2R(t)[e^{-\Phi}-e^{-\Phi_\infty}]$ and $S^P_\alpha(t)=2\sum_\delta g_\delta^2\delta_\alpha^2D_P(t)e^{-\Phi}R(t)$, with $R(t)=\langle\varphi(\mathbf q,t)\rangle_{\mathbf q}$.
+
+\paragraph{Failure of the walk closure for band transport in anisotropic lattices.} Applied to the coherent channel, the walk closure replaces the propagation of each transition $\mathbf k\to\mathbf k+\mathbf q$ by a thermally averaged Gaussian walk, independent of the $\mathbf k$-dependent velocity change. In one dimension this is harmless, because $\mathbf q$ fixes the velocity change; there it reproduces the golden rule to 1.4\%. In an anisotropic band it fails. Scattering by soft bond modes is nearly elastic, so energy conservation allows only small momentum transfer along the steep direction. Such transitions change the velocity across the band, but hardly the velocity along it. The Gaussian closure loses this correlation. For rubrene's herringbone plane with Peierls coupling only, it gives $\mu_b=48$ and $\mu_c=41$~cm$^2$/Vs at 300~K, whereas the exact lowest-order (golden-rule) memory function gives 114 and 58~cm$^2$/Vs (Fig.~\ref{fig:rubqp}b).
+
+\paragraph{Quasiparticle closure for the coherent channel.} We therefore close the coherent force correlation on the band itself. Each transition propagates as $e^{-i(\epsilon_{\mathbf k+\mathbf q}-\epsilon_{\mathbf k})t}$, damped at a self-consistent quasiparticle rate $\gamma$:
+\begin{multline}
+\tilde C_\alpha(\Omega)=2\pi\sum_{\nu=H,P}\Big[(n_\nu+1)S^\nu_\alpha(\Omega-\omega_\nu)+n_\nu S^\nu_\alpha(\Omega+\omega_\nu)\Big],\\
+S^\nu_\alpha(x)=\Big\langle\frac1N\sum_{\mathbf q}|M^\nu_{\mathbf k\mathbf q}|^2(v_\alpha(\mathbf k)-v_\alpha(\mathbf k+\mathbf q))^2L_\gamma(x-\epsilon_{\mathbf k+\mathbf q}+\epsilon_{\mathbf k})\Big\rangle_{\mathbf k}.
+\end{multline}
+Here $L_\gamma$ is a Lorentzian of half-width $\gamma$. The vertices are $|M^H|^2=(g_H-f)^2$ and $|M^P_{\mathbf k\mathbf q}|^2=\sum_\delta4\tilde g_\delta^2\cos^2((\mathbf k+\mathbf q/2)\cdot\boldsymbol\delta)$. The width $\gamma$ is the thermally averaged total out-scattering rate, computed from the same couplings with $|M|^2$ in place of $|M|^2(\Delta v)^2$, plus the incoherent hopping rate. It is iterated together with the conductivities. This is Thornber's self-consistency carried by the band propagator rather than by a Gaussian. It reduces to the golden rule when $\gamma\to0$, retains the band kinematics in any dimension, and adds the lifetime broadening that matters when $\gamma$ approaches $k_BT$. For rubrene with Peierls coupling only it gives $\mu_b=78$ and $\mu_c=41$~cm$^2$/Vs, restoring the golden-rule anisotropy (1.92 against 1.97) and lowering both mobilities through the 15~meV broadening. In one dimension it agrees with the earlier closure to 7\%.
+
+\subsection{Application: rubrene}\label{sec:rubrene}
+
+\paragraph{Parameters.} Ordej\'on \emph{et al.}~\cite{Ordejon2017} computed a Holstein--Peierls Hamiltonian for crystalline rubrene from density-functional theory. Their HOMO band fit gives, for holes:
+\begin{itemize}
+\item $J_b=134.0$~meV to the two neighbours along $b$;
+\item $J_{AC}=28.9$~meV to the four diagonal neighbours at $(\pm b/2,\pm c/2)$ in the herringbone plane;
+\item $J_{AB}=4.1$~meV to four interlayer neighbours at $(\pm b/2,\pm a/2)$;
+\item $-10.7$~meV to the second neighbour along $b$.
+\end{itemize}
+Their frozen-phonon couplings give $E_H=106.8$~meV at $\hbar\omega_H=149.9$~meV, and $E_P=21.9$~meV at $\hbar\omega_P=14.6$~meV. $E_P$ sums $g_\delta^2/\hbar\omega_P$ over all neighbours and is not resolved by direction. We take each bond's coupling proportional to its transfer integral (scenario A), giving $g_b=12.1$, $g_{AC}=2.6$ and $g_{AB}=0.4$~meV. In units of $\hbar\omega_H$ this gives $\alpha_H=0.398$ and $\hbar\omega_P=0.0975$, so at 300~K the Holstein mode is frozen while the Peierls mode is classical. Lattice constants are $b=7.19$, $c=14.43$ and $a=26.86$~\AA.
+
+\paragraph{The herringbone lattice.} The molecules A and C of the herringbone plane are orientationally inequivalent (related by a glide), so the primitive cell holds two molecules and the Bloch Hamiltonian is $2\times2$:
+\begin{equation}
+H_{\mathbf k}=\begin{pmatrix}\epsilon_b(\mathbf k)&-4J_{AC}c_bc_c\\-4J_{AC}c_bc_c&\epsilon_b(\mathbf k)\end{pmatrix},
+\end{equation}
+with $\epsilon_b=-2J_b\cos k_bb-2J_{b2}\cos2k_bb$ and $c_\alpha=\cos(k_\alpha\ell_\alpha/2)$. Interlayer coupling doubles it again to the four bands of Ref.~\cite{Ordejon2017}. Because all four diagonal transfer integrals are equal, the two bands are exactly the single band of the centred lattice folded into the smaller zone. We verified this numerically: the spectra coincide and so do the thermal velocity moments, $\langle v_b^2\rangle b^2/\langle v_c^2\rangle c^2=2.09$ in both descriptions. With independent bond modes the electronic part of the herringbone problem is therefore solved exactly on the centred lattice, and we use that.
+
+\paragraph{Checks.} For the 1D reduction, the closure agrees with the golden rule to 1.4\% and is converged in the time window to 1\%. Exact diagonalisation gives a ground state 59.5~meV below the band bottom, within 4.5~meV of the variational bound. The free energy at 300~K is $-286.5$~meV. The 2D calculations use $64^2$ momenta and the 3D ones $16^3$.
+
+\paragraph{Mobility.} Table~\ref{tab:rub3d} and Fig.~\ref{fig:rubqp} give the hole mobility tensor with the quasiparticle closure. At 300~K the three-dimensional crystal has $\mu_b=58$, $\mu_c=33$ and $\mu_a=6.8$~cm$^2$/Vs. The in-plane anisotropy is $\mu_b/\mu_c=1.7$--1.9 at all temperatures, consistent with the in-plane anisotropy of roughly 2--3 reported for rubrene crystals, and close to the ratio of thermal velocity moments. Transport is band-like in all directions: $\mu_b$ falls from 472~cm$^2$/Vs at 100~K to 37~cm$^2$/Vs at 400~K, roughly as $T^{-1.8}$. The quasiparticle width grows from 2~meV at 100~K to 27~meV at 400~K, so above room temperature it exceeds $k_BT$ and the band picture is stretched. The 2D herringbone plane gives $\mu_b=54$ and $\mu_c=31$~cm$^2$/Vs at 300~K, and interlayer hopping adds 7\%. Without the Peierls coupling the mobility would exceed 1000~cm$^2$/Vs, because the intramolecular modes are frozen. The soft intermolecular (Peierls) modes therefore set the mobility of rubrene, as in the dynamic-disorder picture~\cite{Troisi2006,Fratini2016}, here obtained without adiabatic or semiclassical assumptions. The predicted magnitude is of the order of the measured hole mobilities (a few tens of cm$^2$/Vs along $b$). The weakest input is how $E_P$ is shared between directions, which Ref.~\cite{Ordejon2017} does not resolve. \emph{Multiple modes.} Resolving the Peierls coupling into the five low-frequency modes of Ref.~\cite{Ordejon2017} (57.8, 59.6, 89.0, 107.3 and 139.1~cm$^{-1}$, weighted by their squared couplings, effective frequency 101~cm$^{-1}$) and keeping $E_P$ fixed changes the mobilities by at most about 5\%: at 300~K $\mu_b=57.0$, $\mu_c=32.8$ and $\mu_a=6.7$~cm$^2$/Vs. The result depends on the total Peierls energy and its effective frequency, not on the detailed spectrum.
+
+\begin{table}[htbp]\centering\small
+\caption{Hole mobility of rubrene (cm$^2$/Vs) from the self-consistent closure (quasiparticle coherent channel) with first-principles Holstein--Peierls parameters~\cite{Ordejon2017}.}\label{tab:rub3d}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+$T$ (K) & 100 & 150 & 200 & 250 & 300 & 350 & 400\\\midrule
+$\mu_b$ (3D) & 472 & 221 & 122 & 79 & 58 & 46 & 37\\
+$\mu_c$ (3D) & 254 & 114 & 66 & 45 & 33 & 25 & 20\\
+$\mu_a$ (3D) & 111 & 40 & 19 & 11 & 6.8 & 4.6 & 3.2\\
+$\mu_b$ (2D) & 354 & 173 & 103 & 71 & 54 & 44 & 36\\
+$\mu_c$ (2D) & 192 & 93 & 58 & 42 & 31 & 25 & 20\\
+QP width (meV, 3D) & 2.2 & 4.9 & 8.3 & 12.3 & 16.7 & 21.7 & 27.1\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figs/figs_rubqp.pdf}
+\caption{Rubrene with first-principles Holstein--Peierls parameters~\cite{Ordejon2017}. (a) Hole mobility tensor against temperature, 3D (solid) and 2D herringbone plane (dashed). (b) Closures at 300~K in 2D: golden rule (GR), walk closure (W) and quasiparticle closure (QP), with Peierls coupling only ($^*$) or with both couplings. (c) Optical conductivity per carrier along $b$ and $c$ at 300~K (solid) and 150~K (dashed), in units $e^2b^2/\hbar$.}\label{fig:rubqp}
+\end{figure}
+
+\paragraph{Optical conductivity.} Along both axes the spectrum is a Drude peak, narrower at low temperature, plus a weak Holstein sideband from $\hbar\omega_H$. The sideband is relatively stronger along $b$.
+
+\subsection{Limitations}
+(i) Soft bond modes ($\omega_P\lesssim0.5\omega_H$) with strong coupling leave ground-state errors of about 0.3. A wider window, deeper phonon ladders and level-dependent rates do not reduce this, so trials with several bonds excited along the carrier's path are needed. (ii) The Gibbs--Bogoliubov dressing ignores the Peierls coupling; a Munn--Silbey-type dressing that correlates bond displacements with hops would improve the coherent band at strong $g_P$. (iii) The walk closure is unreliable for stiff bond modes at low temperature and weak coupling (Table~\ref{tab:grwP}), and the quasiparticle closure's Lorentzian width becomes comparable to $k_BT$ above room temperature in rubrene. (iv) The directional share of $E_P$ in rubrene is not resolved by the first-principles data. (v) There is no exact finite-temperature dynamical benchmark with Peierls coupling; path sampling of the paired worldline representation is sign-free and is the natural next benchmark.

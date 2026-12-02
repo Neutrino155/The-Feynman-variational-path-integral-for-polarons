@@ -1,0 +1,127 @@
+\section{A probabilistic view: path measures, relative entropy and learning}\label{sec:prob}
+
+For polarons the imaginary-time path integrals are integrals against genuine probability measures: Brownian motion in the continuum and a continuous-time random walk on the lattice, both reweighted by a positive functional. This section makes that explicit. It recasts the variational method in the language of probability theory, where the Feynman--Jensen bound is the Gibbs variational principle and its error is a relative entropy. It connects the trial families to diffusions and to variational inference in machine learning, and it uses that language to discuss what lies beyond Jensen's inequality.
+
+\subsection{Polaron path measures}
+
+\paragraph{The reference measure.} The free kinetic action defines a probability measure $P$ on paths: the Wiener measure (Brownian bridge at finite $\beta$) in the continuum (\cref{sec:freePI}), and the Poisson random walk on the lattice (\cref{sec:FKjump}). Its paths are continuous but nowhere differentiable in the first case and piecewise constant with jumps in the second (\cref{fig:trialpaths}).
+
+\paragraph{The polaron measure.} After the phonons are integrated out the attraction enters as a positive weight $\ee^{\mathcal S}$, with $\mathcal S=-S_{\text{int}}$ the attractive retarded term. Normalising defines the exact polaron path measure
+\begin{equation}
+\frac{\dd Q^*}{\dd P}=\frac{\ee^{\mathcal S}}{\E_P[\ee^{\mathcal S}]},\qquad F-F_{\text{free}}=-\frac1\beta\ln\E_P[\ee^{\mathcal S}].
+\end{equation}
+Every equilibrium property is an expectation under $Q^*$; for instance the mean-square displacement $W(\tau)$ of \cref{eq:FDT} is $\E_{Q^*}[(x(\tau)-x(0))^2]$. $Q^*$ is a Gibbs measure on path space, a reweighting of Brownian motion that favours paths which return to where they have been.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/trial_paths.pdf}
+\caption{Sample paths from the free Brownian bridge (reference measure $P$) and from Feynman's optimised trial measure $Q$ at $\alpha=3$ and 7, at $\beta=20$, drawn directly from the Matsubara representation of \cref{sec:gauss}. Short-time roughness is the same in all three; at strong coupling the trial path is confined at long times because of the heavy cloud.}
+\label{fig:trialpaths}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[card=slate,minimum width=3.2cm,minimum height=1cm] (P) at (0,0) {reference $P$\\{\footnotesize Brownian / Poisson}};
+\node[card=brick,minimum width=3.2cm,minimum height=1cm] (Qs) at (8,0) {exact polaron $Q^*$\\{\footnotesize $\propto\ee^{\mathcal S}P$}};
+\node[card=navy,minimum width=3.2cm,minimum height=1cm] (Q) at (4,2.8) {trial $Q$\\{\footnotesize Gaussian / jump process}};
+\draw[->,very thick] (Q) -- node[left=16pt,align=right,font=\small] {$\KL(Q\|P)$\\binding cost} (P);
+\draw[->,very thick,brick] (Q) -- node[right=16pt,align=left,font=\small] {$\KL(Q\|Q^*)$\\Jensen gap} (Qs);
+\draw[->,very thick,slate,dashed] (P) -- node[below=3pt,font=\small] {reweight by $\ee^{\mathcal S}/Z$} (Qs);
+\end{tikzpicture}
+\caption{The variational method in probabilistic terms. The trial measure pays a relative-entropy cost to move away from free motion and gains the attraction $\E_Q\mathcal S$; the free-energy error is $\beta^{-1}\KL(Q\|Q^*)$.}
+\label{fig:probtriangle}
+\end{figure}
+
+\subsection{The Gibbs variational principle and the Jensen gap}
+
+\paragraph{An exact identity.} For any trial measure $Q$ absolutely continuous with respect to $P$,
+\begin{equation}
+\KL(Q\|Q^*)=\E_Q\!\left[\ln\frac{\dd Q}{\dd P}-\mathcal S+\ln\E_P[\ee^{\mathcal S}]\right]=\KL(Q\|P)-\E_Q[\mathcal S]+\ln\E_P[\ee^{\mathcal S}].
+\end{equation}
+Rearranging:
+Its variational form is due to Gibbs; on path space it is the Donsker--Varadhan principle~\cite{DonskerVaradhan1983}.
+\begin{keyresult}{Gibbs variational principle (Donsker--Varadhan) and the Jensen gap}
+\begin{equation}
+\ln\E_P[\ee^{\mathcal S}]=\underbrace{\E_Q[\mathcal S]-\KL(Q\|P)}_{\text{Feynman--Jensen bound}}+\underbrace{\KL(Q\|Q^*)}_{\text{gap}\;\ge0}.
+\end{equation}
+Equivalently $F=F_{\text{free}}+\beta^{-1}[\KL(Q\|P)-\E_Q\mathcal S]-\beta^{-1}\KL(Q\|Q^*)$. The bound is exact if and only if $Q=Q^*$.
+\end{keyresult}
+This is the same inequality as \cref{eq:FJ}, now with its error made explicit: the free-energy error of a trial model is $\beta^{-1}$ times the relative entropy from the trial path measure to the exact polaron path measure.
+
+\paragraph{The Gaussian trial terms are a relative entropy.} For a Gaussian trial with Matsubara coefficients $A_n$ and the Brownian reference with $\omega_n^2$, each complex mode $n>0$ in each direction is a two-dimensional Gaussian whose variance is $1/\beta A_n$ under $Q$ and $1/\beta\omega_n^2$ under $P$. The relative entropy of two centred Gaussians with variance ratio $r=\omega_n^2/A_n$ is $\frac k2[r-1-\ln r]$ for $k$ real dimensions. With $k=2$ per mode and $d$ directions,
+\begin{equation}
+\KL(Q\|P)=d\sum_{n>0}\left[\frac{\omega_n^2}{A_n}-1+\ln\frac{A_n}{\omega_n^2}\right]=\frac d2\sum_{n\neq0}\left[\ln\frac{A_n}{\omega_n^2}-1+\frac{\omega_n^2}{A_n}\right],
+\end{equation}
+which is exactly the first sum in the master inequality \cref{eq:master}. The ``price of the trial binding'' is the relative entropy of the trial process with respect to Brownian motion, and the attraction is $-\E_Q[\mathcal S]$. On the lattice, \cref{eq:KLjump} is the same statement for jump processes.
+
+\subsection{Diffusions, Girsanov and optimal control}
+
+\paragraph{Girsanov for diffusions.} Let $P$ be the law of $\dd X=\dd B$ (Brownian motion with $\avg{\dd X^2}=\dd\tau$, matching $\frac12\int\dot x^2$) and $Q$ the law of $\dd X=b(\tau,X_{[0,\tau]})\,\dd\tau+\dd B$ with a drift that may depend on the past. Girsanov's theorem gives $\ln\frac{\dd Q}{\dd P}=\int b\cdot\dd X-\frac12\int|b|^2\dd\tau$, and therefore
+\begin{equation}
+\KL(Q\|P)=\frac12\,\E_Q\int_0^\beta|b|^2\,\dd\tau .
+\end{equation}
+This is the diffusion counterpart of \cref{eq:KLjump}: the cost of a trial is the mean squared drift it adds to free diffusion.
+
+\paragraph{An exact variational formula.} Combining this with the Gibbs principle gives the Bou\'e--Dupuis representation~\cite{BoueDupuis1998}
+\begin{equation}
+-\ln\E_P[\ee^{\mathcal S}]=\inf_b\;\E\left[\frac12\int_0^\beta|b|^2\dd\tau-\mathcal S[X^b]\right],
+\end{equation}
+a stochastic optimal-control problem: choose the drift that steers the electron back towards its past positions as cheaply as possible. The infimum is attained by the drift that generates $Q^*$ (a Doob transform). Feynman's trial is a restricted choice: in the enlarged space of electron and fictitious particle it is a linear drift (an Ornstein--Uhlenbeck process), and its electron marginal is a non-Markovian Gaussian process. Any richer drift (nonlinear, history-dependent, parametrised by a neural network) gives a valid bound, but the expectations then have to be estimated by sampling.
+
+\paragraph{Diffusion in imaginary time.} The trial mean-square displacement $G(\tau)$ grows as $\tau$ at short times (bare diffusion constant $1/m_0$) and as $\tau/M$ at long times. The effective mass is the inverse of the long-time imaginary-time diffusion constant, a statement that holds for $Q^*$ as well. In real time the same object, continued, gives the conductivity (\cref{sec:FDT}).
+
+\subsection{Connections to machine learning}
+
+The variational method was an early instance of what machine learning now calls variational inference, and the correspondence is close enough to be useful in both directions.
+\begin{itemize}
+\item \textbf{Evidence lower bound.} $\ln Z\ge\E_Q[\mathcal S]-\KL(Q\|P)$ is the evidence lower bound (ELBO) with $Q^*$ as the posterior; its gap is $\KL(Q\|Q^*)$. Feynman's trial models are variational families.
+\item \textbf{Mode seeking.} The bound uses the reverse relative entropy $\KL(Q\|Q^*)$, which penalises trial mass where $Q^*$ is small and so locks onto one mode of a multimodal target. This is the probabilistic reason for the first-order jumps of the variational solution (\cref{fig:landscape}): when $Q^*$ has large- and small-polaron components, a unimodal Gaussian trial picks one.
+\item \textbf{Gaussian processes.} A stationary Gaussian trial is a Gaussian process whose kernel is set by $\Sigma(\tau)$, or equivalently by the spectral density $\rho(\nu)$ (\cref{sec:spectral}). $N$ fictitious particles are a sum of $N$ Lorentzian spectral components, the analogue of spectral-mixture kernels, and the optimal Gaussian is full-covariance Gaussian variational inference for a stationary process.
+\item \textbf{Latent variables.} The fictitious particles in the continuum and the hidden memory states on the lattice are latent variables. The augmentation argument of \cref{sec:lattice} is the hierarchical-VI bound: marginalising latent variables never makes the bound worse.
+\item \textbf{Path-space VI and diffusion samplers.} The Bou\'e--Dupuis formula is the objective used to train neural stochastic differential equations, Schr\"odinger-bridge samplers and diffusion-model-based samplers. It suggests trial measures with learned, history-dependent drifts, with the Feynman solution as initialisation.
+\item \textbf{Importance sampling.} $Z=Z_0\E_Q[\ee^{-\Delta S}]$ is an unbiased estimator with $Q$ as proposal; its variance grows roughly as $\ee^{\KL(Q^*\|Q)}$, so a good variational trial is also a good proposal for path-integral Monte Carlo. Training a trial on many couplings and temperatures at once gives an amortised surrogate for high-throughput use.
+\end{itemize}
+
+\subsection{Beyond Jensen with better trial families}
+
+Within the identity above there are two ways to reduce the gap $\KL(Q\|Q^*)$: enrich the family, or change the functional. For families, the hierarchy is now clear (\cref{fig:hierarchy}): Gaussian processes with one, $N$ or a continuum of spectral components in the continuum; renormalised, memory and general Markov-additive walks on the lattice; and, most generally, drift-controlled diffusions or jump processes with history-dependent rates. Gaussian families have closed-form expectations; richer families need Monte Carlo, but the Gibbs principle and Girsanov's theorem still give rigorous bounds when the expectations are estimated without bias.
+
+\subsection{Beyond Jensen with moments: cumulants and the odd-polynomial bound}\label{sec:cumulant}
+
+Write $\Delta S=S_0-S$, so $Z=Z_0\avg{\ee^{\Delta S}}_0$. The Jensen bound keeps only $\avg{\Delta S}_0$.
+
+\paragraph{The perturbative cumulant series.} $\ln\avg{\ee^{\Delta S}}_0=\sum_k\kappa_k/k!$, with $\kappa_1=\avg{\Delta S}_0$ and $\kappa_2=\avg{(\Delta S-\avg{\Delta S}_0)^2}_0$. Keeping $\kappa_2$ with Feynman's trial action reproduces fourth-order perturbation theory at weak coupling (Marshall and Mills; Lu and Rosenfelder). But a truncated cumulant series is not a bound: the $\kappa_2$ correction is negative and can overshoot.
+
+\begin{lemma}
+For every integer $N\ge0$ and every real $x$, $\ee^x\ge T_{2N+1}(x)\equiv\sum_{k=0}^{2N+1}x^k/k!$.
+\end{lemma}
+\begin{proof}
+By Taylor's theorem with the Lagrange remainder, $\ee^x-T_{2N+1}(x)=\ee^{\xi}x^{2N+2}/(2N+2)!$ for some $\xi$ between 0 and $x$. Both factors are non-negative. (For even degree the remainder has an odd power of $x$ and changes sign, which is why naive truncations fail.)
+\end{proof}
+
+Let $X=\Delta S-\avg{\Delta S}_0$. Path by path, $\ee^{\Delta S}=\ee^{\avg{\Delta S}_0}\ee^X\ge\ee^{\avg{\Delta S}_0}T_{2N+1}(X)$. Averaging, with $\avg X_0=0$:
+\begin{keyresult}{Higher-order variational bound}
+\begin{equation}
+F\le F_0-\frac1\beta\avg{\Delta S}_0-\frac1\beta\ln\left[1+\sum_{k=2}^{2N+1}\frac{\mu_k}{k!}\right],\qquad\mu_k=\avg{(\Delta S-\avg{\Delta S}_0)^k}_0,
+\end{equation}
+valid whenever the bracket is positive. $N=0$ is the Feynman--Jensen bound; $N=1$ adds the second and third central moments.
+\end{keyresult}
+The moments are evaluated with the Gaussian generating functional extended to several pairs of times; for example
+\begin{equation}
+\avg{\ee^{i\vq\cdot[\vr(\tau)-\vr(\sigma)]+i\vq'\cdot[\vr(\tau')-\vr(\sigma')]}}_0=\exp\left[-\tfrac12q^2G(\tau-\sigma)-\tfrac12q'^2G(\tau'-\sigma')-\vq\cdot\vq'\,\mathcal C\right],
+\end{equation}
+with $\mathcal C=\frac12[G(\tau-\sigma')+G(\sigma-\tau')-G(\tau-\tau')-G(\sigma-\sigma')]$, which follows from the same completion of the square as \cref{eq:densdens} with four delta-function sources.
+
+\paragraph{How the moment bound scales with temperature.} For a stationary trial and $\beta$ much longer than the correlation time of the integrand, $\Delta S$ is a sum of weakly correlated contributions, so its cumulants are extensive, $\kappa_k\propto\beta$. The central moments follow: $\mu_2=\kappa_2$ and $\mu_3=\kappa_3$ are $\propto\beta$, $\mu_4=\kappa_4+3\kappa_2^2\propto\beta^2$, and in general $\mu_{2N+1}\propto\beta^N$. The bracket $1+\sum_{k\le2N+1}\mu_k/k!$ is therefore a polynomial in $\beta$, and the correction $-\beta^{-1}\ln[\cdots]$ decays as $\ln\beta/\beta$. A fixed-order moment bound improves the free energy at finite $\beta$, but its improvement per unit imaginary time vanishes as $T\to0$. The cumulant series, by contrast, has $\kappa_2/2\beta$ finite, but is not a bound.
+
+\paragraph{Numerical test.} Because $Q$ is a Gaussian measure we can sample trial paths directly. We drew Feynman-trial paths from their Matsubara modes ($\avg{|x_n|^2}=1/\beta A_n$), evaluated $\Delta S=S_{0,\text{int}}-S_{\text{int}}$ on a grid of spacing $0.0625/\omega_0$ (excluding the integrable equal-time singularity), and estimated $\mu_2$ and $\mu_3$ from 800--2000 paths. \Cref{fig:momentbound} confirms the analysis at $\alpha=3$. The moments grow linearly in $\beta$. The moment bound gives a substantial improvement at $\beta=2$ ($-0.067\hbar\omega_0$, slightly better than the second cumulant). As $\mu_2$ passes 1 its improvement falls below the cumulant estimate, and by $\beta=64$ it is less than half of it, following $\ln(1+c\beta)/\beta$. The second-cumulant estimate stays near $-0.05$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/moment_bound.pdf}
+\caption{(a) Correction to the Feynman free energy at $\alpha=3$ from the odd-polynomial moment bound ($N=1$) and from the second cumulant, estimated by sampling trial paths. Dotted: $-\ln(1+c\beta)/\beta$ with $c$ fitted to $\mu_2/2+\mu_3/6$. (b) The second and third central moments of $\Delta S$ grow linearly with $\beta$.}
+\label{fig:momentbound}
+\end{figure}
+
+\paragraph{Making a higher-order bound extensive.} This points to what is needed for zero temperature. One option is a bound on $\ln\E[\ee^{X}]$ that is itself expressed through cumulants, so that it inherits their extensivity. Another is to combine the moment bound with a better trial, so that $\Delta S$ is small and the bracket stays close to $1+\kappa_2/2$ over the relevant range of $\beta$. A third is to use $Q$ as an importance-sampling proposal and estimate $\ln Z$ directly, at the cost of statistical error. We regard an extensive, rigorous, beyond-Jensen bound for the retarded polaron problem as an open problem.

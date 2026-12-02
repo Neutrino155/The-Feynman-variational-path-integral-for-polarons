@@ -1,0 +1,111 @@
+\section{Lattice dynamics: the Holstein influence functional, sojourns and blips}\label{sec:blips}
+
+\Cref{sec:latresponse} treated transport on the lattice through the memory function, which describes coherent band motion scattered by phonons. At strong coupling the carrier instead moves by thermally activated hops between sites. That regime is best described in real time with the influence functional of \cref{sec:realtime}, written in the site basis. The forward and backward paths then form a pair of lattice sites at each time, and the natural variables are \emph{sojourns} (both paths on the same site) and \emph{blips} (on different sites), the language Leggett and co-workers developed for the spin--boson model~\cite{Leggett1987}.
+
+\subsection{The Holstein influence functional}
+
+\paragraph{The coupling as a source.} For a given electron path $x(s)$ on the lattice, the oscillator on site $m$ is driven by $g\,\rho_m(s)$ with $\rho_m(s)=\delta_{x(s),m}$. Each site has its own oscillator, so the derivation of \cref{eq:FV} applies site by site with $\ee^{i\vq\cdot\vr}\to\delta_{x,m}$ and $|M_{\vq}|^2\to g^2$:
+\begin{keyresult}{Holstein influence functional}
+\begin{equation}
+\ln\mathcal F[x,x']=-g^2\sum_m\int_0^t\!\!\dd s\int_0^s\!\!\dd u\;\big[\delta_{x(s),m}-\delta_{x'(s),m}\big]\big[D(s-u)\,\delta_{x(u),m}-D^*(s-u)\,\delta_{x'(u),m}\big].\label{eq:FVhol}
+\end{equation}
+\end{keyresult}
+Only times at which the two paths are on different sites contribute to the first bracket.
+
+\paragraph{Two sites.} Restrict to a pair of neighbouring sites, labelled by $\sigma=+1$ (site 1) and $\sigma=-1$ (site 2), so $\delta_{x,1}=(1+\sigma)/2$ and $\delta_{x,2}=(1-\sigma)/2$. Define the sojourn and blip variables
+\begin{equation}
+\eta=\tfrac12(\sigma+\sigma'),\qquad\xi=\tfrac12(\sigma-\sigma'),
+\end{equation}
+so that sojourns have $\xi=0$, $\eta=\pm1$ and blips have $\eta=0$, $\xi=\pm1$. For site 1 the first bracket is $\xi(s)$ and the second is $\frac12[D(1+\sigma)-D^*(1+\sigma')]=i\Img D\,[1+\eta(u)]+\Rea D\,\xi(u)$. For site 2 both brackets change sign in $\sigma$, giving $-\xi(s)$ and $i\Img D\,[1-\eta(u)]-\Rea D\,\xi(u)$. Adding:
+\begin{equation}
+\ln\mathcal F=-2g^2\int_0^t\!\!\dd s\int_0^s\!\!\dd u\;\xi(s)\Big[\Rea D(s-u)\,\xi(u)+i\,\Img D(s-u)\,\eta(u)\Big].\label{eq:FVsb}
+\end{equation}
+This is the spin--boson influence functional. $\Rea D=(2n+1)\cos\omega_0\tau$ couples blips to blips (noise and decoherence), and $\Img D=-\sin\omega_0\tau$ couples a blip to the preceding sojourns (dissipation and energy exchange).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\draw[->,thick] (0,-0.2) -- (11.2,-0.2) node[right] {$t$};
+\node[above left] at (0,3.0) {$(\sigma,\sigma')$};
+\foreach \y/\l in {0.6/{$(-,-)$},1.6/{$(+,-)$\ /\ $(-,+)$},2.6/{$(+,+)$}} {\draw[slate!40] (0,\y) -- (10.8,\y); \node[left,font=\footnotesize] at (0,\y) {\l};}
+\draw[ultra thick,navy] (0,2.6) -- (2.0,2.6);
+\draw[ultra thick,brick] (2.0,1.6) -- (3.3,1.6);
+\draw[ultra thick,navy] (3.3,0.6) -- (6.0,0.6);
+\draw[ultra thick,brick] (6.0,1.6) -- (6.8,1.6);
+\draw[ultra thick,navy] (6.8,2.6) -- (9.0,2.6);
+\draw[ultra thick,brick] (9.0,1.6) -- (10.2,1.6);
+\draw[ultra thick,navy] (10.2,2.6) -- (10.8,2.6);
+\foreach \x/\a/\b in {2.0/2.6/1.6,3.3/1.6/0.6,6.0/0.6/1.6,6.8/1.6/2.6,9.0/2.6/1.6,10.2/1.6/2.6} {\draw[densely dotted] (\x,\a) -- (\x,\b); \fill[black] (\x,\b) circle (1.5pt);}
+\draw[decorate,decoration={brace,amplitude=4pt},thick] (2.1,1.85) -- node[above=4pt,font=\footnotesize,text=brick] {blip $\tau_1$} (3.2,1.85);
+\draw[decorate,decoration={brace,amplitude=4pt},thick] (6.05,1.85) -- node[above=4pt,xshift=-6pt,font=\footnotesize,text=brick] {blip $\tau_2$} (6.75,1.85);
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (3.4,0.4) -- node[below=4pt,font=\footnotesize,text=navy] {sojourn} (5.9,0.4);
+\node[font=\footnotesize,align=center] at (5.4,-0.95) {each transition is one hop on one branch (amplitude $\pm iJ$)\\NIBA: blips interact only with themselves and the preceding sojourn};
+\end{tikzpicture}
+\caption{A forward--backward path pair for a two-site system. Sojourns (blue, $\xi=0$) alternate with blips (red, $\eta=0$). The blip--blip correlations come from $\Rea D$ and the blip--sojourn correlations from $\Img D$.}
+\label{fig:blips}
+\end{figure}
+
+\subsection{The non-interacting blip approximation and the hopping rate}
+
+\paragraph{Expansion in $J$.} Each transition between sojourn and blip is one hop on one branch, with amplitude $\mp iJ$. The diagonal element of the density matrix (the occupation of a site) is a sum over even numbers of transitions, that is, over sequences of sojourn--blip--sojourn pairs (\cref{fig:blips}).
+
+\paragraph{The NIBA.} If the blips are short and the sojourns long compared with the bath correlation time, a blip interacts appreciably only with itself and, through $\Img D$, with the sojourn just before it. Under this non-interacting blip approximation (NIBA) the double integral in \cref{eq:FVsb} for a single blip of duration $\tau$ becomes
+\begin{equation}
+2g^2\int_0^\tau\!\!\dd s\int_0^s\!\!\dd u\,\Rea D(s-u)=\frac{2g^2}{\omega_0^2}(2n+1)\big(1-\cos\omega_0\tau\big),
+\end{equation}
+\begin{equation}
+2g^2\,i\!\int_0^\tau\!\!\dd s\int_{-\infty}^{0}\!\!\dd u\,\Img D(s-u)\,\eta\to\frac{2g^2}{\omega_0^2}\,i\eta\sin\omega_0\tau,
+\end{equation}
+using $\int_0^\tau(\tau-v)\cos\omega_0v\,\dd v=(1-\cos\omega_0\tau)/\omega_0^2$. Each blip therefore carries the factor $\ee^{-Q(\tau)}$ with
+\begin{equation}
+Q(\tau)=\frac{2g^2}{\omega_0^2}\Big[(2n+1)\big(1-\cos\omega_0\tau\big)+i\sin\omega_0\tau\Big].
+\end{equation}
+
+\paragraph{A master equation.} With non-interacting blips the sum over transition sequences is a convolution, and its Laplace transform gives a rate equation for the site occupations with the golden-rule rate
+\begin{keyresult}{Small-polaron hopping rate (NIBA)}
+\begin{equation}
+W=2J^2\,\Rea\int_0^\infty\dd\tau\,\Big[\ee^{-Q(\tau)}-\ee^{-Q_\infty}\Big],\qquad Q_\infty=\frac{2g^2}{\omega_0^2}(2n+1).
+\end{equation}
+\end{keyresult}
+For a single dispersionless mode $\ee^{-Q}$ is periodic. Its time average $\ee^{-Q_\infty}$ (the zero-phonon term) does not decay. It describes coherent band motion with the thermally narrowed hopping $J\ee^{-g^2(2n+1)/\omega_0^2}$, the finite-temperature Lang--Firsov band, and is subtracted to isolate the incoherent hopping. The remaining terms are sharp multi-phonon lines; we broaden them with a Gaussian envelope of width $0.1\omega_0$ in $\cos\omega_0\tau$ and $\sin\omega_0\tau$, which mimics a small phonon dispersion.
+
+\paragraph{The Marcus limit.} At high temperature ($2n+1\approx2k_BT/\hbar\omega_0$) the integrand decays before a phonon period, so expand to second order in $\tau$: $Q\approx\frac{2g^2}{\omega_0^2}\big[k_BT\omega_0\tau^2+i\omega_0\tau\big]$. With the reorganisation energy $\lambda=2g^2/\omega_0=2E_p$ the Gaussian integral gives
+\begin{equation}
+W_{\text{Marcus}}=\frac{J^2}{\hbar}\sqrt{\frac{\pi}{\lambda k_BT}}\exp\left(-\frac{\lambda}{4k_BT}\right),\qquad\text{activation energy }\frac\lambda4=\frac{E_p}2 .
+\end{equation}
+This is Holstein's small-polaron result, and Marcus's rate for electron transfer~\cite{Holstein1959,Marcus1956}.
+
+\paragraph{Mobility.} For nearest-neighbour hops at rate $W$ on a 1D lattice the diffusion constant is $D=a^2W$, and the Einstein relation gives $\mu_{\text{hop}}=ea^2W/k_BT$.
+
+\paragraph{Results.} \Cref{fig:niba} shows the rate for $J=0.1\hbar\omega_0$ (a non-adiabatic small polaron) and $E_p=2$, 4 and $8\hbar\omega_0$. At high temperature the quantum rate approaches the Marcus form. At low temperature it lies well above it, because the integrand keeps the full quantum $Q(\tau)$: carriers tunnel through the barrier with the help of zero-point vibrations instead of being thermally activated over it. The hopping mobility rises with temperature, has a maximum near $k_BT\approx E_p/4$, and then falls as $T^{-3/2}$. In Holstein's picture the total mobility is the sum of this hopping contribution, dominant at high temperature, and the coherent band contribution of the narrowed band, dominant at low temperature.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/niba.pdf}
+\caption{(a) Small-polaron hopping rate from the NIBA with the full quantum $Q(\tau)$ (solid) and the Marcus limit (dashed), on an Arrhenius plot. (b) Hopping mobility $ea^2W/k_BT$ in 1D. $J=0.1\hbar\omega_0$; multi-phonon lines broadened by a Gaussian of width $0.1\omega_0$.}
+\label{fig:niba}
+\end{figure}
+
+\paragraph{Relation to the imaginary-time picture.} In imaginary time there is only one path and the weight is positive (\cref{sec:FKjump}). In real time the forward--backward pair carries the complex weight \cref{eq:FVhol}, which is why real-time lattice dynamics is hard to simulate. The NIBA is a controlled resummation valid when $J$ is small compared with the inverse bath correlation time; it fails for coherent band motion, which the memory-function treatment of \cref{sec:latresponse} describes instead.
+
+\subsection{Testing the NIBA: hierarchical equations of motion}\label{sec:heom}
+
+\paragraph{Exponential bath correlations.} The Holstein influence functional \cref{eq:FVhol} depends on the bath only through $C(t)=g^2D(t)$. If $C(t)=\sum_kc_k\ee^{-\nu_kt}$ (with $C^*(t)=\sum_k\tilde c_k\ee^{-\nu_kt}$), its time derivative closes on exponentials. For a damped Einstein mode, $C(t)=g^2[(n+1)\ee^{-(\gamma+i\omega_0)t}+n\,\ee^{-(\gamma-i\omega_0)t}]$: two terms per site.
+
+\paragraph{Auxiliary density operators.} Define $\rho_{\mathbf n}(t)$, labelled by non-negative integers $n_{mk}$ for site $m$ and exponent $k$, as the reduced density matrix with $n_{mk}$ factors of $\int_0^t\dd s\,\ee^{-\nu_k(t-s)}[\,c_kV_m(s)\cdot-\tilde c_k\cdot V_m(s)]$ inserted into the influence functional, with $V_m=|m\rangle\langle m|$; $\rho_{\mathbf 0}$ is the physical density matrix. Differentiating in time:
+\begin{keyresult}{HEOM}
+\begin{equation}
+\dot\rho_{\mathbf n}=-i[H_S,\rho_{\mathbf n}]-\Big(\sum_{mk}n_{mk}\nu_k\Big)\rho_{\mathbf n}-i\sum_{mk}[V_m,\rho_{\mathbf n+\mathbf e_{mk}}]-i\sum_{mk}n_{mk}\Big(c_kV_m\rho_{\mathbf n-\mathbf e_{mk}}-\tilde c_k\rho_{\mathbf n-\mathbf e_{mk}}V_m\Big).
+\end{equation}
+\end{keyresult}
+Truncating at $\sum n_{mk}\le L$ gives a numerically exact method as $L$ grows.
+
+\paragraph{Validation and results.} For $J=0$ the coherence of a dimer must decay as $\exp[-2\int_0^t(t-v)\Rea C(v)\dd v]$; our HEOM reproduces this to $t=3/\omega_0$ at depth $L=20$ for $E_p=2\hbar\omega_0$, $k_BT=\hbar\omega_0$, $\gamma=0.1\omega_0$. With hopping, the decay rate of $P_1-P_2$ agrees with the NIBA rate computed with the same bath correlation to within 3\% at $J=0.2\hbar\omega_0$ and 2\% at $J=0.5\hbar\omega_0$ (\cref{fig:heom}). At $J=\hbar\omega_0$ the NIBA overestimates the rate by a factor of 2.3, and at $J=1.5\hbar\omega_0$ by 7: the exact dynamics becomes oscillatory (partly coherent) and the rate saturates, the beginning of the adiabatic regime.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/heom_dimer.pdf}
+\caption{Holstein dimer with $E_p=2\hbar\omega_0$, $k_BT=\hbar\omega_0$ and a damped Einstein mode ($\gamma=0.1\omega_0$). (a) Hopping rate from HEOM (stars) and the NIBA with the same bath correlation (line). (b) Population of the initial site: HEOM (solid) and the NIBA rate law (dashed).}
+\label{fig:heom}
+\end{figure}
+

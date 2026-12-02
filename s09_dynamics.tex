@@ -1,0 +1,135 @@
+\section{Beyond linear response and beyond the trial dynamics}\label{sec:dynamics}
+
+The FHIP theory makes two simplifications: the electron's fluctuations are those of the trial system, and the field is weak. This section relaxes each in turn. Thornber's self-consistent memory function replaces the trial dynamics by the electron's own, and the Thornber--Feynman force balance treats a finite field. Both follow directly from the mean-force formulation of \cref{sec:meanforce}.
+
+\subsection{Thornber's self-consistent memory function}\label{sec:thornber}
+
+\paragraph{The problem with the trial dynamics.} FHIP evaluate the force correlation with the trial electron's correlation $\ee^{-q^2G(t)/2}$. The trial system is a pair of undamped oscillators: at long real times $\Rea G(t)\approx(w^2/v^2)t^2/\beta$ grows \emph{quadratically}. The real electron, by contrast, diffuses: by \cref{eq:FDTreal}, $\Rea W(it)\approx2\mu k_BTt$. A ballistic trial makes $\ee^{-q^2G/2}$ decay too fast at long times, and has no dissipation to broaden the spectrum (\cref{sec:DSG}).
+
+\paragraph{The closure.} Thornber~\cite{Thornber1970} proposed to evaluate the memory function with the electron's own correlations. Combining the exact identity \cref{eq:FDTreal} with the FHIP expression gives a closed loop (\cref{fig:thornloop}):
+\begin{keyresult}{Self-consistent memory function}
+\begin{gather}
+G(t)=\frac2\pi\int_0^\infty\dd\Omega\;\frac{\Rea\sigma(\Omega)}{\Omega}\;\frac{\big(1-\ee^{-i\Omega t}\big)+\ee^{-\beta\Omega}\big(1-\ee^{i\Omega t}\big)}{1-\ee^{-\beta\Omega}},\nonumber\\
+S(t)=\frac{2\alpha}{3\sqrt\pi}\,D(t)\,G(t)^{-3/2},\nonumber\\
+\Sigma(\Omega)=\frac1\Omega\int_0^\infty\dd t\,(\ee^{i\Omega t}-1)\Img S(t),\qquad\sigma(\Omega)=\frac{i}{\Omega-\Sigma(\Omega)} .\label{eq:thornber}
+\end{gather}
+\end{keyresult}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.0cm and 2.6cm]
+\node[card=navy,minimum width=3.6cm,minimum height=1.1cm] (G) {electron correlation\\$G(t)$};
+\node[card=amber,minimum width=3.6cm,minimum height=1.1cm,right=of G] (S) {force correlation\\$S(t)=2D(t)Q(G(t))$};
+\node[card=brick,minimum width=3.6cm,minimum height=1.1cm,below=1.4cm of S] (Sig) {memory function\\$\Sigma(\Omega)$};
+\node[card=leaf,minimum width=3.6cm,minimum height=1.1cm,below=1.4cm of G] (sig) {conductivity\\$\sigma(\Omega)=i/(\Omega-\Sigma)$};
+\draw[->,very thick] (G) -- node[above] {FHIP vertex} (S);
+\draw[->,very thick] (S) -- node[right] {\cref{eq:SigmaFHIP}} (Sig);
+\draw[->,very thick] (Sig) -- node[below] {impedance} (sig);
+\draw[->,very thick] (sig) -- node[left,align=right] {fluctuation--\\dissipation \cref{eq:FDTreal}} (G);
+\node[slate,font=\small\itshape,align=center] at ($(G)!0.5!(Sig)$) {iterate to\\a fixed point};
+\end{tikzpicture}
+\caption{Thornber's self-consistency. FHIP stop after one pass around the loop, starting from the trial $G$. Iterating replaces the trial dynamics by the electron's own, which is diffusive at long times.}
+\label{fig:thornloop}
+\end{figure}
+
+\paragraph{Properties.} (i) The f-sum rule fixes the short-time behaviour $G\approx it$ at every iteration, so the bare mass is preserved. (ii) At the fixed point $\Rea G\approx2\mu k_BTt$ at long times, with $\mu$ the self-consistent mobility: the dissipation of the electron enters its own scattering. (iii) The result is not a variational bound; there is no free energy behind it. We present this closure in the spirit of Thornber's self-consistent formulation; it uses the exact relation \cref{eq:FDTreal} rather than an approximate one.
+
+\paragraph{Numerics.} We start from the FHIP $\sigma$ at $k_BT=\hbar\omega_0$, compute $G(t)$ on the real-time grid of \cref{sec:ReSigma} (with a $\Omega^{-2}$ tail for $\Rea\sigma$ beyond $\Omega=40$), take the continuous branch of $G^{-3/2}$, recompute $\Sigma$ and $\sigma$, and mix old and new conductivities equally. The change halves at each iteration and falls below $10^{-4}$ after 12 iterations. The f-sum integral stays at $1.555$ (against $\pi/2$ less the truncated tail) throughout.
+
+\paragraph{Results.} \Cref{fig:thornber}(c) shows the qualitative change in $G(t)$: ballistic ($\propto t^2$) for the trial and diffusive ($\propto t$) at the fixed point. The DC friction decreases: $\Gamma(0)$ goes from 1.420 to 1.402 at $\alpha=1$ ($+1.2\%$ in mobility) and from 6.376 to 5.718 at $\alpha=3$ ($+11\%$). The spectra change more than the DC value. At $\alpha=3$ the broad FHIP maximum of $\Gamma$ above the one-phonon threshold is replaced by a sharp feature at $\Omega\approx\omega_0$ followed by a smaller, smoother continuum, and the conductivity peak shifts and narrows. Whether self-consistency brings the spectra closer to exact results needs a direct comparison with DiagMC data at the same parameters, which is left open here.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/thornber.pdf}
+\caption{FHIP (solid) and self-consistent (dashed) results at $k_BT=\hbar\omega_0$ for $\alpha=1$ and 3: (a) memory function, (b) real conductivity, (c) real part of the electron correlation $G(t)$, ballistic for the trial and diffusive at the fixed point.}
+\label{fig:thornber}
+\end{figure}
+
+\subsection{Finite fields: the Thornber--Feynman force balance}\label{sec:tf}
+
+\paragraph{Set-up.} In a constant field $E$ along $x$ the electron reaches, if it can, a steady state with mean velocity $V$. Thornber and Feynman~\cite{Thornber1970} computed the friction force exerted by the phonons on an electron drifting at velocity $V$; in the steady state it balances the field. We derive the force to second order in the coupling, with the electron moving as $\vr(t)=\mathbf Vt+\mathbf y(t)$, where $\mathbf y$ has the fluctuations of the trial model.
+
+\paragraph{The mean force.} The phonon force is $\mathbf F=-\nabla_{\vr}H_{\text{int}}$ (\cref{sec:response}). Its first-order average vanishes; the second-order (Kubo) average is
+\begin{equation}
+\avg{\mathbf F}=-i\int_0^\infty\dd s\,\avg{[\mathbf F(0),H_{\text{int}}(-s)]}=2\int_0^\infty\dd s\,\Img\avg{\mathbf F(0)H_{\text{int}}(-s)} .
+\end{equation}
+
+\paragraph{Evaluation.} Pairing $b_{\vq}$ with $b^\dagger_{\vq}$ as in \cref{sec:response}, and using $\avg{\ee^{i\vq\cdot\vr(0)}\ee^{-i\vq\cdot\vr(-s)}}=\ee^{i\vq\cdot\mathbf Vs}\ee^{-q^2G(s)/2}$ for the drifting trial electron,
+\begin{equation}
+\avg{\mathbf F(0)H_{\text{int}}(-s)}=-i\sum_{\vq}\vq\,|M_{\vq}|^2\,\ee^{i\vq\cdot\mathbf Vs}D(s)\,\ee^{-q^2G(s)/2}.
+\end{equation}
+Taking the part odd in $q_x$ ($\Rea[\ee^{iq_xVs}X]$ with $X$ even contributes $-\sin(q_xVs)\Img X$):
+\begin{keyresult}{Friction force on a drifting polaron}
+\begin{equation}
+eE=-\avg{F_x}=-2\sum_{\vq}q_x|M_{\vq}|^2\int_0^\infty\dd s\,\sin(q_xVs)\,\Img\!\left[D(s)\ee^{-q^2G(s)/2}\right].\label{eq:tfgen}
+\end{equation}
+\end{keyresult}
+The factor $\ee^{iq_xVs}$ is a Doppler shift of the phonon frequency seen by the moving electron.
+
+\paragraph{Linear limit.} For small $V$, $\sin(q_xVs)\approx q_xVs$ and $eE\approx-V\int_0^\infty s\,\Img S(s)\,\dd s$. From \cref{eq:SigmaFHIP}, $\Gamma(0)=-\lim_{\Omega\to0}\Omega^{-1}\int\sin(\Omega t)\Img S=-\int t\,\Img S$, so $eE=V\Gamma(0)=V/\mu_{\text{DC}}$: the linear FHIP mobility is recovered.
+
+\paragraph{The Fr\"ohlich model.} With $|M_{\vq}|^2=2\sqrt2\pi\alpha/Vq^2$ we need $\int\dd^3q\,q_x\sin(q_xa)\ee^{-q^2G/2}/q^2$ with $a=Vs$. Write $q_x\sin(q_xa)=-\partial_a\cos(q_xa)$ and use
+\begin{equation}
+\int\dd^3q\,\frac{\ee^{iq_xa}\ee^{-q^2G/2}}{q^2}=4\pi\int_0^\infty\dd q\,\frac{\sin qa}{qa}\ee^{-q^2G/2}=\frac{2\pi^2}{a}\erf\!\left(\frac{a}{\sqrt{2G}}\right).
+\end{equation}
+Differentiating with respect to $a$ and collecting constants:
+\begin{keyresult}{Thornber--Feynman velocity--field relation (Fr\"ohlich)}
+\begin{equation}
+eE(V)=-\sqrt2\,\alpha\int_0^\infty\dd s\;\Img\left\{D(s)\left[\frac{\erf\big(a/\sqrt{2G(s)}\big)}{a^2}-\frac{2\,\ee^{-a^2/2G(s)}}{a\sqrt{2\pi G(s)}}\right]\right\},\qquad a=Vs .\label{eq:tfE}
+\end{equation}
+For small $a$ the bracket is $\frac{4}{3\sqrt\pi}\,a\,(2G)^{-3/2}$, which reproduces the linear limit.
+\end{keyresult}
+
+\paragraph{Numerics.} With $G(s)$ the real-time Feynman trial correlation at the lattice temperature, \cref{eq:tfE} is a one-dimensional integral; $\erf$ of complex argument is standard, and the principal branch is continuous because $\Rea G\ge0$. Its small-$V$ slope reproduces $\Gamma(0)$ from \cref{eq:contour} to 0.05\% at $\alpha=1$ and 3.
+
+\paragraph{Results.} \Cref{fig:tf} shows the friction force against drift velocity. It rises linearly (Ohmic regime), then saturates. At lower temperature it develops a maximum, at $V\approx4.1\,r_0\omega_0$ for $\alpha=1$ and $V\approx6.4\,r_0\omega_0$ for $\alpha=3$ at $k_BT=\hbar\omega_0/3$, beyond which the friction decreases. Above the maximum force no steady state exists on the rising branch and the electron runs away, and the velocity--field relation is multi-valued (\cref{fig:tf}b), with a region of negative differential mobility. These are the Thornber--Feynman results. Two simplifications should be kept in mind: the trial fluctuations are taken at the lattice temperature, whereas in strong fields the electron heats up and energy balance must be imposed as well; and beyond the maximum the steady-state assumption itself fails.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick,slate] (-0.5,0) -- (10.5,0);
+\node[electron] (e) at (5.5,0.0) {};
+\draw[->,very thick,brick] (5.9,0.55) -- node[above] {field force $eE$} (8.3,0.55);
+\draw[->,very thick,navy] (5.1,-0.55) -- node[below] {phonon friction $F(V)$} (2.7,-0.55);
+\foreach \x/\o in {4.4/0.9,3.5/0.7,2.6/0.5,1.7/0.35,0.8/0.2} \draw[phonon,opacity=\o] (\x,0.25) -- (\x+0.6,0.25);
+\node[amber!80!black,font=\small] at (2.2,1.0) {emitted phonons trail behind};
+\draw[->,very thick,black] (8.4,-0.55) -- node[below] {drift $V$} (10.0,-0.55);
+\end{tikzpicture}
+\caption{Force balance in a steady state: the field force is balanced by the friction from phonons emitted by the drifting electron. The friction is evaluated with the Doppler-shifted phonon spectrum, \cref{eq:tfgen}.}
+\label{fig:tfschem}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/thornber_feynman.pdf}
+\caption{(a) Friction force against drift velocity from \cref{eq:tfE} for $\alpha=1,3$ at $k_BT=\hbar\omega_0$ (solid) and $\hbar\omega_0/3$ (dashed). (b) The same as drift velocity against field; above the force maximum the relation is multi-valued.}
+\label{fig:tf}
+\end{figure}
+
+\subsection{A Gaussian closure on the full contour}\label{sec:contourclosure}
+
+The optimal Gaussian (imaginary time), Thornber's self-consistent memory function (real time, linear response) and the Thornber--Feynman force balance (real time, finite drift) are limits of one construction: the best Gaussian approximation to the electron's path measure on the full time contour. We set it up here as a framework; we are not aware of it having been written down for polarons in this form, although Thornber's self-consistent path-integral work is the closest antecedent.
+
+\paragraph{The contour.} Let $\mathcal C$ be the L-shaped contour that runs from $0$ to $t$ (forward), back to $0$ (backward) and then down to $-i\beta$ (the imaginary-time leg that prepares the correlated initial state; \cref{fig:keldysh}). Integrating out the phonons on $\mathcal C$, exactly as in \cref{sec:realtime}, gives
+\begin{equation}
+S_{\text{int}}^{\mathcal C}[\vr]=-\frac12\sum_{\vq}|M_{\vq}|^2\int_{\mathcal C}\!\dd z\int_{\mathcal C}\!\dd z'\;D_{\mathcal C}(z,z')\,\ee^{i\vq\cdot[\vr(z)-\vr(z')]},
+\end{equation}
+with $D_{\mathcal C}$ the contour-ordered phonon propagator. Restricted to the vertical leg this is \cref{eq:Seff}; restricted to the horizontal branches with the vertical leg dropped it is the influence functional \cref{eq:FV}.
+
+\paragraph{The Gaussian ansatz.} Approximate the electron's contour measure by a Gaussian one with contour-ordered covariance $g_{\mathcal C}(z,z')=\avg{x(z)x(z')}$, so that
+\begin{equation}
+\avg{\ee^{i\vq\cdot[\vr(z)-\vr(z')]}}=\exp\!\Big[-\tfrac12q^2G_{\mathcal C}(z,z')\Big],\qquad G_{\mathcal C}(z,z')=g_{\mathcal C}(z,z)+g_{\mathcal C}(z',z')-2g_{\mathcal C}(z,z').
+\end{equation}
+
+\paragraph{Stationarity.} The contour generalisation of the Gibbs functional of \cref{sec:optimal} is stationary when $g_{\mathcal C}$ obeys a contour Dyson equation, $\big[-\partial_z^2\big]g_{\mathcal C}-\int_{\mathcal C}\Sigma_{\mathcal C}\,g_{\mathcal C}=\delta_{\mathcal C}$, with the self-energy
+\begin{keyresult}{Contour-Gaussian self-energy}
+\begin{equation}
+\Sigma_{\mathcal C}(z,z')=\frac1d\sum_{\vq}|M_{\vq}|^2q^2\,D_{\mathcal C}(z,z')\,\ee^{-q^2G_{\mathcal C}(z,z')/2},
+\end{equation}
+the contour version of \cref{eq:Sopt}. Its retarded and Keldysh components, obtained with the Langreth rules, give a generalised Langevin equation for the mean position with a self-consistent friction kernel ($\propto\Img$ of the retarded part) and noise kernel ($\propto$ the Keldysh part).
+\end{keyresult}
+On the real-time branches the variational principle is a stationarity condition, not a bound, because the real-time weight is complex.
+
+\paragraph{The limits.} (i) Restricted to the imaginary-time leg, $\Sigma_{\mathcal C}$ is $\Sigma_{\text{opt}}$ and the construction is the optimal Gaussian bound. (ii) In equilibrium the real-time components are tied to the imaginary-time ones by the fluctuation--dissipation theorem; in linear response this is exactly the closure of \cref{sec:thornber}, with $S(t)=2\Sigma^>(t)$ (compare \cref{sec:optimal2}). (iii) With a uniform drift and $G_{\mathcal C}$ held at its equilibrium form, the mean force on the forward--backward branches is \cref{eq:tfgen}. (iv) Keeping the vertical leg removes the factorised-initial-state approximation of \cref{sec:FHIPfact}.
+
+\paragraph{What it does not fix.} A Gaussian electron measure has a Gaussian (drifted-Maxwellian) velocity distribution. Distributions with streaming or runaway tails need either non-Gaussian closures or a kinetic description in which the distribution is a function rather than a few parameters (\cref{sec:beyondMB}).

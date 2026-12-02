@@ -1,0 +1,88 @@
+\section{Matsubara sums}\label{app:matsubara}
+
+Let $\omega_n=2\pi n/\beta$ and $0\le\tau\le\beta$.
+
+\paragraph{The basic sum.} Define $f(\tau)=\frac1\beta\sum_{n\in\mathbb Z}\frac{\ee^{-i\omega_n\tau}}{\omega_n^2+v^2}$. It is the $\beta$-periodic Green function of $-\partial_\tau^2+v^2$: $(-\partial_\tau^2+v^2)f=\frac1\beta\sum_n\ee^{-i\omega_n\tau}=\delta_\beta(\tau)$. Away from $\tau=0$ the solution symmetric about $\beta/2$ is $f=c\cosh(v(\beta/2-\tau))$; the delta function requires $f'(0^+)-f'(\beta^-)=-1$, i.e.\ $-2cv\sinh(v\beta/2)=-1$. Hence
+\begin{equation}
+\frac1\beta\sum_{n\in\mathbb Z}\frac{\ee^{-i\omega_n\tau}}{\omega_n^2+v^2}=\frac{\cosh\big(v(\beta/2-\tau)\big)}{2v\sinh(v\beta/2)}.\label{eq:sum1}
+\end{equation}
+
+\paragraph{Derived sums.} Taking $2[f(0)-f(\tau)]$, the $n=0$ term cancels and
+\begin{equation}
+\frac2\beta\sum_{n\in\mathbb Z}\frac{1-\cos\omega_n\tau}{\omega_n^2+v^2}=\frac1v\,\frac{\cosh(v\beta/2)-\cosh\big(v(\beta/2-\tau)\big)}{\sinh(v\beta/2)}.\label{eq:sum3}
+\end{equation}
+Expanding the right side to order $v^0$ as $v\to0$ (the left side is then the sum with $n\neq0$ and $\omega_n^2$ in the denominator):
+\begin{equation}
+\frac2\beta\sum_{n\neq0}\frac{1-\cos\omega_n\tau}{\omega_n^2}=\frac{\tau(\beta-\tau)}{\beta}=\tau\left(1-\frac\tau\beta\right).\label{eq:sum2}
+\end{equation}
+Removing the $n=0$ term from \cref{eq:sum1} at $\tau=0$:
+\begin{equation}
+\frac1\beta\sum_{n\neq0}\frac1{\omega_n^2+v^2}=\frac{\coth(v\beta/2)}{2v}-\frac1{\beta v^2}.\label{eq:sum4}
+\end{equation}
+
+\paragraph{Product formula.} From $\sinh z=z\prod_{n\ge1}(1+z^2/\pi^2n^2)$ with $z=x\beta/2$: $\prod_{n\ge1}(1+x^2/\omega_n^2)=\sinh(x\beta/2)/(x\beta/2)$.
+
+\paragraph{Double integrals.} If $f$ is $\beta$-periodic, $\int_0^\beta\!\int_0^\beta f(\tau-\sigma)\dd\tau\dd\sigma=\beta\int_0^\beta f(u)\dd u$ (substitute $u=\tau-\sigma$ and use periodicity). If moreover $f(u)=f(\beta-u)$, this equals $2\beta\int_0^{\beta/2}f(u)\dd u$.
+
+\section{Integrals used in the text}\label{app:integrals}
+
+\begin{enumerate}
+\item Gaussian: $\int_{-\infty}^\infty\ee^{-ap^2+bp}\dd p=\sqrt{\pi/a}\,\ee^{b^2/4a}$; $\int_0^\infty\ee^{-q^2G/2}\dd q=\sqrt{\pi/2G}$; $\int_0^\infty q^2\ee^{-q^2G/2}\dd q=\sqrt{\pi/2}\,G^{-3/2}$.
+\item $\int_0^\infty\tau^{-3/2}(\ee^{-a\tau}-\ee^{-b\tau})\dd\tau=2\sqrt\pi(\sqrt b-\sqrt a)$: integrate by parts to $2\int_0^\infty\tau^{-1/2}(b\ee^{-b\tau}-a\ee^{-a\tau})\dd\tau$ and use $\int_0^\infty\tau^{-1/2}\ee^{-c\tau}=\sqrt{\pi/c}$.
+\item $\int_0^\infty\frac{\cos x}{(x^2+a^2)^{3/2}}\dd x=\frac{K_1(a)}{a}$, with $K_1(a)\approx\sqrt{\pi/2a}\,\ee^{-a}$ for large $a$.
+\item $\frac1{2\pi}\int_{-\pi}^{\pi}\ee^{z\cos q}\dd q=I_0(z)$ and $\frac1{2\pi}\int_{-\pi}^\pi\ee^{z\cos q}\cos q\,\dd q=I_1(z)$.
+\item $\int_0^\infty s^{\nu-1}\ee^{-cs}\dd s=\Gamma(\nu)c^{-\nu}$ for $\Rea c>0$.
+\item $\sum_{m\ge1}\frac{x^m}{m\cdot m!}=\mathrm{Ei}(x)-\gamma_E-\ln x$.
+\end{enumerate}
+
+\section{A minimal reference implementation}\label{app:code}
+
+The following Python reproduces the continuum results (one or several modes) and the renormalised-walk lattice bound. The complete code used for every figure (including exact diagonalisation, the memory walk, the optimal Gaussian, Thornber self-consistency and the finite-field calculation) is included in the source bundle. Units are polaron units of a reference frequency; \texttt{modes} is a list of $(\alpha_j,\omega_j)$.
+
+\begin{small}
+\begin{verbatim}
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import minimize, minimize_scalar
+
+def G_tau(u, v, w, b):                        # Feynman trial MSD, Eq. (GF)
+    Y = (1+np.exp(-v*b)-np.exp(-v*u)-np.exp(-v*(b-u)))/(1-np.exp(-v*b))
+    return (w/v)**2*u*(1-u/b) + (v*v-w*w)/v**3*Y
+
+def free_energy(v, w, b, modes):              # Osaka / multimode
+    A = 3/b*(np.log(v/w) - np.log(np.sinh(v*b/2)/np.sinh(w*b/2)))
+    C = 0.75*(v*v-w*w)/v*(1/np.tanh(v*b/2) - 2/(v*b))
+    B = sum(a*om**1.5/np.sqrt(np.pi)*quad(lambda u: np.cosh(om*(b/2-u))
+            /np.sinh(om*b/2)/np.sqrt(G_tau(u, v, w, b)), 0, b/2)[0]
+            for a, om in modes)
+    return -(A + B + C)
+
+def solve(b, modes, x0=(4.0, 3.0)):           # parametrise v = w + d, d, w > 0
+    f = lambda p: free_energy(p[0]+p[1], p[1], b, modes) if min(p) > 0 else 1e9
+    d, w = minimize(f, [x0[0]-x0[1], x0[1]], method="Nelder-Mead",
+                    options=dict(xatol=1e-10, fatol=1e-13)).x
+    return d + w, w
+
+def mobility(v, w, b, modes, X=300.0, dx=0.002):   # contour form, Eq. (contour)
+    R = (v*v-w*w)/(w*w*v)
+    a2 = b*b/4 + R*b/np.tanh(b*v/2); bb = R*b/np.sinh(b*v/2)
+    x = np.arange(0, X, dx)
+    G = (w/v)**2/b*(x*x + a2 - bb*np.cos(v*x))
+    S = sum(2*a*om**1.5/(3*np.sqrt(np.pi))*np.cos(om*x)/np.sinh(b*om/2)
+            for a, om in modes)*G**-1.5
+    return 1/(b/2*np.trapezoid(S, x))         # units e/(m0 omega_ref)
+
+def lattice_T1(alpha_H, gamma, n, Nq=64):     # renormalised walk, Eq. (T1)
+    J = 1/gamma; g2 = 2*n*alpha_H/gamma
+    q = 2*np.pi*(np.arange(Nq)+0.5)/Nq; e1 = 2*(1-np.cos(q))
+    eps = sum(np.ix_(*[e1]*n)) if n > 1 else e1
+    E = lambda Jp: -2*n*Jp*(1+np.log(J/Jp)) - g2*np.mean(1/(1+Jp*eps))
+    r = minimize_scalar(lambda s: E(J*np.exp(s)), bounds=(-30, 0.5),
+                        method="bounded")
+    return J*np.exp(r.x), r.fun               # J', energy (band bottom -2nJ)
+
+v, w = solve(1/0.5, [(3.0, 1.0)], (5, 3))     # alpha = 3, k_B T = 0.5
+print(v, w, mobility(v, w, 2.0, [(3.0, 1.0)]))
+print(lattice_T1(3.0, 1.0, 1))
+\end{verbatim}
+\end{small}
