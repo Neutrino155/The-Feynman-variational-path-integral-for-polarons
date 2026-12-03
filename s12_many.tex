@@ -22,7 +22,7 @@ with $V_C=U/r$ the Coulomb repulsion screened by $\epsilon_\infty$. In polaron u
 \end{keyresult}
 The terms $i=j$ are the single-polaron self-interactions. The terms $i\neq j$ are a retarded attraction between \emph{different} worldlines: electron $i$ at time $\tau$ is attracted to where electron $j$ was at time $\sigma$, because it feels the lattice distortion $j$ left behind. Together with the instantaneous $V_C$ this is the bipolaron problem.
 
-\paragraph{When is the weight positive?} Jensen's inequality needs a positive measure. For distinguishable particles, for bosons, and for two electrons in a spin singlet (whose spatial wavefunction is symmetric), the permutation sum carries only plus signs and the variational method applies unchanged. For same-spin fermions the odd permutations enter with a minus sign: this is the fermion sign problem, and the Jensen bound is no longer guaranteed. Two practical routes are to neglect exchange (justified when the worldlines rarely wind around each other, i.e.\ when the thermal wavelength is short compared with the interparticle distance) and to work with the coherent-state formulation below.
+\paragraph{When is the weight positive?} Jensen's inequality needs a positive measure. For distinguishable particles, for bosons, and for two electrons in a spin singlet (whose spatial wavefunction is symmetric), the permutation sum carries only plus signs and the variational method applies unchanged. For same-spin fermions the odd permutations enter with a minus sign: this is the fermion sign problem, and the Jensen bound is no longer guaranteed. Two practical routes are to neglect exchange (justified when the worldlines rarely wind around each other, i.e.\ when the thermal wavelength is short compared with the interparticle distance) and to work with the coherent-state formulation below. A third route is exact: for same-spin fermions the antisymmetrised propagator equals the propagator on the ordered domain $x_1\ge x_2\ge\dots$ with absorbing walls, which is a positive (Slater-determinant) kernel~\cite{Lemmens1996,Devreese2001}. Restricting the Jensen--Feynman inequality to the antisymmetric state space in this way, Brosens, Klimin and Devreese obtained an upper bound on the ground-state energy of $N$ translation-invariant polarons with Coulomb repulsion and Fermi statistics, at arbitrary coupling~\cite{Brosens2005}.
 
 \begin{figure}[htbp]
 \centering
@@ -71,7 +71,7 @@ E_{\text{bip}}\le\frac{3}{4v}(v-w)^2+\frac34\Omega+U\sqrt{\frac{2\Omega}{\pi}}-\
 \end{keyresult}
 The bipolaron is stable against dissociation if the minimum lies below twice the single-polaron energy. (Both sides are upper bounds, so this is a variational criterion, as usual in this literature.)
 
-\paragraph{Results.} \Cref{fig:bipolaron} shows the outcome. With no Coulomb screening penalty ($\eta=0$, i.e.\ $\epsilon_0\to\infty$) the bipolaron binds for $\alpha>6.98$, close to the value 6.8 obtained by Verbist, Peeters and Devreese with a richer trial~\cite{Verbist1991}. As $\eta$ grows the window shrinks; the critical $\eta_c(\alpha)$ rises with $\alpha$ and approaches about 0.06 at $\alpha=12$. Bipolarons therefore need both strong coupling and a large ionic contribution to screening ($\epsilon_0\gg\epsilon_\infty$).
+\paragraph{Results.} \Cref{fig:bipolaron} shows the outcome. With no Coulomb screening penalty ($\eta=0$, i.e.\ $\epsilon_0\to\infty$) the bipolaron binds for $\alpha>6.98$, close to the value 6.8 obtained by Verbist, Peeters and Devreese with a richer trial~\cite{Verbist1991}. Rigorous results on bipolaron and $N$-polaron binding are in Refs.~\cite{FLST2010,GriesemerMoller2010,AnapolitanosLandon2013}; lattice (Holstein, Hubbard--Holstein and Peierls) bipolarons are studied in Refs.~\cite{BoncaKatrasnik2000,Macridin2004,Sous2018,Zhang2023}. As $\eta$ grows the window shrinks; the critical $\eta_c(\alpha)$ rises with $\alpha$ and approaches about 0.06 at $\alpha=12$. Bipolarons therefore need both strong coupling and a large ionic contribution to screening ($\epsilon_0\gg\epsilon_\infty$).
 
 \begin{figure}[htbp]
 \centering
@@ -97,6 +97,96 @@ Exchange is now built into the Grassmann algebra; there is no sum over permutati
 \begin{equation}
 \beta\Omega[G]=-\Tr\ln G^{-1}-\Tr\big[(G_0^{-1}-G^{-1})G\big]+V_{ijkl}\left(G_{ki}G_{lj}-G_{kj}G_{il}\right),
 \end{equation}
-whose stationary point is the Hartree--Fock self-energy with the retarded vertex $V$. Keeping the self-consistent second-order (one-phonon) diagram instead gives the Migdal--Eliashberg self-energy $\Sigma=g^2DG$, which plays for many electrons the role that $\Sigma_{\text{opt}}$ (\cref{eq:Sopt}) plays for one: a self-energy determined by a stationarity condition of a functional of $G$.
+whose stationary point is the Hartree--Fock self-energy with the retarded vertex $V$. Keeping the self-consistent second-order (one-phonon) diagram instead gives the Migdal--Eliashberg self-energy $\Sigma=g^2DG$~\cite{Mahan2000}, whose breakdown at strong coupling is studied in Refs.~\cite{Esterlis2018,Chubukov2026}, which plays for many electrons the role that $\Sigma_{\text{opt}}$ (\cref{eq:Sopt}) plays for one: a self-energy determined by a stationarity condition of a functional of $G$.
 
-\paragraph{The status of the bound.} Grassmann integrals are not integrals against a probability measure, so the steps above give a stationarity principle rather than a proven bound. A rigorous fermionic bound comes from the operator Gibbs--Bogoliubov inequality $F\le F_0+\avg{H-H_0}_{H_0}$, valid for any trial Hamiltonian $H_0$ by convexity of $\ln\Tr\ee^{A}$. It gives the same Hartree--Fock equations for instantaneous interactions. A retarded phonon-mediated vertex cannot be generated by a trial Hamiltonian of the electrons alone; one must keep the phonons in $H_0$ (for example a Lang--Firsov-transformed quadratic Hamiltonian). A rigorous many-polaron bound of Feynman's retarded kind is still an open problem.
+\paragraph{The status of the bound.} Grassmann integrals are not integrals against a probability measure, so the steps above give a stationarity principle rather than a proven bound. A rigorous fermionic bound comes from the operator Gibbs--Bogoliubov inequality $F\le F_0+\avg{H-H_0}_{H_0}$, valid for any trial Hamiltonian $H_0$ by convexity of $\ln\Tr\ee^{A}$. It gives the same Hartree--Fock equations for instantaneous interactions. A retarded phonon-mediated vertex cannot be generated by a trial Hamiltonian of the electrons alone; one must keep the phonons in $H_0$ (for example a Lang--Firsov-transformed quadratic Hamiltonian). In the worldline formulation, however, a many-polaron bound of Feynman's retarded kind does exist: with the Jensen--Feynman inequality restricted to the antisymmetric sector~\cite{Lemmens1996}, Brosens, Klimin and Devreese derived a rigorous upper bound on the free energy of $N$ interacting fermionic polarons, including Coulomb repulsion~\cite{Brosens2005}. A second, phonon-side bound for spin-balanced electrons is given in \cref{sec:phononbound}. What remains open is a bound of this kind for the coherent-state (Grassmann) formulation, and its extension to real-time transport at finite density.
+
+\subsection{A phonon-side bound for spin-balanced electrons}\label{sec:phononbound}
+
+The worldline bound of Brosens, Klimin and Devreese integrates out the phonons and applies Jensen's inequality to the electron paths~\cite{Brosens2005}. For spin-$\frac12$ electrons with a spin-independent density coupling there is a mirror-image construction: integrate out the electrons exactly and apply the Gibbs principle of \cref{sec:prob} to the phonon paths. We are not aware of an earlier statement of it in this form; absence from a literature search is not proof of novelty.
+
+\paragraph{Integrating out the electrons.} Take
+\begin{equation}
+H=\sum_{ij\sigma}h^0_{ij}c^\dagger_{i\sigma}c_{j\sigma}+\sum_{\lambda}\omega_\lambda\big(b^\dagger_\lambda b_\lambda+\tfrac12\big)+\sum_{i}n_i\,\phi_i-\mu N,\qquad \phi_i=\sum_\lambda \gamma_{i\lambda}\,x_\lambda,\label{eq:mpH}
+\end{equation}
+with $n_i=n_{i\uparrow}+n_{i\downarrow}$, $x_\lambda=(b_\lambda+b^\dagger_\lambda)/\sqrt2$, $h^0$ real symmetric and $\gamma$ real. This covers the Holstein model ($\gamma_{i\lambda}=\sqrt2g\,\delta_{i\lambda}$), multimode Holstein models, and the Fr\"ohlich model without the Coulomb term. Because the electrons couple only to $x_\lambda$, the phonon trace is a Feynman--Kac integral over oscillator paths, and the fermion trace of the resulting time-ordered quadratic exponential is a determinant, as in determinant quantum Monte Carlo~\cite{BSS1981}:
+\begin{equation}
+\Xi=\Tr\,\ee^{-\beta H}=\Xi_{\text{ph}}\;\E_P\Big[\det\!\big(1+B_\uparrow[x]\big)\det\!\big(1+B_\downarrow[x]\big)\Big],\qquad
+B_\sigma[x]=\mathcal T\exp\Big[-\int_0^\beta h(\tau)\,\dd\tau\Big],\label{eq:mpXi}
+\end{equation}
+where $h_{ij}(\tau)=h^0_{ij}+\delta_{ij}(\phi_i(\tau)-\mu)$, $P$ is the Gaussian measure of free oscillator paths and $\Xi_{\text{ph}}=\prod_\lambda[2\sinh(\beta\omega_\lambda/2)]^{-1}$.
+
+\begin{lemma}[Positivity]\label{lem:mppos}
+If the coupling is spin independent and there is no Zeeman term, $B_\uparrow=B_\downarrow\equiv B$ is a real matrix for every real path, so the weight in \cref{eq:mpXi} is $[\det(1+B[x])]^2\ge0$ path by path.
+\end{lemma}
+This is the familiar absence of a sign problem in determinant Monte Carlo for the Holstein model~\cite{Scalettar1989}. The point here is that the weight is a non-negative functional on a Gaussian \emph{probability} measure, which is exactly the setting of the Gibbs principle.
+
+\begin{proposition}[Phonon-side variational bound]\label{prop:mpbound}
+Let $\mathcal S[x]=2\ln|\det(1+B[x])|$. For every probability measure $Q$ on phonon paths with $Q\ll P$,
+\begin{equation}
+\Omega\;\le\;\Omega_{\text{ph}}+\frac1\beta\KL(Q\|P)-\frac1\beta\,\E_Q\big[\mathcal S[x]\big],\qquad \Omega_{\text{ph}}=\frac1\beta\sum_\lambda\ln\big(2\sinh\tfrac{\beta\omega_\lambda}{2}\big),\label{eq:mpbound}
+\end{equation}
+with equality if and only if $\dd Q/\dd P\propto\ee^{\mathcal S}$.
+\end{proposition}
+\begin{proof}
+By \cref{lem:mppos}, $\Xi=\Xi_{\text{ph}}\E_P[\ee^{\mathcal S}]$ with $\ee^{\mathcal S}\ge0$. The Gibbs inequality $\ln\E_P[\ee^{\mathcal S}]\ge\E_Q[\mathcal S]-\KL(Q\|P)$ of \cref{sec:prob} applies unchanged, and $\Omega=-\beta^{-1}\ln\Xi$.
+\end{proof}
+The bound holds at any temperature and density. Retardation is built in, because the trial paths carry the phonon dynamics and the electrons respond to them exactly; Pauli blocking and exchange sit inside the determinant. Feynman's bound is annealed in the phonons; this one is the quenched free energy of electrons in a trial phonon field.
+
+\paragraph{Gaussian phonon trials.} Take $Q$ Gaussian and stationary, with static mean $\bar x_\lambda$ and Matsubara variances $\avg{|x_{\lambda,n}|^2}_Q=r_{\lambda,n}\avg{|x_{\lambda,n}|^2}_P$, where $\avg{|x_{\lambda,n}|^2}_P=\omega_\lambda/\beta(\nu_n^2+\omega_\lambda^2)$. For decoupled modes
+\begin{equation}
+\KL(Q\|P)=\sum_\lambda\Big[\tfrac12\beta\omega_\lambda\bar x_\lambda^2+\tfrac12\big(r_{\lambda,0}-1-\ln r_{\lambda,0}\big)+\sum_{n\ge1}\big(r_{\lambda,n}-1-\ln r_{\lambda,n}\big)\Big].
+\end{equation}
+The sum converges only if $r_{\lambda,n}\to1$: a trial may change the phonon frequency, $r_{\lambda,n}=(\nu_n^2+\omega_\lambda^2)/(\nu_n^2+\Omega_\lambda^2)$, but not its short-time stiffness, the phonon analogue of the fixed bare electron mass.
+
+\paragraph{Weak coupling.} Expanding $\ln\det(1+B)$ to second order in $\phi$, the first-order term gives the Hartree term and the second-order term gives $\frac12\iint\avg{\mathcal T n_i(\tau)n_j(\sigma)}_c\E_Q[\delta\phi_i(\tau)\delta\phi_j(\sigma)]$. With $Q=P$ shifted by an optimised $\bar x$ this reproduces the full second-order grand potential, so $\Omega_{\text{bound}}=\Omega_{\text{exact}}+O(g^4)$. The static shift is essential at finite density: without it the bound misses the Hartree term, the dominant $O(g^2)$ contribution at half filling (column $Q=P$ of \cref{tab:mpdimer}).
+
+\paragraph{Strong coupling.} For one electron $\phi\mapsto\ln Z_1[\phi]$ is convex, because $Z_1$ is a Feynman--Kac functional of a positive path measure. For $Q$ equal to $P$ shifted by a static $\bar x$, Jensen in the other direction gives $\E_Q\ln Z_1[\bar\phi+\delta\phi]\ge\ln Z_1[\bar\phi]$, and as $T\to0$ \cref{eq:mpbound} reduces to the adiabatic functional $\min_{\bar x}\{\sum_\lambda\frac12\omega_\lambda\bar x_\lambda^2+e_0[\bar\phi]\}$. For the Fr\"ohlich model this is Pekar's $-0.108513\,\alpha^2$, below Feynman's $-\alpha^2/3\pi=-0.106103\,\alpha^2$ and asymptotically exact~\cite{DonskerVaradhan1983,LiebThomas1997}. The same trial family thus contains both the weak-coupling result and the Pekar limit. For a single carrier in infinite volume the bound is in fact exact (see `One carrier' below), so it is not a computable improvement on Feynman's.
+
+\paragraph{Symmetry restoration.} A static distortion that breaks a symmetry, such as a bipolaron on one of two sites, loses the entropy of the broken orbit. The following lemma recovers it.
+\begin{lemma}\label{lem:mpsym}
+Let a finite group $\mathcal G$ of order $k$ act on paths, preserving $P$ and $\mathcal S$, and let $A$ be a set whose images $gA$ are disjoint and cover path space up to $P$-null sets. Then for any $Q\ll P$ supported in $A$, $\ln\E_P[\ee^{\mathcal S}]\ge\ln k+\E_Q[\mathcal S]-\KL(Q\|P)$.
+\end{lemma}
+\begin{proof}
+$\E_P[\ee^{\mathcal S}]=k\,\E_P[\ee^{\mathcal S}\mathbf 1_A]$ by invariance, and the Gibbs inequality holds for the restricted measure $\mathbf 1_AP$ when $Q$ is supported in $A$.
+\end{proof}
+For two sites, $\mathcal G$ is site exchange and $A=\{\int_0^\beta(x_1-x_2)\dd\tau>0\}$; truncating the static antisymmetric mode of the Gaussian trial to $A$ costs a closed-form one-dimensional relative entropy and gains $\beta^{-1}\ln2$. For a localised polaron on $N$ sites the translation group gives $\beta^{-1}\ln N$. This turns the mode-seeking failure of the reverse relative entropy (\cref{sec:prob}) into a rigorous gain whenever the broken symmetry is known.
+
+\paragraph{Scope.} (i) The bound needs $\det(1+B_\uparrow)\det(1+B_\downarrow)\ge0$, so it fails for spin-polarised systems, Zeeman fields and spin-dependent couplings. (ii) An instantaneous attractive interaction can be added through a real Hubbard--Stratonovich field without losing positivity; a repulsive one, in particular the Coulomb term of the Fr\"ohlich bipolaron, generally cannot. Sign-free formulations exist for some repulsive cases, such as the half-filled Hubbard--Holstein model on bipartite lattices~\cite{Karakuzu2018}, but whether their weights are pointwise non-negative in a form usable here is open. The worldline bound of Ref.~\cite{Brosens2005} covers Coulomb repulsion, so the two routes are complementary. (iii) $\E_Q\mathcal S$ has no closed form. It is an expectation over independent Gaussian paths, so it can be sampled with no Markov chain and no sign problem; the bound holds for the exact expectation, and reported values carry a plain standard error. A deterministic lower bound on $\E_Q\ln|\det(1+B)|$ removes it; one exists on open chains (`A deterministic bound in one dimension' below). Related auxiliary-field variational methods~\cite{AttiasAlhassid,RummelHofmann} use the same representation for instantaneous interactions but do not derive a bound. For recent Hamiltonian-variational (bi)polaron bounds on the breakdown of Migdal--Eliashberg theory see Ref.~\cite{Chubukov2026}.
+
+\paragraph{One carrier.} With $Q=P$ the bound reads $F\le F_{\rm ph}-\beta^{-1}\E_P\ln\Tr_eB$, while the exact result is $F_{\rm ph}-\beta^{-1}\ln\E_P\Tr_eB$. For a single carrier the gap vanishes as $V\to\infty$ at every fixed $\beta$. By Jensen's inequality for the free electron, $\ln(\Tr_eB/V)$ is bounded below. $\Tr_eB/V$ is a spatial average whose relative variance falls as $O(\beta V^{-1/3})+O(\ee^{\beta\Delta_2}/V)$, where $\Delta_2$ is the binding energy of two replicas. So for one polaron the bound is exact and evaluating it means solving the problem; in a finite box it is the quenched free energy of a directed polymer. It becomes a genuine variational tool only at finite density.
+
+\paragraph{A deterministic bound in one dimension.} On an open chain with nearest-neighbour hopping, $\ee^{-\Delta\tau K}$ is totally non-negative~\cite{KarlinMcGregor1959}. Cauchy--Binet then writes $\det(1+B[x])=\sum_\gamma w_\gamma\ee^{\langle x,n_\gamma\rangle}$ with $w_\gamma\ge0$ (non-intersecting world lines~\cite{GesselViennot1985}), so $\ln\det(1+B[x])$ is convex in the phonon path. Hence $\E_Q\ln\det(1+B)\ge\ln\det(1+B[\E_Qx])$, and the phonon-side bound has a deterministic, sign-free (time-dependent Hartree) version. On the dimer it lies $0.03$--$0.32\,\hbar\omega_0$ above the exact result, against $4\times10^{-4}$--$0.09$ for the sampled bound. On rings and in two dimensions $\det(1+B[x])$ can vanish for real paths and convexity fails.
+
+\paragraph{Coulomb repulsion.} Integrating out the Fr\"ohlich phonons with Coulomb repulsion leaves $V_{\rm eff}(\vq,\nu_n)=\frac{4\pi e^2}{q^2}\big[\varepsilon_0^{-1}+(\varepsilon_\infty^{-1}-\varepsilon_0^{-1})\nu_n^2/(\nu_n^2+\omega_0^2)\big]$. This is positive at every Matsubara frequency, so any auxiliary field must be imaginary and the weight is not a probability. The phonon-side bound cannot include Coulomb repulsion; the worldline bound of Ref.~\cite{Brosens2005} is the route that can. A coherent-state version gives nothing new: the phonons couple through coordinates only, so integrating out the momenta returns the same Gaussian path measure.
+
+\paragraph{Test: the half-filled Holstein dimer.} We take $H=-t\sum_\sigma(c^\dagger_{1\sigma}c_{2\sigma}+\text{h.c.})+\omega_0\sum_i(b_i^\dagger b_i+\frac12)+g\sum_in_i(b_i+b_i^\dagger)-\mu N$, with $t=\omega_0=1$ and particle--hole symmetric $\mu=-2g^2/\omega_0$ ($\avg N=2$). In normal modes $x_{s,a}=(x_1\pm x_2)/\sqrt2$, the symmetric mode couples only to the conserved $N$; its static mode is integrated by 48-point Gauss--Hermite quadrature. The antisymmetric mode is sampled from its Matsubara representation (63 modes, 128 time slices). The five trial parameters ($\bar x_s$, $\bar x_a$, $\Omega_a$ and the two static variance ratios) are optimised by Nelder--Mead on 2000 paths and evaluated on 20\,000 independent paths, so the optimisation does not bias the reported values. Exact results come from diagonalisation with 60 antisymmetric phonon states; at $g=0$ the bound reproduces them to $10^{-12}$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{cc r r r r r}
+\toprule
+$\beta\omega_0$ & $g/\omega_0$ & $\Omega_{\text{exact}}$ & $Q=P$ & Gaussian $Q$ & symmetry-restored & gap (best)\\
+\midrule
+4 & 0.3 & $-0.88329$ & $-0.7061$ & $-0.88293(25)$ & $-0.88292(25)$ & $0.0004(3)$\\
+4 & 0.5 & $-0.63686$ & $-0.1751$ & $-0.63540(90)$ & $-0.63545(87)$ & $0.0014(9)$\\
+4 & 0.8 & $-0.11895$ & $0.665$ & $-0.0989(41)$ & $-0.1076(37)$ & $0.011(4)$\\
+4 & 1.0 & $0.19583$ & $0.917$ & $0.3109(85)$ & $0.2322(69)$ & $0.036(7)$\\
+4 & 1.2 & $0.38040$ & $0.981$ & $0.6136(85)$ & $0.4404(85)$ & $0.060(8)$\\
+4 & 1.5 & $0.49903$ & $0.991$ & $0.764(10)$ & $0.591(10)$ & $0.092(10)$\\
+10 & 0.5 & $-0.59359$ & $-0.0825$ & $-0.59273(49)$ & $-0.59274(49)$ & $0.0009(5)$\\
+10 & 1.0 & $0.34054$ & $0.997$ & $0.4346(35)$ & $0.3588(46)$ & $0.018(5)$\\
+\bottomrule
+\end{tabular}
+\caption{Grand potential of the half-filled spin-$\frac12$ Holstein dimer ($t=\omega_0=1$, $\mu=-2g^2$) in units of $\hbar\omega_0$, and the bound \cref{eq:mpbound}. $Q=P$: unshifted free-phonon trial, which misses the Hartree term. Parentheses: one standard error in the last digits. Every bound lies above the exact value within its error.}
+\label{tab:mpdimer}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_manypolaron_bound.pdf}
+\caption{(a) Exact grand potential of the half-filled Holstein dimer at $\beta\omega_0=4$ (line) and the bound of \cref{prop:mpbound} with a Gaussian phonon trial (circles) and with the symmetry restoration of \cref{lem:mpsym} (squares). (b) The gap. Without symmetry restoration it saturates near $\beta^{-1}\ln2$ (dotted), the entropy of the bipolaron's two sites.}
+\label{fig:mpdimer}
+\end{figure}
+
+At weak coupling the bound agrees with exact diagonalisation to within the statistical error ($\lesssim10^{-3}\hbar\omega_0$). In the bipolaron regime ($g\gtrsim0.8$) the optimal Gaussian trial breaks the site symmetry, with both electrons on one site, and its gap approaches $\beta^{-1}\ln2$. Symmetry restoration removes that entropy and reduces the gap by factors of 2 to 5, to $0.02$--$0.09\hbar\omega_0$ (\cref{tab:mpdimer,fig:mpdimer}).

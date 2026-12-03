@@ -103,7 +103,7 @@ where $\epsilon_j$ is the oscillator strength (dielectric contribution) of mode 
 \begin{equation}
 \frac1{\epsilon_\infty}-\frac1{\epsilon_0}=\frac{\epsilon_0-\epsilon_\infty}{\epsilon_\infty\epsilon_0}=\sum_j\frac{\epsilon_j}{\epsilon_\infty\epsilon_0},
 \end{equation}
-suggests assigning each branch its own coupling. Treating each branch as an independent LO-like mode at $\omega_j$ (exact for one branch, a good approximation when LO--TO splittings are small compared with the spread of frequencies) gives
+suggests assigning each branch its own coupling~\cite{Hellwarth1999,MartinFrost2023}. Treating each branch as an independent LO-like mode at $\omega_j$ (exact for one branch, a good approximation when LO--TO splittings are small compared with the spread of frequencies) gives
 \begin{keyresult}{Multimode Fr\"ohlich model}
 \begin{equation}\label{eq:alphaj}
 \begin{gathered}
@@ -175,7 +175,7 @@ using $\sum_n\ee^{i(\vk-\vk'+\vq)\cdot\mathbf R_n}=N\delta_{\vk',\vk+\vq}$. The 
 In units $\hbar\omega_0=1$: $J=1/\gamma$ and $g^2=2n\alpha_H/\gamma$.
 \end{keyresult}
 
-\paragraph{The displaced oscillator and the Lang--Firsov transformation.} The binding energy $E_p$ has a simple picture (\cref{fig:displaced}). With the electron on site $m$, the oscillator there feels $\frac{M\omega_0^2}{2}x^2-Ax$, whose minimum is shifted to $x_0=A/M\omega_0^2$ and lowered by $A^2/2M\omega_0^2=g^2/\hbar\omega_0=E_p$ (using $g^2=A^2\hbar/2M\omega_0$). The Lang--Firsov transformation makes this exact for the whole lattice. With $U=\exp\big[\frac{g}{\hbar\omega_0}\sum_mc^\dagger_mc_m(b^\dagger_m-b_m)\big]$, one finds $U^\dagger b_mU=b_m-\frac g{\hbar\omega_0}c^\dagger_mc_m$, so that
+\paragraph{The displaced oscillator and the Lang--Firsov transformation.} The binding energy $E_p$ has a simple picture (\cref{fig:displaced}). With the electron on site $m$, the oscillator there feels $\frac{M\omega_0^2}{2}x^2-Ax$, whose minimum is shifted to $x_0=A/M\omega_0^2$ and lowered by $A^2/2M\omega_0^2=g^2/\hbar\omega_0=E_p$ (using $g^2=A^2\hbar/2M\omega_0$). The Lang--Firsov transformation~\cite{LangFirsov1963} makes this exact for the whole lattice. With $U=\exp\big[\frac{g}{\hbar\omega_0}\sum_mc^\dagger_mc_m(b_m-b^\dagger_m)\big]$, one finds $U^\dagger b_mU=b_m-\frac g{\hbar\omega_0}c^\dagger_mc_m$, so that
 \begin{equation}
 U^\dagger HU=\hbar\omega_0\sum_mb^\dagger_mb_m-E_p\sum_mc^\dagger_mc_m-J\sum_{\langle n,m\rangle}c^\dagger_nc_m\,X^\dagger_nX_m,\qquad X_m=\ee^{-\frac{g}{\hbar\omega_0}(b^\dagger_m-b_m)}.
 \end{equation}

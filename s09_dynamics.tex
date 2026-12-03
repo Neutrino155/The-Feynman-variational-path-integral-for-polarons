@@ -36,7 +36,19 @@ S(t)=\frac{2\alpha}{3\sqrt\pi}\,D(t)\,G(t)^{-3/2},\nonumber\\
 
 \paragraph{Numerics.} We start from the FHIP $\sigma$ at $k_BT=\hbar\omega_0$, compute $G(t)$ on the real-time grid of \cref{sec:ReSigma} (with a $\Omega^{-2}$ tail for $\Rea\sigma$ beyond $\Omega=40$), take the continuous branch of $G^{-3/2}$, recompute $\Sigma$ and $\sigma$, and mix old and new conductivities equally. The change halves at each iteration and falls below $10^{-4}$ after 12 iterations. The f-sum integral stays at $1.555$ (against $\pi/2$ less the truncated tail) throughout.
 
-\paragraph{Results.} \Cref{fig:thornber}(c) shows the qualitative change in $G(t)$: ballistic ($\propto t^2$) for the trial and diffusive ($\propto t$) at the fixed point. The DC friction decreases: $\Gamma(0)$ goes from 1.420 to 1.402 at $\alpha=1$ ($+1.2\%$ in mobility) and from 6.376 to 5.718 at $\alpha=3$ ($+11\%$). The spectra change more than the DC value. At $\alpha=3$ the broad FHIP maximum of $\Gamma$ above the one-phonon threshold is replaced by a sharp feature at $\Omega\approx\omega_0$ followed by a smaller, smoother continuum, and the conductivity peak shifts and narrows. Whether self-consistency brings the spectra closer to exact results needs a direct comparison with DiagMC data at the same parameters, which is left open here.
+\paragraph{Results.} \Cref{fig:thornber}(c) shows the qualitative change in $G(t)$: ballistic ($\propto t^2$) for the trial and diffusive ($\propto t$) at the fixed point. The DC friction decreases: $\Gamma(0)$ goes from 1.420 to 1.402 at $\alpha=1$ ($+1.2\%$ in mobility) and from 6.376 to 5.718 at $\alpha=3$ ($+11\%$). The spectra change more than the DC value. At $\alpha=3$ the broad FHIP maximum of $\Gamma$ above the one-phonon threshold is replaced by a sharp feature at $\Omega\approx\omega_0$ followed by a smaller, smoother continuum, and the conductivity peak shifts and narrows.
+
+\paragraph{Comparison with DiagMC at zero temperature.} \Cref{fig:diagmc} compares FHIP and the self-consistent closure with the DiagMC optical conductivity of Refs.~\cite{Mishchenko2003,DeFilippis2006}. The DiagMC points were read from the vector figure files in the arXiv source of Ref.~\cite{DeFilippis2006}. At $T=0$ the closure is iterated in the subtracted form $G(t)=it-\frac2\pi\int_0^\infty\dd\Omega\,\Rea\sigma(\Omega)\,[\ee^{-i\Omega t}-1+i\Omega t]/\Omega$, which builds in the f-sum rule and removes the Drude weight. At $\alpha=1$ both theories agree with DiagMC (relative $L_1$ error 7\%) and self-consistency changes almost nothing. At intermediate coupling FHIP has the right peak position but far too narrow a peak, with a spurious gap behind it. Self-consistency fills the gap, broadens the peak five-fold at $\alpha=6.5$, and cuts the $L_1$ error from 0.31 to 0.22 ($\alpha=5.25$) and from 1.03 to 0.45 ($\alpha=6.5$). But it shifts the peak $\approx0.5\,\omega_0$ to the red, and the width stays 40--70\% too small. At $\alpha=8$ FHIP puts the main line at $10.3\,\omega_0$, against a DiagMC maximum at $7.1\,\omega_0$, and the closure with equal mixing does not converge. Dissipation through self-consistency therefore helps but does not suffice. The remaining width comes from multi-phonon and Franck--Condon processes~\cite{DeFilippis2006,KliminTempereDevreese2016} that a Gaussian closure cannot represent.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/optgauss_diagmc.pdf}
+\caption{Optical conductivity of the 3D Fr\"ohlich polaron at $T=0$: DiagMC (circles, Ref.~\cite{DeFilippis2006}), FHIP/DSG (blue), Thornber's real-time closure (red dashed; it does not converge at $\alpha=8$) and the optimal Gaussian continued to real time by contour rotation (green; rotation stopped at $\epsilon=0.021$ from the real axis at $\alpha=8$).}
+\label{fig:diagmc}
+\end{figure}
+
+\paragraph{The optimal Gaussian in real time.} The stationarity condition of the best quadratic trial~\cite{RosenfelderSchreiber2001} at $T=0$ reads $\omega^2m(\omega)=\omega^2+\Pi(\omega)$, with $\Pi(\omega)=\int_0^\infty\dd u\,K(u)(1-\cos\omega u)$, $K(u)=\frac{2\alpha}{3\sqrt\pi}\ee^{-u}D(u)^{-3/2}$, and $D$ the trial's Euclidean mean-square displacement per component. With $G(t)=D(it)$ the kernel is $K(it)=S(t)$, and rotating the $u$-contour gives $\Pi(-i\Omega+0)=\Omega\Sigma(\Omega)$. The optimal Gaussian's own conductivity $i/[\Omega m(-i\Omega+0)]$ is therefore a fixed point of Thornber's closure~\cite{Thornber1971}: the two self-consistency loops (\cref{sec:optimal2}) are one, in imaginary and in real time. The imaginary-time form is a minimisation and converges at every $\alpha$. Solving the same equations on rotated contours $u=\rho\ee^{i\phi}$, $\omega=\nu\ee^{-i\phi}$ and raising $\phi$ to within $0.02$ of $\pi/2$ continues the solution to real time without the ill-conditioning of numerical continuation~\cite{Sels2016}. The continued spectra coincide with Thornber's real-time iteration to within 5\% at $\alpha=1$, $5.25$ and $6.5$ (\cref{fig:diagmc}). At $\alpha=8$, where the real-time iteration fails, the continued optimum exists but has nearly undamped internal lines near $5.9$, $8.2$ and $10\,\omega_0$, instead of DiagMC's band of width $4.6\,\omega_0$. Continuing the optimal spectral function to real time is therefore not an independent improvement: it is Thornber's closure. Even the best Gaussian misses the Franck--Condon broadening at strong coupling.
+
 
 \begin{figure}[htbp]
 \centering
@@ -47,7 +59,7 @@ S(t)=\frac{2\alpha}{3\sqrt\pi}\,D(t)\,G(t)^{-3/2},\nonumber\\
 
 \subsection{Finite fields: the Thornber--Feynman force balance}\label{sec:tf}
 
-\paragraph{Set-up.} In a constant field $E$ along $x$ the electron reaches, if it can, a steady state with mean velocity $V$. Thornber and Feynman~\cite{Thornber1970} computed the friction force exerted by the phonons on an electron drifting at velocity $V$; in the steady state it balances the field. We derive the force to second order in the coupling, with the electron moving as $\vr(t)=\mathbf Vt+\mathbf y(t)$, where $\mathbf y$ has the fluctuations of the trial model.
+\paragraph{Set-up.} In a constant field $E$ along $x$ the electron reaches, if it can, a steady state with mean velocity $V$. Thornber and Feynman~\cite{Thornber1970} (see also the alternative derivation of Peeters and Devreese~\cite{PeetersDevreese1981}) computed the friction force exerted by the phonons on an electron drifting at velocity $V$; in the steady state it balances the field. We derive the force to second order in the coupling, with the electron moving as $\vr(t)=\mathbf Vt+\mathbf y(t)$, where $\mathbf y$ has the fluctuations of the trial model.
 
 \paragraph{The mean force.} The phonon force is $\mathbf F=-\nabla_{\vr}H_{\text{int}}$ (\cref{sec:response}). Its first-order average vanishes; the second-order (Kubo) average is
 \begin{equation}
@@ -104,6 +116,59 @@ For small $a$ the bracket is $\frac{4}{3\sqrt\pi}\,a\,(2G)^{-3/2}$, which reprod
 \includegraphics[width=\textwidth]{figs/thornber_feynman.pdf}
 \caption{(a) Friction force against drift velocity from \cref{eq:tfE} for $\alpha=1,3$ at $k_BT=\hbar\omega_0$ (solid) and $\hbar\omega_0/3$ (dashed). (b) The same as drift velocity against field; above the force maximum the relation is multi-valued.}
 \label{fig:tf}
+\end{figure}
+
+\subsection{Energy balance and an electron temperature}\label{sec:energybalance}
+
+\paragraph{Power transferred to the lattice.} The force balance of \cref{sec:tf} imposes momentum balance only, with the trial fluctuations at the lattice temperature. \Cref{sec:beyondMB} states the general force and energy balance for a displaced carrier distribution; here we evaluate it with Feynman's dressed trial. The rate at which the phonons gain energy is $P=\avg{\dot H_{\text{ph}}}$, with $\dot H_{\text{ph}}=i[H_{\text{int}},H_{\text{ph}}]=i\sum_{\vq}M_{\vq}\omega_{\vq}\ee^{i\vq\cdot\vr}(b_{\vq}-b^\dagger_{-\vq})$. To second order, exactly as for the force,
+\begin{equation}
+P=2\int_0^\infty\dd s\,\Img\avg{\dot H_{\text{ph}}(0)H_{\text{int}}(-s)}=2\sum_{\vq}|M_{\vq}|^2\omega_{\vq}\int_0^\infty\dd s\,\Rea\!\left[\tilde D(s)\,\ee^{i\vq\cdot\mathbf Vs}\ee^{-q^2G(s)/2}\right],
+\end{equation}
+with $\tilde D(s)=(n+1)\ee^{-i\omega_0s}-n\ee^{i\omega_0s}$. Compared with the force, $\vq$ is replaced by $\omega_{\vq}$ and emission and absorption enter with opposite signs. For the Fr\"ohlich model the $\vq$ integral of \cref{eq:tfE} gives, in polaron units,
+\begin{equation}
+P(V)=\sqrt2\,\alpha\int_0^\infty\dd s\;\Rea\left\{\tilde D(s)\,\frac{\erf\big(a/\sqrt{2G(s)}\big)}{a}\right\},\qquad a=Vs,\quad\tilde D(s)=\frac{\sinh(\beta/2-is)}{\sinh(\beta/2)}.\label{eq:ebP}
+\end{equation}
+As $a\to0$ the kernel becomes $\sqrt{2/\pi G}$, the $\alpha/\sqrt{\pi G}$ of \cref{eq:qsum0}. At $V=0$ with $G$ at the lattice temperature, $P=0$ identically by the KMS relation of the trial correlator.
+
+\paragraph{Two-temperature closure.} A drifting electron that emits a phonon of momentum $\vq$ loses $\vq\cdot\mathbf V\approx\omega_{\vq}+q^2/2$, of which only $\omega_{\vq}$ reaches the lattice; the recoil heats the electron's random motion, so in general $P\ne V\,eE$. We give the trial system its own temperature $T_e$: $G(s)$ is evaluated at $\beta_e=1/T_e$ while $D$ and $\tilde D$ stay at the lattice $\beta$. The steady state then satisfies
+\begin{equation}
+eE=F(V;T_e,T),\qquad eE\,V=P(V;T_e,T),\label{eq:eb2T}
+\end{equation}
+with $F$ from \cref{eq:tfE}. These fix $T_e(V)$ and $E(V)$. This is the displaced-Maxwellian closure of hot-electron theory~\cite{Conwell1967}, now with Feynman's polaron dressing, with $(v,w)$ kept at their \=Osaka values at the lattice temperature. As $\alpha\to0$ it must reduce to the golden rule for a displaced Maxwellian: evaluated independently at $V=0.1$--$2$ and $T_e/T=1,3$, $F$ and $P$ agree with it to $10^{-4}$, and the small-$V$ slope of $F$ reproduces $\Gamma(0)$ of \cref{eq:contour} to $10^{-4}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_energy_balance.pdf}
+\caption{(a) Friction force against drift velocity for $\alpha=1,3$ at $k_BT=\hbar\omega_0$ and $\hbar\omega_0/3$: Thornber--Feynman with trial fluctuations at the lattice temperature (dashed) and with energy balance (solid). (b) The self-consistent electron temperature. Curves end where $T_e$ exceeds $1000\,T$; beyond that no steady state exists.}
+\label{fig:eb}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{cc cc cc c cc}
+\toprule
+& & \multicolumn{2}{c}{Thornber--Feynman} & \multicolumn{3}{c}{energy balance, $(v,w)$ at $T$} & \multicolumn{2}{c}{$(v,w)$ at $T_e$}\\
+$\alpha$ & $k_BT/\hbar\omega_0$ & $V$ at max & $eE_{\max}$ & $V$ at max & $eE_{\max}$ & $T_e/T$ & $V$ at max & $eE_{\max}$\\
+\midrule
+1 & 1 & none for $V\le8$ & ($3.07$ at $V=8$) & 0.97 & 0.93 & 3.1 & 0.90 & 0.96\\
+1 & 1/3 & 4.0 & 1.68 & 1.17 & 0.79 & 4.1 & 1.20 & 0.84\\
+3 & 1 & 2.0 (local) & 7.79 & 0.76 & 3.30 & 2.2 & 0.80 & 3.44\\
+3 & 1/3 & 6.5 & 4.85 & 0.97 & 2.83 & 3.2 & 1.00 & 3.22\\
+\bottomrule
+\end{tabular}
+\caption{Maximum friction force (the largest field that admits a steady state) in polaron units. Last two columns: Feynman's parameters re-minimised at $T_e$ (heuristic; see text). $V$ grid spacing $\approx0.1$--$0.2$.}
+\label{tab:eb}
+\end{table}
+
+\paragraph{Results.} For $V\lesssim0.3$ the two calculations agree and $T_e\simeq T$, so the linear FHIP mobility is unchanged. At $k_BT=\hbar\omega_0/3$, $T_e$ dips slightly below $T$ (by up to 5\%) for $V\approx0.2$--$0.5$ before heating sets in; whether this survives beyond the drifted-Gaussian closure is unknown. Energy balance lowers the maximum field that admits a steady state by a factor $1.7$--$3.3$ and moves it to $V\approx1\,r_0\omega_0$ (\cref{fig:eb,tab:eb}). Beyond that the friction falls as the electron heats, and above $V\approx2.3$ ($k_BT=\hbar\omega_0$) or $V\approx2.9$ ($k_BT=\hbar\omega_0/3$) no finite $T_e$ balances the power: the lattice cannot absorb the input. This is a variational version of Fr\"ohlich's high-energy criterion for dielectric breakdown~\cite{Frohlich1937}. The multivalued, negative-differential-mobility branch of the Thornber--Feynman curve is therefore not reached in a steady state. Re-minimising the \=Osaka functional at $T_e$ at every step raises the breakdown field by 3--14\% and hardly moves its velocity; this is a heuristic, since no two-temperature variational principle is known. Above breakdown a drifted Gaussian is inadequate (\cref{sec:contourclosure}, ``What it does not fix'') and a kinetic description is needed.
+
+\paragraph{Several LO branches.} Force and power are additive over branches $(\alpha_j,\omega_j)$. Each branch is evaluated in its own units ($V_j=V/\sqrt{\omega_j}$, $G_j(s)=\omega_jG(s/\omega_j)$, $\beta_j=\omega_j\beta$) and converted back with $F=\sum_j\omega_j^{3/2}F_j$ and $P=\sum_j\omega_j^2P_j$. A single Feynman trial is optimised against the summed \=Osaka functional. For SrTiO$_3$ at 300\,K ($\hbar\omega_j=21.2$, $58.4$ and $98.7$\,meV; $\alpha_j=0.013$, $0.414$ and $1.578$~\cite{DevreeseKlimin2010}), the energy-balance breakdown force is $1.45\,\hbar\omega_3/l_3$, about $1.6\times10^8\sqrt{m_b/m_e}$\,V/m, half the Thornber--Feynman maximum ($2.83$). Lumping all the coupling into the top branch overestimates the breakdown field by 14\% and underestimates the low-field friction by 17\%. Keeping only the top branch underestimates the breakdown field by 13\%. The thermally populated low branches therefore matter at room temperature. (\cref{fig:sto})
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/sto_breakdown.pdf}
+\caption{SrTiO$_3$ at 300\,K with three LO branches. Left: friction force against drift velocity, Thornber--Feynman (dashed) and with energy balance (solid). Right: electron temperature.}
+\label{fig:sto}
 \end{figure}
 
 \subsection{A Gaussian closure on the full contour}\label{sec:contourclosure}

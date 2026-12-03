@@ -1,6 +1,6 @@
 \section{Linear response: the Kubo memory function, mobility and spectra}\label{sec:response}
 
-\Cref{sec:meanforce} derived the FHIP memory function from the mean force in the influence-functional picture. Here we derive it a second way, from the Kubo formula through an exact memory-function identity (G\"otze and W\"olfle). The two routes give the same $\Sigma(\Omega)$; the Kubo route states the approximation as a statement about one correlation function, carries over unchanged to the lattice (\cref{sec:latresponse}), and leads to the contour representation used in practice.
+\Cref{sec:meanforce} derived the FHIP memory function from the mean force in the influence-functional picture. Here we derive it a second way, from the Kubo formula~\cite{Kubo1957} through an exact memory-function identity (G\"otze and W\"olfle~\cite{GotzeWolfle1972}; see also Mori~\cite{Mori1965}). The two routes give the same $\Sigma(\Omega)$; the Kubo route states the approximation as a statement about one correlation function, carries over unchanged to the lattice (\cref{sec:latresponse}), and leads to the contour representation used in practice.
 
 \subsection{Kubo formula and the exact memory-function identity}
 
@@ -65,8 +65,8 @@ F=-i\sum_{\vq}q_x\left(M_{\vq}b_{\vq}\ee^{i\vq\cdot\vr}-M_{\vq}^*b^\dagger_{\vq}
 \draw[navy,double,double distance=1.6pt,thick] (L) to[bend right=50] node[below=7pt,text=navy] {trial electron $\avg{\ee^{i\vq\cdot\vr(t)}\ee^{-i\vq\cdot\vr(0)}}_0=\ee^{-q^2G(t)/2}$} (R);
 \fill[brick] (L) circle (3pt) node[left=4pt,yshift=6pt,text=brick] {$F(0)$};
 \fill[brick] (R) circle (3pt) node[right=4pt,yshift=6pt,text=brick] {$F(t)$};
-\node[brick,font=\footnotesize,left=4pt] at (0,-0.38) {$-iq_xM_{\vq}$};
-\node[brick,font=\footnotesize,right=4pt] at (6,-0.38) {$iq_xM^*_{\vq}$};
+\node[brick,font=\footnotesize,left=4pt] at (0,-0.38) {$iq_xM^*_{\vq}$};
+\node[brick,font=\footnotesize,right=4pt] at (6,-0.38) {$-iq_xM_{\vq}$};
 \end{tikzpicture}
 \caption{The force--force correlation $\avg{F(t)F(0)}$ in the factorised approximation: the two force vertices are joined by a free phonon propagator (wavy) and by the trial electron's density correlation (double line). Summing over $\vq$ gives $S(t)$.}
 \label{fig:bubble}
@@ -196,7 +196,7 @@ W(it)=\frac2\pi\int_0^\infty\dd\Omega\;\frac{\Rea\sigma(\Omega)}{\Omega}\;\frac{
 \end{equation}
 \end{keyresult}
 
-\paragraph{Checks and limits.} (i) For a free particle, $\Rea\sigma=\pi\chi_0\delta(\Omega)$ and the $\Omega\to0$ limit of the bracket gives $W=\chi_0\tau(1-\tau/\beta)$, the Brownian bridge. (ii) At short real times the bracket is $\approx i\Omega t$, so $W(it)\approx it\cdot\frac2\pi\int_0^\infty\Rea\sigma=i\chi_0t$ by the f-sum rule: the motion is ballistic with the bare mass. (iii) At long real times only $\Omega\lesssim1/t$ contributes; there $\Rea\sigma\approx\chi_0\mu_{\text{DC}}$ and the bracket is $\approx2(1-\cos\Omega t)/\beta\Omega$, so
+\paragraph{Checks and limits.} (i) For a free particle, $\Rea\sigma=\pi\chi_0\delta(\Omega)$ and the $\Omega\to0$ limit of the bracket gives $W=\chi_0\tau(1-\tau/\beta)$, the Brownian bridge. (ii) At short real times the bracket is $\approx i\Omega t$, so $W(it)\approx it\cdot\frac2\pi\int_0^\infty\Rea\sigma=i\chi_0t$ by the f-sum rule: the motion is ballistic with the bare mass. (iii) At long real times only $\Omega\lesssim1/t$ contributes; there $\Rea\sigma\approx\Rea\sigma(0)=\chi_0/\Gamma(0)=\mu_{\text{DC}}$ and the bracket is $\approx2(1-\cos\Omega t)/\beta\Omega$, so
 \begin{equation}
 \Rea W(it)\approx\frac2\pi\int_0^\infty\dd\Omega\,\frac{2\mu_{\text{DC}}(1-\cos\Omega t)}{\beta\Omega^2}=2\mu_{\text{DC}}k_BT\,t ,
 \end{equation}
@@ -209,12 +209,12 @@ diffusion with the Einstein relation $D=\mu_{\text{DC}}k_BT$. The identity there
 S(t)=\frac{2\alpha}{3\sqrt\pi}\left(\frac vw\right)^3\ee^{-3i\pi/4}\sum_{n=0}^\infty\binom{-3/2}{n}(iR)^n\,\ee^{-i(1+nv)t}\,(t-iR)^{-3/2-n}.
 \end{equation}
 
-\paragraph{Fourier transform.} From $\int_0^\infty s^{\nu-1}\ee^{-s(R+it)}\dd s=\Gamma(\nu)(R+it)^{-\nu}$ and $R+it=i(t-iR)$, we have $(t-iR)^{-\nu}=\frac{\ee^{i\pi\nu/2}}{\Gamma(\nu)}\int_0^\infty s^{\nu-1}\ee^{-sR}\ee^{-ist}\dd s$, we get
+\paragraph{Fourier transform.} From $\int_0^\infty s^{\nu-1}\ee^{-s(R+it)}\dd s=\Gamma(\nu)(R+it)^{-\nu}$ and $R+it=i(t-iR)$ we have $(t-iR)^{-\nu}=\frac{\ee^{i\pi\nu/2}}{\Gamma(\nu)}\int_0^\infty s^{\nu-1}\ee^{-sR}\ee^{-ist}\dd s$, and therefore
 \begin{equation}
 \int_{-\infty}^\infty\ee^{i\kappa t}(t-iR)^{-\nu}\dd t=\frac{2\pi\,\ee^{i\pi\nu/2}}{\Gamma(\nu)}\,\kappa^{\nu-1}\ee^{-R\kappa}\,\theta(\kappa).
 \end{equation}
 Each term of $S$ therefore contributes to $\tilde S(\Omega)$ only for $\Omega>1+nv$. The phases combine to $\ee^{-3i\pi/4}(-1)^ni^n\ee^{i\pi(3/2+n)/2}=1$, and at $T=0$, $\tilde S(-\Omega)=0$ for $\Omega>0$, so $\Gamma=\tilde S/4\Omega$:
-\begin{keyresult}{Zero-temperature memory function (Devreese, De Sitter and Goovaerts)}
+\begin{keyresult}{Zero-temperature memory function (Devreese, De Sitter and Goovaerts~\cite{DSG1972})}
 \begin{equation}
 \Gamma(\Omega)=\frac{\alpha\sqrt\pi}{3\Omega}\left(\frac vw\right)^3\sum_{n=0}^{\infty}\frac{(2n+1)!!}{2^nn!}\,\frac{R^n\,\kappa_n^{\,n+1/2}\,\ee^{-R\kappa_n}}{\Gamma(n+3/2)}\,\theta(\kappa_n),\qquad\kappa_n=\Omega-1-nv .
 \end{equation}
@@ -258,7 +258,7 @@ Each term of $S$ therefore contributes to $\tilde S(\Omega)$ only for $\Omega>1+
 \label{fig:thcond}
 \end{figure}
 
-These sharp peaks are where the method is least reliable: DiagMC spectra at the same couplings show one broad peak. A single undamped fictitious particle has a discrete internal spectrum, and the free-energy bound is insensitive to spectral shape, so minimising it cannot fix this (\cref{sec:multiNresults}).
+These sharp peaks are where the method is least reliable: DiagMC spectra at the same couplings show one broad peak~\cite{Mishchenko2003,DeFilippis2006,Nery2018,Kandolf2022}. A single undamped fictitious particle has a discrete internal spectrum, and the free-energy bound is insensitive to spectral shape, so minimising it cannot fix this (\cref{sec:multiNresults}). Klimin, Tempere and Devreese reached quantitative agreement with DiagMC at all couplings by combining a memory function with a non-quadratic model interaction and a strong-coupling (Franck--Condon) expansion that includes non-adiabatic transitions~\cite{KliminTempereDevreese2016,KliminDevreese2014}; the excited internal states of Feynman's model and their lifetimes are derived in Ref.~\cite{KliminDevreese2011}.
 
 \subsection{DC mobility: results and accuracy}
 
@@ -271,7 +271,7 @@ These sharp peaks are where the method is least reliable: DiagMC spectra at the 
 \label{fig:mobility}
 \end{figure}
 
-Mishchenko and co-workers computed the Fr\"ohlich mobility with DiagMC at $\alpha=2.5$, 4 and 6~\cite{Mishchenko2019}. They found that FHIP follows their temperature dependence closely, including the delayed onset of the exponential regime and a shallow minimum at strong coupling, and that the agreement holds even where the mobility violates the Planckian bound $\tau_{\text{tr}}\ge\hbar/k_BT$, where a Boltzmann quasiparticle picture should fail. \Cref{fig:mobplanck}(a) shows the FHIP curves at these couplings with the Planckian line $\mu=e\hbar/m_0k_BT$ (in polaron units $\mu=1/T$); the region below the line is the one where DiagMC and FHIP still agree. The frequency-dependent mobility is less accurate. \Cref{fig:mobplanck}(b) shows FHIP at $\alpha=6$: at low temperature a sharp RES peak dominates, whereas DiagMC finds a broad maximum at lower frequency, so the FHIP spectrum is blue-shifted and too sharp.
+Mishchenko and co-workers computed the Fr\"ohlich mobility with DiagMC at $\alpha=2.5$, 4 and 6~\cite{Mishchenko2019} (for a first-principles treatment of the same regime in SrTiO$_3$ see Ref.~\cite{ZhouBernardi2019}). They found that FHIP follows their temperature dependence closely, including the delayed onset of the exponential regime and a shallow minimum at strong coupling, and that the agreement holds even where the mobility violates the Planckian bound $\tau_{\text{tr}}\ge\hbar/k_BT$, where a Boltzmann quasiparticle picture should fail. \Cref{fig:mobplanck}(a) shows the FHIP curves at these couplings with the Planckian line $\mu=e\hbar/m_0k_BT$ (in polaron units $\mu=1/T$); the region below the line is the one where DiagMC and FHIP still agree. The frequency-dependent mobility is less accurate. \Cref{fig:mobplanck}(b) shows FHIP at $\alpha=6$: at low temperature a sharp RES peak dominates, whereas DiagMC finds a broad maximum at lower frequency, so the FHIP spectrum is blue-shifted and too sharp.
 
 \begin{figure}[htbp]
 \centering

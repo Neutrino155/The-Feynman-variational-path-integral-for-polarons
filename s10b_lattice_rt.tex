@@ -54,9 +54,9 @@ This is the spin--boson influence functional. $\Rea D=(2n+1)\cos\omega_0\tau$ co
 2g^2\int_0^\tau\!\!\dd s\int_0^s\!\!\dd u\,\Rea D(s-u)=\frac{2g^2}{\omega_0^2}(2n+1)\big(1-\cos\omega_0\tau\big),
 \end{equation}
 \begin{equation}
-2g^2\,i\!\int_0^\tau\!\!\dd s\int_{-\infty}^{0}\!\!\dd u\,\Img D(s-u)\,\eta\to\frac{2g^2}{\omega_0^2}\,i\eta\sin\omega_0\tau,
+2g^2\,i\!\int_0^\tau\!\!\dd s\int_{-\infty}^{0}\!\!\dd u\,\xi\,\Img D(s-u)\,\eta\to-\frac{2g^2}{\omega_0^2}\,i\,\xi\eta\sin\omega_0\tau,
 \end{equation}
-using $\int_0^\tau(\tau-v)\cos\omega_0v\,\dd v=(1-\cos\omega_0\tau)/\omega_0^2$. Each blip therefore carries the factor $\ee^{-Q(\tau)}$ with
+using $\int_0^\tau(\tau-v)\cos\omega_0v\,\dd v=(1-\cos\omega_0\tau)/\omega_0^2$ and, with an adiabatic cut-off at $u\to-\infty$, $\int_{-\infty}^0\Img D(s-u)\,\dd u=-\cos(\omega_0s)/\omega_0$. Each blip with $\xi\eta=-1$ therefore carries the factor $\ee^{-Q(\tau)}$, and each blip with $\xi\eta=+1$ the factor $\ee^{-Q^*(\tau)}$, with
 \begin{equation}
 Q(\tau)=\frac{2g^2}{\omega_0^2}\Big[(2n+1)\big(1-\cos\omega_0\tau\big)+i\sin\omega_0\tau\Big].
 \end{equation}
@@ -77,7 +77,7 @@ This is Holstein's small-polaron result, and Marcus's rate for electron transfer
 
 \paragraph{Mobility.} For nearest-neighbour hops at rate $W$ on a 1D lattice the diffusion constant is $D=a^2W$, and the Einstein relation gives $\mu_{\text{hop}}=ea^2W/k_BT$.
 
-\paragraph{Results.} \Cref{fig:niba} shows the rate for $J=0.1\hbar\omega_0$ (a non-adiabatic small polaron) and $E_p=2$, 4 and $8\hbar\omega_0$. At high temperature the quantum rate approaches the Marcus form. At low temperature it lies well above it, because the integrand keeps the full quantum $Q(\tau)$: carriers tunnel through the barrier with the help of zero-point vibrations instead of being thermally activated over it. The hopping mobility rises with temperature, has a maximum near $k_BT\approx E_p/4$, and then falls as $T^{-3/2}$. In Holstein's picture the total mobility is the sum of this hopping contribution, dominant at high temperature, and the coherent band contribution of the narrowed band, dominant at low temperature.
+\paragraph{Results.} \Cref{fig:niba} shows the rate for $J=0.1\hbar\omega_0$ (a non-adiabatic small polaron) and $E_p=2$, 4 and $8\hbar\omega_0$. At high temperature the quantum rate approaches the Marcus form. At low temperature it lies well above it, because the integrand keeps the full quantum $Q(\tau)$: carriers tunnel through the barrier with the help of zero-point vibrations instead of being thermally activated over it. The hopping mobility rises with temperature, has a maximum near $k_BT\approx E_p/4$--$E_p/3$ (the Marcus form gives exactly $E_p/3$), and then falls as $T^{-3/2}$. In Holstein's picture the total mobility is the sum of this hopping contribution, dominant at high temperature, and the coherent band contribution of the narrowed band, dominant at low temperature.
 
 \begin{figure}[htbp]
 \centering
@@ -98,7 +98,7 @@ This is Holstein's small-polaron result, and Marcus's rate for electron transfer
 \dot\rho_{\mathbf n}=-i[H_S,\rho_{\mathbf n}]-\Big(\sum_{mk}n_{mk}\nu_k\Big)\rho_{\mathbf n}-i\sum_{mk}[V_m,\rho_{\mathbf n+\mathbf e_{mk}}]-i\sum_{mk}n_{mk}\Big(c_kV_m\rho_{\mathbf n-\mathbf e_{mk}}-\tilde c_k\rho_{\mathbf n-\mathbf e_{mk}}V_m\Big).
 \end{equation}
 \end{keyresult}
-Truncating at $\sum n_{mk}\le L$ gives a numerically exact method as $L$ grows.
+Truncating at $\sum n_{mk}\le L$ gives a numerically exact method as $L$ grows~\cite{TanimuraKubo1989,Tanimura2020}; it has been applied to the Holstein polaron in Ref.~\cite{ChenZhaoTanimura2015}, and tensor-network methods give comparable real-time benchmarks~\cite{Kloss2019}.
 
 \paragraph{Validation and results.} For $J=0$ the coherence of a dimer must decay as $\exp[-2\int_0^t(t-v)\Rea C(v)\dd v]$; our HEOM reproduces this to $t=3/\omega_0$ at depth $L=20$ for $E_p=2\hbar\omega_0$, $k_BT=\hbar\omega_0$, $\gamma=0.1\omega_0$. With hopping, the decay rate of $P_1-P_2$ agrees with the NIBA rate computed with the same bath correlation to within 3\% at $J=0.2\hbar\omega_0$ and 2\% at $J=0.5\hbar\omega_0$ (\cref{fig:heom}). At $J=\hbar\omega_0$ the NIBA overestimates the rate by a factor of 2.3, and at $J=1.5\hbar\omega_0$ by 7: the exact dynamics becomes oscillatory (partly coherent) and the rate saturates, the beginning of the adiabatic regime.
 

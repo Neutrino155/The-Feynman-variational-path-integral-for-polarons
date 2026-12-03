@@ -16,7 +16,7 @@ The exponent is completed as a square: $ip\Delta x-\Delta\tau p^2/2m=-\frac{\Del
 \begin{equation}
 \langle x_f|\ee^{-\beta H}|x_i\rangle=\int_{x(0)=x_i}^{x(\beta)=x_f}\mathcal Dx\;\exp\left[-\int_0^\beta\dd\tau\,\frac m2\dot x^2\right],
 \end{equation}
-where $\mathcal Dx$ absorbs the factors $\sqrt{m/2\pi\Delta\tau}$ (\cref{fig:slicing}). The weight is real and positive: it is the Wiener measure of Brownian motion with diffusion constant $1/2m$. A potential $V(x)$ adds $-\int V(x(\tau))\dd\tau$ to the exponent (Trotter splitting, $\ee^{-\Delta\tau(T+V)}=\ee^{-\Delta\tau T}\ee^{-\Delta\tau V}+O(\Delta\tau^2)$). This is the Feynman--Kac formula.
+where $\mathcal Dx$ absorbs the factors $\sqrt{m/2\pi\Delta\tau}$ (\cref{fig:slicing}). The weight is real and positive: it is the Wiener measure of Brownian motion with diffusion constant $1/2m$. A potential $V(x)$ adds $-\int V(x(\tau))\dd\tau$ to the exponent (Trotter splitting, $\ee^{-\Delta\tau(T+V)}=\ee^{-\Delta\tau T}\ee^{-\Delta\tau V}+O(\Delta\tau^2)$). This is the Feynman--Kac formula~\cite{FeynmanHibbs1965,Kleinert2009}.
 
 \begin{figure}[htbp]
 \centering
@@ -146,7 +146,7 @@ For any model with a parabolic band and $\vk$-independent coupling, \cref{eq:Sef
 S[\vr]=\frac12\int\dot\vr^2\dd\tau-\frac12\iint\dd\tau\dd\sigma\;\Phi\big(\vr(\tau)-\vr(\sigma),\tau-\sigma\big),\qquad
 \Phi(\vr,u)=\sum_{\vq,j}|M_{\vq j}|^2D^{(\omega_{\vq j})}_\beta(u)\,\ee^{i\vq\cdot\vr}.\label{eq:Phi}
 \end{equation}
-All model dependence is in $\Phi$. In $n$ dimensions the isotropic Fr\"ohlich coupling generalises to (Peeters and Devreese)
+All model dependence is in $\Phi$. In $n$ dimensions the isotropic Fr\"ohlich coupling generalises to (Peeters and Devreese~\cite{Peeters1987})
 \begin{equation}
 |M_{\vq}|^2=\frac{\Gamma\!\left(\frac{n-1}2\right)2^{n-3/2}\pi^{(n-1)/2}\,\alpha}{V\,q^{\,n-1}},\label{eq:Mn}
 \end{equation}
@@ -154,7 +154,7 @@ which reduces to \cref{eq:Hfroh} for $n=3$ and makes the self-interaction diverg
 
 \subsection{The Holstein model: lattice path integrals}\label{sec:holsteinPI}
 
-\paragraph{Discrete time.} Following De Raedt and Lagendijk, apply Trotter splitting with the hopping $H_{\text{kin}}=-J\sum c^\dagger_nc_m$ as one factor. For one electron on an infinite chain,
+\paragraph{Discrete time.} Following De Raedt and Lagendijk~\cite{DeRaedt1983}, apply Trotter splitting with the hopping $H_{\text{kin}}=-J\sum c^\dagger_nc_m$ as one factor. For one electron on an infinite chain,
 \begin{equation}
 \langle r'|\ee^{-\Delta\tau H_{\text{kin}}}|r\rangle=\int_{-\pi}^{\pi}\frac{\dd k}{2\pi}\,\ee^{2J\Delta\tau\cos k}\,\ee^{ik(r'-r)}=I_{r'-r}(2J\Delta\tau),
 \end{equation}

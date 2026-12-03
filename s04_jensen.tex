@@ -1,6 +1,6 @@
 \section{The variational principle and Gaussian trial actions}\label{sec:jensen}
 
-The model action is not quadratic in $\vr$, so its path integral cannot be done. Feynman replaced it by a solvable trial action and used Jensen's inequality to turn the error into a rigorous upper bound on the free energy. We prove the inequality, then solve the most general translation-invariant Gaussian trial action once; every trial model used later is a special case.
+The model action is not quadratic in $\vr$, so its path integral cannot be done. Feynman replaced it by a solvable trial action and used Jensen's inequality (the path-integral form of the Gibbs--Bogoliubov--Peierls inequality~\cite{Peierls1938}) to turn the error into a rigorous upper bound on the free energy. We prove the inequality, then solve the most general translation-invariant Gaussian trial action once; every trial model used later is a special case.
 
 \subsection{The Feynman--Jensen inequality}
 
@@ -42,10 +42,10 @@ Two conditions are essential: $\ee^{-S_0}$ must be a positive weight on the same
 
 \subsection{What the trial action has to capture}
 
-Feynman tried several trial actions, and the sequence shows what is needed.
+Feynman tried several trial actions~\cite{Feynman1955,FeynmanSM1972}, and the sequence shows what is needed.
 \begin{enumerate}
 \item A free electron, $S_0=\frac12\int\dot\vr^2$: the bound is $E\le-\alpha$, first-order perturbation theory (\cref{sec:limits}).
-\item A static Coulomb well, $S_0=\frac12\int\dot\vr^2-Z\int\dd\tau/|\vr|$: $E\le-0.0980\,\alpha^2$, the Landau--Pekar strong-coupling form.
+\item A static Coulomb well, $S_0=\frac12\int\dot\vr^2-Z\int\dd\tau/|\vr|$: at strong coupling this reduces to Pekar's functional evaluated with the hydrogenic ground state of the trial well, $E\le-\frac{25}{256}\alpha^2\approx-0.0977\,\alpha^2$, the Landau--Pekar strong-coupling form.
 \item A static harmonic well: $E\le-0.1061\,\alpha^2$, better at strong coupling, but the electron is pinned to a point and the bound fails at weak coupling.
 \item An electron tied by a spring to a fictitious particle that is itself free (\cref{fig:springmass}a): a good bound at all couplings.
 \end{enumerate}
@@ -216,7 +216,7 @@ A_n=\omega_n^2\left[1+\sum_{p=1}^N\frac{\kappa_p}{\omega_n^2+w_p^2}\right]=\omeg
 \end{equation}
 where the second form defines the $v_p$ as the roots of the bracket in $s=-\omega_n^2$.
 
-\paragraph{Interlacing.} $f(s)=1+\sum_p\kappa_p/(w_p^2-s)$ increases strictly between consecutive poles $s=w_p^2$ (each term has positive derivative), runs from $-\infty$ to $+\infty$ between them, and tends to $1$ as $s\to-\infty$ and to $-\infty$ as $s\to w_1^{2-}$. So it has exactly one root in each interval and one above the last pole:
+\paragraph{Interlacing.} $f(s)=1+\sum_p\kappa_p/(w_p^2-s)$ increases strictly between consecutive poles $s=w_p^2$ (each term has positive derivative), runs from $-\infty$ to $+\infty$ between them, increases from $1$ (at $s\to-\infty$) to $+\infty$ (at $s\to w_1^{2-}$) below the first pole, and increases from $-\infty$ to $1$ above the last. So it has no root below $w_1^2$, exactly one root in each interval between poles and one above the last pole:
 \begin{equation}
 w_1<v_1<w_2<v_2<\dots<w_N<v_N .
 \end{equation}
@@ -253,7 +253,7 @@ W[g]=-\frac12\sum_{\vq}|M_{\vq}|^2\iint D_\beta(\tau-\sigma)\,\ee^{-\frac{q^2}2[
 \frac{\delta W}{\delta g(\sigma,\tau)}=-\frac12\sum_{\vq}|M_{\vq}|^2q^2\,D_\beta(\tau-\sigma)\,\ee^{-q^2G(\tau-\sigma)/2}.
 \end{equation}
 Setting the total variation to zero gives $g^{-1}=-\partial^2_\tau+\frac2d\,\delta W/\delta g$. The off-diagonal part of $g^{-1}=A$ is $-\Sigma$ (\cref{eq:S0gen}), so:
-\begin{keyresult}{Optimal Gaussian (Adamowski, Gerlach and Leschke)}
+\begin{keyresult}{Optimal Gaussian (Adamowski, Gerlach and Leschke; Rosenfelder and Schreiber)}
 \begin{equation}
 \Sigma_{\text{opt}}(u)=\frac1d\sum_{\vq}|M_{\vq}|^2q^2\,D_\beta(u)\,\ee^{-q^2G(u)/2}\;\overset{\text{Fr\"ohlich}}{=}\;\frac{\alpha}{3\sqrt\pi}\,D_\beta(u)\,G(u)^{-3/2},\label{eq:Sopt}
 \end{equation}
@@ -286,7 +286,7 @@ so that
 \end{equation}
 For $\rho=\frac{\kappa w}2\delta(\nu-w)$ this is $1+\kappa/(\omega_n^2+w^2)$, as in \cref{eq:AnF}.
 
-\paragraph{Why positivity matters.} With $\rho\ge0$, $A_n/\omega_n^2$ is a Stieltjes function of $\omega_n^2$, and so is its inverse up to a constant. Then $1/A_n$ has a representation $a_0/\omega_n^2+\int\dd\nu\,b(\nu)/(\omega_n^2+\nu^2)$ with $b\ge0$, the continuum version of the partial fractions of \cref{sec:multiN}. Consequently $G(\tau)$ is a positive superposition of the elementary terms of \cref{eq:GF}, and its continuation to real time has a positive spectral weight: the trial is a physical quantum system, and the FHIP force correlation built from it is well defined. A kernel $\Sigma(u)$ that cannot be written with $\rho\ge0$ gives a legitimate variational bound in imaginary time, but no such guarantee for the response.
+\paragraph{Why positivity matters.} With $\rho\ge0$, $A_n/\omega_n^2$ is a Stieltjes function of $s=\omega_n^2$; its reciprocal is then a complete Bernstein function, so $1/A_n=1/[s\,(A_n/\omega_n^2)]$ is again a Stieltjes function of $s$. Hence $1/A_n$ has a representation $a_0/\omega_n^2+\int\dd\nu\,b(\nu)/(\omega_n^2+\nu^2)$ with $b\ge0$, the continuum version of the partial fractions of \cref{sec:multiN}. Consequently $G(\tau)$ is a positive superposition of the elementary terms of \cref{eq:GF}, and its continuation to real time has a positive spectral weight: the trial is a physical quantum system, and the FHIP force correlation built from it is well defined. A kernel $\Sigma(u)$ that cannot be written with $\rho\ge0$ gives a legitimate variational bound in imaginary time, but no such guarantee for the response.
 
-\paragraph{The optimal spectral function.} The stationarity condition \cref{eq:Sopt} fixes $\Sigma_{\text{opt}}$. At zero temperature it defines $\rho_{\text{opt}}$ through $\Sigma_{\text{opt}}(u)=\int\dd\nu\,\rho_{\text{opt}}(\nu)\ee^{-\nu u}$, an inverse Laplace transform, which exists with $\rho_{\text{opt}}\ge0$ when $\Sigma_{\text{opt}}$ is completely monotone in $u$. Sels~\cite{Sels} computed this optimal Gaussian numerically and showed that the $N$-particle models converge to it; we implement it in \cref{sec:optimpl}.
+\paragraph{The optimal spectral function.} The stationarity condition \cref{eq:Sopt} fixes $\Sigma_{\text{opt}}$. At zero temperature it defines $\rho_{\text{opt}}$ through $\Sigma_{\text{opt}}(u)=\int\dd\nu\,\rho_{\text{opt}}(\nu)\ee^{-\nu u}$, an inverse Laplace transform, which exists with $\rho_{\text{opt}}\ge0$ when $\Sigma_{\text{opt}}$ is completely monotone in $u$. The variational equations for the best quadratic trial action were derived by Adamowski, Gerlach and Leschke~\cite{Adamowski1980} and by Rosenfelder and Schreiber, who also solved them numerically~\cite{RosenfelderSchreiber1996,RosenfelderSchreiber2001}; Sels minimised the Jensen--Feynman bound over a general memory function, solved the resulting nonlinear integral equation numerically (with a closed form at weak coupling), and used the optimum to compute the optical absorption~\cite{Sels2016}. General memory kernels and corrections beyond them are also analysed in Ref.~\cite{Ichmoukhamedov2022}. We implement the optimum in \cref{sec:optimpl}.
 

@@ -1,6 +1,6 @@
 \section{The Holstein polaron on the lattice: jump-process path integrals}\label{sec:lattice}
 
-\Cref{sec:holsteinPI} reached the parabolic-Holstein model by approximating the cosine band by a parabola, because the phase-space weight was complex. This section removes that approximation. The tight-binding electron is represented exactly by a continuous-time random walk, which has a positive path measure; phonons are integrated out as before; and the variational principle becomes a relative-entropy bound on the space of walks. Trial measures are then jump processes rather than Gaussian processes, and the change of measure is a stochastic integral against the jumps. We carry this through to the real-time response.
+\Cref{sec:holsteinPI} reached the parabolic-Holstein model by approximating the cosine band by a parabola, because the phase-space weight was complex. This section removes that approximation. The tight-binding electron is represented exactly by a continuous-time random walk, which has a positive path measure; phonons are integrated out as before; and the variational principle becomes a relative-entropy bound on the space of walks. Trial measures are then jump processes rather than Gaussian processes, and the change of measure is a stochastic integral against the jumps. We carry this through to the real-time response. A different extension of Feynman's variational method to the tight-binding lattice, built on a modified Feynman trial and benchmarked against DiagMC and exact diagonalisation for the Holstein and Rashba-coupled models, has recently been given by Klimin and co-workers~\cite{Klimin2026lattice}; the jump-process route below is complementary, because its bound holds on the exact lattice path measure.
 
 \subsection{The tight-binding electron as a continuous-time random walk}\label{sec:FKjump}
 
@@ -232,7 +232,7 @@ E_{\text{gs}}\le-2nJ+2n\,\pi_0\,c(\lambda_0)+(1-\pi_0)\big[c(\lambda_b)+(2n-1)c(
 Four parameters $(\lambda_0,\lambda_b,\lambda_f,\kappa)$; each evaluation costs one $(2n+1)\times(2n+1)$ solve per $\vq$-point.
 \end{keyresult}
 
-\paragraph{Results.} \Cref{fig:latenergy} compares the two trials with second-order perturbation theory and with strong-coupling perturbation theory in $J$ about the atomic limit,
+\paragraph{Results.} \Cref{fig:latenergy} compares the two trials with second-order perturbation theory and with strong-coupling perturbation theory in $J$ about the atomic limit~\cite{LangFirsov1963,AlexandrovDevreese2010},
 \begin{equation}
 E\approx-\frac{g^2}{\omega_0}-2nJ\ee^{-g^2/\omega_0^2}-\frac{2nJ^2}{\omega_0}\ee^{-2g^2/\omega_0^2}\sum_{m\ge1}\frac{(2g^2/\omega_0^2)^m}{m\cdot m!}.
 \end{equation}
@@ -272,7 +272,7 @@ The last term comes from virtual hops to a neighbour: the overlap of the two dis
 
 \subsection{Benchmark against exact diagonalisation}\label{sec:latED}
 
-\paragraph{Method.} For one electron on a ring of $N$ sites the total momentum $K$ is conserved. Translating each configuration so that the electron sits at site 0, a basis state is specified by the phonon occupations $(n_0,\dots,n_{N-1})$, truncated at $\sum_in_i\le M$. In this basis the phonon energy and the on-site coupling $g(b_0+b_0^\dagger)$ act as usual, and a hop to $\pm1$ becomes a cyclic shift of the phonon configuration with amplitude $-J\ee^{\pm iK}$. The $K=0$ ground state is found by sparse Lanczos diagonalisation. We used $N=5$--10 and $M$ up to 34 (up to $6\times10^5$ states), and estimated the error from the spread between two choices of $(N,M)$; it is below $2\times10^{-3}\hbar\omega_0$ everywhere.
+\paragraph{Method.} For one electron on a ring of $N$ sites the total momentum $K$ is conserved. Translating each configuration so that the electron sits at site 0, a basis state is specified by the phonon occupations $(n_0,\dots,n_{N-1})$, truncated at $\sum_in_i\le M$. In this basis the phonon energy and the on-site coupling $g(b_0+b_0^\dagger)$ act as usual, and a hop to $\pm1$ becomes a cyclic shift of the phonon configuration with amplitude $-J\ee^{\pm iK}$. The $K=0$ ground state is found by sparse Lanczos diagonalisation (compare the variational exact diagonalisation of Ref.~\cite{Bonca1999}; for DMRG and other numerical benchmarks of the Holstein polaron see Refs.~\cite{JeckelmannWhite1998,FehskeTrugman2007,AlexandrovKornilovitch1999}). We used $N=5$--10 and $M$ up to 34 (up to $6\times10^5$ states), and estimated the error from the spread between two choices of $(N,M)$; it is below $2\times10^{-3}\hbar\omega_0$ everywhere.
 
 \paragraph{Results.} \Cref{fig:latED} compares both trials with the exact energies in 1D at $\gamma=1$. Both lie above the exact result at every coupling, as rigorous bounds must. The memory walk improves on the renormalised walk everywhere, roughly halving its error at weak coupling and reducing it by one to two orders of magnitude at strong coupling. Its error is below 1\% for $\alpha_H\le0.25$ and for $\alpha_H\ge2.5$ (0.04\% at $\alpha_H=4$), and largest, about 6.7\%, at intermediate coupling ($\alpha_H\approx1.5$--1.75), just before its parameters switch to the strong-coupling form. The renormalised walk's error peaks at 14\% near $\alpha_H\approx2$. Strong-coupling perturbation theory is within 0.5\% for $\alpha_H\ge2.5$ but fails below $\alpha_H\approx1$. At intermediate coupling there is therefore room for richer trial generators (longer memories, several relaxation rates).
 
@@ -340,4 +340,43 @@ In 1D the $\vq$-integral is done on the energy shell: for each $k$ the final mom
 
 \paragraph{The narrow-band limit.} When $4nJ'<\omega_0$, no one-phonon transition fits inside the trial band, $\tilde C(0)=0$ and $\mu_{\text{DC}}=\infty$. Transport in this regime is by multi-phonon processes (small-polaron hopping), which a trial with no internal structure cannot supply at this order. This is the lattice counterpart of the fact that FHIP needs the fictitious particle: the internal frequency $v$ provides the thresholds $1+nv$ of \cref{sec:DSG}.
 
-\paragraph{Memory walks in real time.} For a Markov-additive trial the electron correlator is built from the tilted generator. In imaginary time, between the two current-vertex insertions, the trial evolves as $\ee^{\tau\mathsf M(\vq)}$. Writing $-\mathsf M(\vq)=\sum_m\nu_m(\vq)\,\mathsf P_m(\vq)$ in terms of its eigenvalues and spectral projectors, every trial correlator is a sum $\sum_mc_m(\vq)\ee^{-\tau\nu_m(\vq)}$, and the continuation $\tau\to it$ gives transitions at $\Omega=\pm\omega_0+\Rea\nu_m(\vq)$. The relaxation rates of the hidden state thus act as internal excitation energies, opening multi-phonon-like channels in a narrow band, exactly as $v$ does for Feynman's model. If the trial is time-reversal symmetric (reversible), $\mathsf M(\vq)$ is similar to a Hermitian matrix, the $\nu_m$ are real and non-negative, and the $c_m$ are non-negative: the trial then defines a positive spectral function, and the continuation is a bona fide set of transition energies with weights. The memory walk above is not reversible, because its rates after a jump depend on the jump's direction, which breaks detailed balance on the joint $(X,s)$ space; accordingly its $\mathsf M(\vq)$ has complex eigenvalues at large $q$; its continuation contains damped oscillations rather than sharp lines. Constructing reversible memory walks, and optimising them self-consistently in the spirit of \cref{sec:optimal2}, is the natural next step for a lattice theory of polaron transport.
+\paragraph{Memory walks in real time.} For a Markov-additive trial the electron correlator is built from the tilted generator. In imaginary time, between the two current-vertex insertions, the trial evolves as $\ee^{\tau\mathsf M(\vq)}$. Writing $-\mathsf M(\vq)=\sum_m\nu_m(\vq)\,\mathsf P_m(\vq)$ in terms of its eigenvalues and spectral projectors, every trial correlator is a sum $\sum_mc_m(\vq)\ee^{-\tau\nu_m(\vq)}$, and the continuation $\tau\to it$ gives transitions at $\Omega=\pm\omega_0+\Rea\nu_m(\vq)$. The relaxation rates of the hidden state thus act as internal excitation energies, opening multi-phonon-like channels in a narrow band, exactly as $v$ does for Feynman's model. If the trial is time-reversal symmetric (reversible), $\mathsf M(\vq)$ is similar to a Hermitian matrix, the $\nu_m$ are real and non-negative, and the $c_m$ are non-negative: the trial then defines a positive spectral function, and the continuation is a bona fide set of transition energies with weights. The memory walk above is not reversible, because its rates after a jump depend on the jump's direction, which breaks detailed balance on the joint $(X,s)$ space; accordingly its $\mathsf M(\vq)$ has complex eigenvalues at large $q$; its continuation contains damped oscillations rather than sharp lines. A reversible construction is given next.
+
+\paragraph{A reversible memory walk.} A reversible trial with the strong-coupling physics of the memory walk can be built from a hidden state $s\in\{-D,\dots,D\}\cup\{\mathrm f\}$: $s=d$ means the electron is $d$ sites from a trap (the distorted site) and $s=\mathrm f$ means free. Give each state an energy, $V_d=\varepsilon|d|+2d^2\,\mathbf 1_{|d|>1}$ and $V_{\mathrm f}$, and let every transition $a\to b$ occur at rate $r(a\to b)=\lambda_{ab}\ee^{-(V_b-V_a)/2}$ with $\lambda_{ab}=\lambda_{ba}$. The moves are hops $d\to d\pm1$ (base $\lambda$), escape and entry at $|d|=D$ ($\mathrm f\leftrightarrow\pm D$, base $\lambda$), free hops (base $\lambda_{\mathrm f}$), and capture and release $\mathrm f\leftrightarrow0$ without moving (base $\kappa$). The joint process then satisfies detailed balance with respect to $\pi_s\propto\ee^{-V_s}$.
+\begin{proposition}\label{prop:revwalk}
+For this walk $\mathsf H(\vq)=\mathsf S\mathsf M(\vq)\mathsf S^{-1}$, with $\mathsf S=\mathrm{diag}(\pi^{1/2})$, is Hermitian and negative semi-definite for every $\vq$. Hence the $\nu_m(\vq)$ are real and non-negative, the weights $c_m(\vq)=|\langle\pi^{1/2}|\psi_m\rangle|^2$ are non-negative, and the continuation $u\to it$ gives a positive spectral function.
+\end{proposition}
+\begin{proof}
+Detailed balance, $\pi_ar(a\to b;\Delta x)=\pi_br(b\to a;-\Delta x)$, gives
+\[\mathsf H_{ab}=\sum_{\Delta x}\sqrt{r(a\to b;\Delta x)\,r(b\to a;-\Delta x)}\,\ee^{iq\Delta x}=\overline{\mathsf H_{ba}}.\] The diagonal is independent of $q$ and $|\mathsf H(q)_{ab}|\le\mathsf H(0)_{ab}$ off the diagonal, so $v^\dagger\mathsf H(q)v\le|v|^{\mathsf T}\mathsf H(0)|v|\le0$, since $\mathsf H(0)$ is the symmetrised generator.
+\end{proof}
+With $D=3$ (six parameters) the bound is the memory-walk formula of \cref{sec:memwalk} with this $\mathsf M(q)$. \Cref{tab:revwalk} compares it with Trials I and III for the 1D Holstein model at $\gamma=1$. At strong coupling ($\alpha_H\ge2$) it matches the memory walk to within $0.15\%$, and equals it at $\alpha_H=4$: virtual hopping is captured by a trap with $\varepsilon\approx4$--5 and needs no directional memory. At $\alpha_H\le1.5$ it gives no improvement over Trial I, because the weak-coupling gain comes from remembering the direction of the last jump, which is what breaks reversibility. The following result shows that no reversible trial can have that physics.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{c ccc}
+\toprule
+$\alpha_H$ & Trial I (renormalised) & Trial III (memory walk) & reversible walk\\
+\midrule
+0.25 & $-2.22569$ & $-2.22689$ & $-2.22569$\\
+0.5 & $-2.45592$ & $-2.46106$ & $-2.45592$\\
+1.0 & $-2.93302$ & $-2.95756$ & $-2.93302$\\
+1.5 & $-3.44124$ & $-3.51525$ & $-3.44124$\\
+1.75 & $-3.71446$ & $-3.85159$ & $-3.83295$\\
+2.0 & $-4.05145$ & $-4.29185$ & $-4.28560$\\
+2.5 & $-5.01516$ & $-5.22328$ & $-5.22223$\\
+3.0 & $-6.00520$ & $-6.18203$ & $-6.18184$\\
+4.0 & $-8.00068$ & $-8.13334$ & $-8.13335$\\
+\bottomrule
+\end{tabular}
+\caption{Ground-state bounds for the 1D Holstein model at $\gamma=1$ ($J=\omega_0=1$), in units of $\hbar\omega_0$, \emph{including} the band bottom $-2J$ (so the $-4.182$ quoted in \cref{sec:memwalk} at $\alpha_H=3$ appears here as $-6.182$). Each optimisation used Nelder--Mead from six starting points.}
+\label{tab:revwalk}
+\end{table}
+
+\begin{keyresult}{No directional memory in the reversible class}
+For a Markov-additive walk with $\pi_aL_{ab}(d)=\pi_bL_{ba}(-d)$ (the condition that makes $\Pi^{1/2}\mathsf L(k)\Pi^{-1/2}$ Hermitian), the stationary mean-square displacement is
+\[\avg{X_t^2}=b\,t-2\int_0^t\dd s\,(t-s)\Vert\ee^{s\mathsf S_0/2}\mathsf A\psi\Vert^2,\qquad b=\textstyle\sum\pi_aL_{ab}(d)d^2,\]
+where $\mathsf A$ is real antisymmetric and $\psi=\sqrt\pi$. The velocity autocorrelation is non-positive, $\avg{X_t^2}$ is concave, and $D_{\rm eff}\le b/2$.
+\end{keyresult}
+\noindent An electron that drags its trap has a positive velocity correlation, so no reversible walk can represent it. This is why the reversible walk gains nothing at weak coupling. Persistence needs a direction variable that is odd under time reversal, i.e.\ reversibility up to an involution $J$. The generator is then $J$-self-adjoint, and positivity of the continued spectral function is no longer automatic.
+

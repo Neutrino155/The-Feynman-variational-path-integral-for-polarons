@@ -37,7 +37,7 @@ Removing the $n=0$ term from \cref{eq:sum1} at $\tau=0$:
 
 \section{A minimal reference implementation}\label{app:code}
 
-The following Python reproduces the continuum results (one or several modes) and the renormalised-walk lattice bound. The complete code used for every figure (including exact diagonalisation, the memory walk, the optimal Gaussian, Thornber self-consistency and the finite-field calculation) is included in the source bundle. Units are polaron units of a reference frequency; \texttt{modes} is a list of $(\alpha_j,\omega_j)$.
+The following Python reproduces the continuum results (one or several modes) and the renormalised-walk lattice bound. The complete code used for every figure (including exact diagonalisation, the memory walk, the optimal Gaussian, Thornber self-consistency and the finite-field calculation) is included in the source bundle; a maintained implementation of the continuum Feynman--FHIP method is the open-source package PolaronMobility.jl~\cite{PolaronMobility}. Units are polaron units of a reference frequency; \texttt{modes} is a list of $(\alpha_j,\omega_j)$.
 
 \begin{small}
 \begin{verbatim}

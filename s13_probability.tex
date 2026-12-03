@@ -6,7 +6,7 @@ For polarons the imaginary-time path integrals are integrals against genuine pro
 
 \paragraph{The reference measure.} The free kinetic action defines a probability measure $P$ on paths: the Wiener measure (Brownian bridge at finite $\beta$) in the continuum (\cref{sec:freePI}), and the Poisson random walk on the lattice (\cref{sec:FKjump}). Its paths are continuous but nowhere differentiable in the first case and piecewise constant with jumps in the second (\cref{fig:trialpaths}).
 
-\paragraph{The polaron measure.} After the phonons are integrated out the attraction enters as a positive weight $\ee^{\mathcal S}$, with $\mathcal S=-S_{\text{int}}$ the attractive retarded term. Normalising defines the exact polaron path measure
+\paragraph{The polaron measure.} After the phonons are integrated out the attraction enters as a positive weight $\ee^{\mathcal S}$, with $\mathcal S=-S_{\text{int}}$ the attractive retarded term. Normalising defines the exact polaron path measure (studied rigorously in Refs.~\cite{Spohn1987,MukherjeeVaradhan2020a,MukherjeeVaradhan2020b,DybalskiSpohn2020,Bazaes2026})
 \begin{equation}
 \frac{\dd Q^*}{\dd P}=\frac{\ee^{\mathcal S}}{\E_P[\ee^{\mathcal S}]},\qquad F-F_{\text{free}}=-\frac1\beta\ln\E_P[\ee^{\mathcal S}].
 \end{equation}
@@ -39,8 +39,7 @@ Every equilibrium property is an expectation under $Q^*$; for instance the mean-
 \begin{equation}
 \KL(Q\|Q^*)=\E_Q\!\left[\ln\frac{\dd Q}{\dd P}-\mathcal S+\ln\E_P[\ee^{\mathcal S}]\right]=\KL(Q\|P)-\E_Q[\mathcal S]+\ln\E_P[\ee^{\mathcal S}].
 \end{equation}
-Rearranging:
-Its variational form is due to Gibbs; on path space it is the Donsker--Varadhan principle~\cite{DonskerVaradhan1983}.
+Rearranging gives the identity below. Its variational form is due to Gibbs; on path space it is the Donsker--Varadhan principle~\cite{DonskerVaradhan1983,DonskerVaradhan1975}.
 \begin{keyresult}{Gibbs variational principle (Donsker--Varadhan) and the Jensen gap}
 \begin{equation}
 \ln\E_P[\ee^{\mathcal S}]=\underbrace{\E_Q[\mathcal S]-\KL(Q\|P)}_{\text{Feynman--Jensen bound}}+\underbrace{\KL(Q\|Q^*)}_{\text{gap}\;\ge0}.
@@ -53,7 +52,7 @@ This is the same inequality as \cref{eq:FJ}, now with its error made explicit: t
 \begin{equation}
 \KL(Q\|P)=d\sum_{n>0}\left[\frac{\omega_n^2}{A_n}-1+\ln\frac{A_n}{\omega_n^2}\right]=\frac d2\sum_{n\neq0}\left[\ln\frac{A_n}{\omega_n^2}-1+\frac{\omega_n^2}{A_n}\right],
 \end{equation}
-which is exactly the first sum in the master inequality \cref{eq:master}. The ``price of the trial binding'' is the relative entropy of the trial process with respect to Brownian motion, and the attraction is $-\E_Q[\mathcal S]$. On the lattice, \cref{eq:KLjump} is the same statement for jump processes.
+which is $\beta$ times the first sum in the master inequality \cref{eq:master}. The ``price of the trial binding'' is the relative entropy of the trial process with respect to Brownian motion, and the attraction is $-\E_Q[\mathcal S]$. On the lattice, \cref{eq:KLjump} is the same statement for jump processes.
 
 \subsection{Diffusions, Girsanov and optimal control}
 
@@ -69,17 +68,17 @@ This is the diffusion counterpart of \cref{eq:KLjump}: the cost of a trial is th
 \end{equation}
 a stochastic optimal-control problem: choose the drift that steers the electron back towards its past positions as cheaply as possible. The infimum is attained by the drift that generates $Q^*$ (a Doob transform). Feynman's trial is a restricted choice: in the enlarged space of electron and fictitious particle it is a linear drift (an Ornstein--Uhlenbeck process), and its electron marginal is a non-Markovian Gaussian process. Any richer drift (nonlinear, history-dependent, parametrised by a neural network) gives a valid bound, but the expectations then have to be estimated by sampling.
 
-\paragraph{Diffusion in imaginary time.} The trial mean-square displacement $G(\tau)$ grows as $\tau$ at short times (bare diffusion constant $1/m_0$) and as $\tau/M$ at long times. The effective mass is the inverse of the long-time imaginary-time diffusion constant, a statement that holds for $Q^*$ as well. In real time the same object, continued, gives the conductivity (\cref{sec:FDT}).
+\paragraph{Diffusion in imaginary time.} The trial mean-square displacement $G(\tau)$ grows as $\tau/m_0$ at short times (bare mass) and as $\tau/M$ at long times. The effective mass is the inverse of the long-time imaginary-time diffusion constant, a statement that holds for $Q^*$ as well. In real time the same object, continued, gives the conductivity (\cref{sec:FDT}).
 
 \subsection{Connections to machine learning}
 
-The variational method was an early instance of what machine learning now calls variational inference, and the correspondence is close enough to be useful in both directions.
+The variational method was an early instance of what machine learning now calls variational inference~\cite{Blei2017}, and the correspondence is close enough to be useful in both directions.
 \begin{itemize}
 \item \textbf{Evidence lower bound.} $\ln Z\ge\E_Q[\mathcal S]-\KL(Q\|P)$ is the evidence lower bound (ELBO) with $Q^*$ as the posterior; its gap is $\KL(Q\|Q^*)$. Feynman's trial models are variational families.
 \item \textbf{Mode seeking.} The bound uses the reverse relative entropy $\KL(Q\|Q^*)$, which penalises trial mass where $Q^*$ is small and so locks onto one mode of a multimodal target. This is the probabilistic reason for the first-order jumps of the variational solution (\cref{fig:landscape}): when $Q^*$ has large- and small-polaron components, a unimodal Gaussian trial picks one.
 \item \textbf{Gaussian processes.} A stationary Gaussian trial is a Gaussian process whose kernel is set by $\Sigma(\tau)$, or equivalently by the spectral density $\rho(\nu)$ (\cref{sec:spectral}). $N$ fictitious particles are a sum of $N$ Lorentzian spectral components, the analogue of spectral-mixture kernels, and the optimal Gaussian is full-covariance Gaussian variational inference for a stationary process.
 \item \textbf{Latent variables.} The fictitious particles in the continuum and the hidden memory states on the lattice are latent variables. The augmentation argument of \cref{sec:lattice} is the hierarchical-VI bound: marginalising latent variables never makes the bound worse.
-\item \textbf{Path-space VI and diffusion samplers.} The Bou\'e--Dupuis formula is the objective used to train neural stochastic differential equations, Schr\"odinger-bridge samplers and diffusion-model-based samplers. It suggests trial measures with learned, history-dependent drifts, with the Feynman solution as initialisation.
+\item \textbf{Path-space VI and diffusion samplers.} The Bou\'e--Dupuis formula is the objective used to train neural stochastic differential equations, Schr\"odinger-bridge samplers and diffusion-model-based samplers~\cite{ZhangChen2022}. It suggests trial measures with learned, history-dependent drifts, with the Feynman solution as initialisation.
 \item \textbf{Importance sampling.} $Z=Z_0\E_Q[\ee^{-\Delta S}]$ is an unbiased estimator with $Q$ as proposal; its variance grows roughly as $\ee^{\KL(Q^*\|Q)}$, so a good variational trial is also a good proposal for path-integral Monte Carlo. Training a trial on many couplings and temperatures at once gives an amortised surrogate for high-throughput use.
 \end{itemize}
 
@@ -91,7 +90,7 @@ Within the identity above there are two ways to reduce the gap $\KL(Q\|Q^*)$: en
 
 Write $\Delta S=S_0-S$, so $Z=Z_0\avg{\ee^{\Delta S}}_0$. The Jensen bound keeps only $\avg{\Delta S}_0$.
 
-\paragraph{The perturbative cumulant series.} $\ln\avg{\ee^{\Delta S}}_0=\sum_k\kappa_k/k!$, with $\kappa_1=\avg{\Delta S}_0$ and $\kappa_2=\avg{(\Delta S-\avg{\Delta S}_0)^2}_0$. Keeping $\kappa_2$ with Feynman's trial action reproduces fourth-order perturbation theory at weak coupling (Marshall and Mills; Lu and Rosenfelder). But a truncated cumulant series is not a bound: the $\kappa_2$ correction is negative and can overshoot.
+\paragraph{The perturbative cumulant series.} $\ln\avg{\ee^{\Delta S}}_0=\sum_k\kappa_k/k!$, with $\kappa_1=\avg{\Delta S}_0$ and $\kappa_2=\avg{(\Delta S-\avg{\Delta S}_0)^2}_0$. Keeping $\kappa_2$ with Feynman's trial action makes the $\alpha^2$ coefficient of the weak-coupling energy exact (fourth order in the electron--phonon vertex)~\cite{MarshallMills1970}; Lu and Rosenfelder computed the corresponding second-order correction to Feynman's effective mass~\cite{LuRosenfelder1992}. But a truncated cumulant series is not a bound: the $\kappa_2$ correction is negative and can overshoot.
 
 \begin{lemma}
 For every integer $N\ge0$ and every real $x$, $\ee^x\ge T_{2N+1}(x)\equiv\sum_{k=0}^{2N+1}x^k/k!$.

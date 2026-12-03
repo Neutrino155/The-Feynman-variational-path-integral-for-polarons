@@ -52,7 +52,7 @@ Hence $E\approx\frac{3w}4\varepsilon^2-\alpha-\alpha f(w)\varepsilon$. Minimisin
 \begin{equation}
 E=-\alpha-\frac{\alpha^2}{81}+O(\alpha^3)=-\alpha-0.01235\,\alpha^2 .
 \end{equation}
-(The full minimisation at $\alpha=0.1$ gives $-0.1001241$, against $-0.1001235$.) The exact coefficient is $-0.01592$, so the bound is close but not exact at second order.
+(The full minimisation at $\alpha=0.1$ gives $-0.1001241$, against $-0.1001235$.) The exact coefficient is $-0.01592$~\cite{Smondyrev1986}, so the bound is close but not exact at second order.
 
 \paragraph{Strong coupling.} For $\alpha\gg1$ take $w\to1$, $v\gg1$. Then $G(\tau)\approx(1-\ee^{-v\tau})/v\approx1/v$ over the range $\tau\lesssim1$ that dominates the integral, so
 \begin{equation}
@@ -85,7 +85,7 @@ $M$, $\alpha\to0$ & $1+\alpha/6+\dots$ & $1+\alpha/6+0.0236\alpha^2$ & exact fir
 $M$, $\alpha\to\infty$ & $202(\alpha/10)^4$ & $0.0227\alpha^4$ & same power, 11\% low\\
 \bottomrule
 \end{tabular}
-\caption{Limits of the Feynman solution compared with the best available results. At intermediate coupling the variational energy agrees with diagrammatic Monte Carlo to within a few per cent.}
+\caption{Limits of the Feynman solution compared with the best available results~\cite{Miyake1975,Smondyrev1986,LiebThomas1997,Mishchenko2000,LuRosenfelder1992,LiebYamazaki1958}. The Landau--Pekar $\alpha^4$ law for the strong-coupling mass has now been proved~\cite{BrooksSeiringer2024,Brooks2024mass} (for the energy see Refs.~\cite{FrankSeiringer2021,Seiringer2021}), a lower bound on the mass holds at all couplings~\cite{BetzPolzer2023}, and the analytic structure of the weak-coupling mass series is studied in Ref.~\cite{DasSarma2026}. At intermediate coupling the variational energy agrees with diagrammatic Monte Carlo to within a few per cent.}
 \label{tab:limits}
 \end{table}
 
@@ -110,7 +110,7 @@ using \cref{eq:qsum2}. Adding the kinetic contribution $X^2/2\beta^2$ obtained a
 \end{keyresult}
 At $v=w$, $G=\tau$ and the integral is $\Gamma(\tfrac32)=\sqrt\pi/2$, giving $M=1+\alpha/6$. The simpler estimate $M_0=v^2/w^2$ treats the trial pair as the whole polaron; it is close at weak coupling but too small at strong coupling (\cref{fig:T0}c). At finite temperature the mass is taken from the low-frequency impedance (\cref{sec:ReSigma}).
 
-\paragraph{Radius.} Schultz defined the radius as the root-mean-square separation of electron and fictitious particle in the ground state of their relative motion. That motion is a three-dimensional oscillator of reduced mass $\mu_r=m_f/(1+m_f)$ and frequency $v$, whose ground state has $\avg{\Delta r^2}=3/(2\mu_rv)$. Using $\mu_r=(v^2-w^2)/v^2$:
+\paragraph{Radius.} Schultz~\cite{Schultz1959} defined the radius as the root-mean-square separation of electron and fictitious particle in the ground state of their relative motion. That motion is a three-dimensional oscillator of reduced mass $\mu_r=m_f/(1+m_f)$ and frequency $v$, whose ground state has $\avg{\Delta r^2}=3/(2\mu_rv)$. Using $\mu_r=(v^2-w^2)/v^2$:
 \begin{equation}
 R=\sqrt{\frac{3}{2\mu_rv}}\,r_0=\sqrt{\frac{3v}{2(v^2-w^2)}}\;r_0 .
 \end{equation}
@@ -141,7 +141,7 @@ The 2D attraction is $\pi/2$ times the 3D one at the same $G$, while the trial t
 \begin{equation}
 F_{2D}(\alpha)=\tfrac23F_{3D}\!\left(\tfrac{3\pi}4\alpha\right),\qquad v_{2D}(\alpha)=v_{3D}\!\left(\tfrac{3\pi}4\alpha\right),\qquad M_{2D}(\alpha)=M_{3D}\!\left(\tfrac{3\pi}4\alpha\right).
 \end{equation}
-The crossover moves from $\alpha\approx6$ in 3D to $\alpha\approx2.5$ in 2D.
+The crossover moves from $\alpha\approx6$ in 3D to $\alpha\approx2.5$ in 2D. In atomically thin polar materials the coupling is not of the 2D Fr\"ohlich form, because of nonlocal screening; an all-coupling Feynman-type variational treatment of that case is given in Ref.~\cite{Kudlis2025,Shahnazaryan2025}.
 
 \subsection{Finite temperature}\label{sec:thermal}
 
@@ -202,7 +202,7 @@ which is second-order Rayleigh--Schr\"odinger perturbation theory for the parabo
 \label{fig:holstein}
 \end{figure}
 
-\paragraph{The variational landscape and the first-order jump.} The jump can be understood from the landscape of the bound in the $(v,w)$ plane (\cref{fig:landscape}). For the Fr\"ohlich model there is a single smooth minimum at every coupling. For the 3D parabolic-Holstein model, following each branch continuously in $\alpha_H$ shows that a large-polaron minimum (large $w$) and a small-polaron minimum (small $w$, $v$ shifted up) coexist for $3.17\lesssim\alpha_H\lesssim3.23$ at $\gamma=1$, and that their free energies cross at $\alpha_H\approx3.197$. At the crossing the two minima are degenerate to within $6\times10^{-4}\hbar\omega_0$. The optimal parameters therefore jump while the free energy is continuous with a kink, the signature of a first-order transition \emph{of the variational solution}. Exact calculations show a sharp but continuous crossover; the jump reflects the restricted trial family, which cannot interpolate between the two shapes.
+\paragraph{The variational landscape and the first-order jump.} The jump can be understood from the landscape of the bound in the $(v,w)$ plane (\cref{fig:landscape}). For the Fr\"ohlich model there is a single smooth minimum at every coupling. For the 3D parabolic-Holstein model, following each branch continuously in $\alpha_H$ shows that a large-polaron minimum (large $w$) and a small-polaron minimum (small $w$, $v$ shifted up) coexist for $3.17\lesssim\alpha_H\lesssim3.23$ at $\gamma=1$, and that their free energies cross at $\alpha_H\approx3.197$. At the crossing the two minima are degenerate to within $6\times10^{-4}\hbar\omega_0$. The optimal parameters therefore jump while the free energy is continuous with a kink, the signature of a first-order transition \emph{of the variational solution}. Exact calculations show a sharp but continuous crossover, and for the Holstein and Fr\"ohlich models a true phase transition is excluded rigorously~\cite{Lowen1988,GerlachLowen1991}; the jump reflects the restricted trial family, which cannot interpolate between the two shapes.
 
 \begin{figure}[htbp]
 \centering
@@ -217,7 +217,7 @@ For a uniaxial band with masses $m_\perp$ and $m_\parallel$ the Fr\"ohlich model
 
 \subsection{The polaron dispersion from tilted path integrals}\label{sec:dispersion}
 
-\paragraph{Imaginary momentum.} The dispersion $E(\vk)$ is the lowest energy at fixed total momentum. In the path integral a real momentum enters as the oscillating weight $\ee^{i\vk\cdot[\vr(\beta)-\vr(0)]}$, which spoils positivity. At imaginary momentum, $\vk=i\boldsymbol\kappa$, the weight $\ee^{\boldsymbol\kappa\cdot[\vr(\beta)-\vr(0)]}$ is positive, so
+\paragraph{Imaginary momentum.} (For diagrammatic Monte Carlo dispersions of the Fr\"ohlich polaron see Ref.~\cite{Hahn2018}; for rigorous results on the energy--momentum relation see Refs.~\cite{BrooksSeiringer2024,BrooksMitrouskas2023,Polzer2026,Polzer2023}.) The dispersion $E(\vk)$ is the lowest energy at fixed total momentum. In the path integral a real momentum enters as the oscillating weight $\ee^{i\vk\cdot[\vr(\beta)-\vr(0)]}$, which spoils positivity. At imaginary momentum, $\vk=i\boldsymbol\kappa$, the weight $\ee^{\boldsymbol\kappa\cdot[\vr(\beta)-\vr(0)]}$ is positive, so
 \begin{equation}
 E(i\boldsymbol\kappa)=-\lim_{\beta\to\infty}\frac1\beta\ln\E_P\Big[\ee^{\boldsymbol\kappa\cdot[\vr(\beta)-\vr(0)]+\mathcal S}\Big]
 \end{equation}
@@ -227,9 +227,9 @@ obeys the Gibbs variational principle of \cref{sec:prob} for every $\boldsymbol\
 \begin{equation}
 E(i\kappa)\le\min_{v,w,V}\left[\frac3{4v}(v-w)^2+\frac{V^2}2-\kappa V-\frac{\alpha}{\sqrt2}\int_0^\infty\dd u\,\ee^{-u}\,\frac{\erf\big(Vu/\sqrt{2G(u)}\big)}{Vu}\right].
 \end{equation}
-For small $V$ the bracket is $E_0+\frac12MV^2-\kappa V$ with exactly Feynman's mass $M$ of \cref{sec:frohF}, so $E(i\kappa)=E_0-\kappa^2/2M+O(\kappa^4)$. Numerically the curvature reproduces Feynman's mass to four digits at $\alpha=1$--7. Fitting $E(i\kappa)$ as a polynomial in $\kappa^2$ and continuing $\kappa^2\to-K^2$ gives $E(K)$ over the fitted range (\cref{fig:dispersion}a,b). The dispersion is flatter than the parabola at larger $K$, and it must saturate at the one-phonon threshold $E_0+\hbar\omega_0$, beyond which the polaron decays into a slower polaron and a phonon.
+For small $V$ the bracket is $E_0+\frac12MV^2-\kappa V$ with exactly Feynman's mass $M$ of \cref{sec:massradius}, so $E(i\kappa)=E_0-\kappa^2/2M+O(\kappa^4)$. Numerically the curvature reproduces Feynman's mass to four digits at $\alpha=1$--7. Fitting $E(i\kappa)$ as a polynomial in $\kappa^2$ and continuing $\kappa^2\to-K^2$ gives $E(K)$ over the fitted range (\cref{fig:dispersion}a,b). The dispersion is flatter than the parabola at larger $K$, and it must saturate at the one-phonon threshold $E_0+\hbar\omega_0$, beyond which the polaron decays into a slower polaron and a phonon.
 
-\paragraph{Holstein.} On the lattice the tilted bound with walk trials (\cref{sec:lattice}) is rigorous at every $\kappa$, but the curvature it gives is not controlled: energy-optimal walks at strong coupling make excursions and return, and carry almost no dispersion. For real momentum we therefore use the operator form of the same inequality at $T=0$, the Rayleigh--Ritz bound, with a momentum eigenstate whose phonon cloud depends on both phonon and total momentum (the Toyozawa or Lee--Low--Pines form), $|K\rangle\propto\sum_m\ee^{iKm}c^\dagger_m\exp[\sum_qf_q(b^\dagger_q\ee^{-iqm}-\text{h.c.})]|0\rangle$. Its energy is closed form,
+\paragraph{Holstein.} On the lattice the tilted bound with walk trials (\cref{sec:lattice}) is rigorous at every $\kappa$, but the curvature it gives is not controlled: energy-optimal walks at strong coupling make excursions and return, and carry almost no dispersion. For real momentum we therefore use the operator form of the same inequality at $T=0$, the Rayleigh--Ritz bound, with a momentum eigenstate whose phonon cloud depends on both phonon and total momentum (the Toyozawa or Lee--Low--Pines form), $|K\rangle\propto\sum_m\ee^{iKm}c^\dagger_m\exp[-\sum_qf_q(b^\dagger_q\ee^{-iqm}-\text{h.c.})]|0\rangle$. Its energy is closed form,
 \begin{equation}
 E(K)\le\sum_qf_q^2-\frac{2g}{\sqrt N}\sum_qf_q-2J\ee^{-A}\cos(K-B),\qquad A=\sum_qf_q^2(1-\cos q),\quad B=\sum_qf_q^2\sin q,
 \end{equation}
