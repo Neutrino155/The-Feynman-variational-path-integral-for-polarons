@@ -6,23 +6,98 @@ Organic molecular crystals have, besides the local (Holstein) coupling to intram
 \begin{multline}
 H=-\sum_\ell(J-g_Pu_\ell)(c^\dagger_{\ell+1}c_\ell+\text{h.c.})+\omega_H\sum_mb^\dagger_mb_m+\omega_P\sum_\ell a^\dagger_\ell a_\ell +g_H\sum_mn_m(b_m+b^\dagger_m),
 \end{multline}
-with $u_\ell=a_\ell+a^\dagger_\ell$ the displacement of the Einstein mode on bond $\ell$, joining sites $\ell$ and $\ell+1$. We use $\hbar=\omega_0=J=1$ in one dimension. Site and bond modes are independent. They share the frequency $\omega_0$ in the first results below; unequal frequencies are treated in \cref{sec:multibond}.
+with $u_\ell=a_\ell+a^\dagger_\ell$ the displacement of the Einstein mode on bond $\ell$, joining sites $\ell$ and $\ell+1$. We use $\hbar=\omega_0=J=1$ in one dimension. Site and bond modes are independent. They share the frequency $\omega_0$ in the first results below; unequal frequencies are treated in \cref{sec:multibond}. \Cref{fig:peierlsmodel} shows the two couplings: the carrier lowers the energy of the molecule it occupies (Holstein, $g_H$), and the intermolecular displacement $u_\ell$ of each bond changes the transfer integral across it (Peierls, $g_P$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% (a) chain with site and bond modes
+\begin{scope}
+\foreach \i/\dx in {0/0,1/0.18,2/-0.18,3/0.0,4/0.25,5/0} {
+  \coordinate (m\i) at (2.3*\i+\dx,0);}
+\foreach \i in {0,...,5} {
+  \fill[slate!35] ($(m\i)+(-0.3,-1.55)$) rectangle ($(m\i)+(0.3,-1.42)$);
+  \draw[spring] ($(m\i)+(0,-1.42)$) -- ($(m\i)+(0,\ifnum\i=2 -0.62\else -0.42\fi)$);}
+\foreach \i in {0,1,3,4,5} \node[ion=navy!55,minimum size=7.5mm] (M\i) at (m\i) {};
+\node[ion=navy!55,minimum size=7.5mm] (M2) at ($(m2)+(0,-0.2)$) {};
+\node[electron,minimum size=3.4mm] at ($(m2)+(0,-0.2)$) {};
+\foreach \a/\b/\c in {0/1/0,1/2/1,2/3/2,3/4/3,4/5/4} {
+  \draw[decorate,decoration={coil,aspect=0.45,segment length=4pt,amplitude=2.5pt},thick,amber] (M\a.east) -- (M\b.west);}
+\node[amber!80!black,font=\footnotesize,align=center] at ($(m1)!0.5!(m2)+(0,-0.85)$) {compressed\\$J_\ell>J$};
+\node[amber!80!black,font=\footnotesize,align=center] at ($(m3)!0.5!(m4)+(0,-0.85)$) {stretched\\$J_\ell<J$};
+\draw[->,very thick,brick] ($(m2)+(-0.25,0.42)$) to[bend right=45] node[above,font=\footnotesize]{$J-g_Pu_{\ell}$} ($(m1)+(0.25,0.42)$);
+\draw[->,very thick,brick,densely dashed] ($(m2)+(0.25,0.42)$) to[bend left=45] ($(m3)+(-0.25,0.42)$);
+\node[navy,font=\footnotesize,align=center] at ($(m2)+(0.0,-2.0)$) {site mode $\omega_H$, shift $\propto g_H$};
+\node[font=\footnotesize,text=slate] at ($(m5)+(0,-2.0)$) {molecule $m$};
+\node[font=\bfseries\small,anchor=west] at (-0.6,1.35) {(a)};
+\end{scope}
+% (b) transfer integral against bond displacement
+\begin{scope}[xshift=0.4cm,yshift=-5.3cm]
+\node[font=\bfseries\small,anchor=west] at (-1.0,2.3) {(b)};
+\draw[->,thick] (-0.3,0) -- (4.6,0) node[right] {$u_\ell$};
+\draw[->,thick] (2.1,-0.3) -- (2.1,2.3) node[above] {$J_\ell$};
+\draw[very thick,brick] (0,1.85) -- (4.2,0.45);
+\draw[densely dotted] (2.1,1.15) -- (-0.2,1.15) node[left,font=\footnotesize] {$J$};
+\node[brick,font=\footnotesize] at (3.5,1.25) {slope $-g_P$};
+\fill[amber!50] (2.1,1.15) ellipse (0.9 and 0.12);
+\node[amber!80!black,font=\footnotesize,align=center] at (2.1,-0.65) {thermal spread $\langle u_\ell^2\rangle=2n_P+1$};
+\end{scope}
+% (c) energy landscape in (u_H, u_P)
+\begin{scope}[xshift=8.3cm,yshift=-5.3cm]
+\node[font=\bfseries\small,anchor=west] at (-0.8,2.3) {(c)};
+\node[font=\footnotesize,align=left,anchor=north west,text width=7.2cm] at (-0.6,2.0) {
+\textbf{Holstein:} the carrier on molecule $m$ shifts $x_m$ by $\propto g_H/\omega_H$; hopping must drag this distortion (band narrowing, small polaron).\\[3pt]
+\textbf{Peierls:} the bond displacement $u_\ell$ modulates $J_\ell$. Soft bond modes ($\omega_P\ll J$) act as slowly fluctuating, \emph{dynamic} disorder in the hopping; a hop can also emit or absorb a bond phonon (phonon-assisted hop, weight $g_P$).};
+\end{scope}
+\end{tikzpicture}
+\caption{The Holstein--Peierls model. (a) A chain of molecules, each with an intramolecular (site) mode that the carrier displaces, joined by intermolecular (bond) springs. Compressed bonds conduct better, stretched bonds worse. (b) The transfer integral is linear in the bond displacement; thermal fluctuations of $u_\ell$ spread it. (c) What each coupling does.}
+\label{fig:peierlsmodel}
+\end{figure}
+
 
 \subsection{Worldline representation}
 After Trotter decomposition the electron hops at rate $J$ as before, but each hop across bond $\ell$ at time $\tau_k$ carries the amplitude $(J-g_Pu_\ell(\tau_k))/J$. The bond modes are Gaussian and appear only through these hop factors, so by Wick's theorem
 \begin{equation}
 \Big\langle\prod_k(J-g_Pu_{\ell_k}(\tau_k))\Big\rangle=\sum_{\mathcal P}J^{N-2|\mathcal P|}\!\!\prod_{(k,l)\in\mathcal P}\!\!g_P^2D_\beta(\tau_k-\tau_l),
 \end{equation}
-where the sum runs over all partial pairings $\mathcal P$ of hops on the same bond, and $D_\beta(\tau)=(n_B+1)\ee^{-|\tau|}+n_Be^{|\tau|}$ for $|\tau|\le\beta/2$ (made periodic). Each pair is a bond phonon emitted on one hop and absorbed on another. Every term is positive, so the Holstein--Peierls partition function is an expectation over a positive measure on worldlines decorated with pairings:
+where the sum runs over all partial pairings $\mathcal P$ of hops on the same bond, and $D_\beta(\tau)=(n_B+1)\ee^{-|\tau|}+n_B\ee^{|\tau|}$ for $|\tau|\le\beta/2$ (made periodic). Each pair is a bond phonon emitted on one hop and absorbed on another. Every term is positive, so the Holstein--Peierls partition function is an expectation over a positive measure on worldlines decorated with pairings:
 \begin{equation}
-\frac{Z}{NZ_{\text ph}}=\ee^{2J\beta}\E_P\Big[\ee^{\mathcal S_H[X]}\sum_{\mathcal P}\prod_{\mathcal P}\frac{g_P^2}{J^2}D_\beta\Big].
+\frac{Z}{NZ_{\text{ph}}}=\ee^{2J\beta}\E_P\Big[\ee^{\mathcal S_H[X]}\sum_{\mathcal P}\prod_{\mathcal P}\frac{g_P^2}{J^2}D_\beta\Big].
 \end{equation}
-This is exact and is the starting point for both path sampling and variational bounds. It reduces to the Holstein worldline at $g_P=0$.
+This is exact and is the starting point for both path sampling and variational bounds. It reduces to the Holstein worldline at $g_P=0$. \Cref{fig:peierlsworldline} shows a typical configuration.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=0.85cm]
+\draw[->,thick] (0,-0.5) -- (11.0,-0.5) node[below] {$\tau$};
+\draw[->,thick] (0,-0.5) -- (0,4.7) node[left] {site};
+\foreach \y in {0,...,4} {\draw[slate!35] (0,\y) -- (10.6,\y); \node[left,font=\footnotesize] at (0,\y) {\y};}
+\foreach \y in {0,...,3} {\fill[amber!8] (0.02,\y+0.12) rectangle (10.58,\y+0.88);
+  \node[amber!70!black,font=\scriptsize,anchor=east] at (10.95,\y+0.5) {bond $\ell=\y$};}
+% path: (t, site)
+\draw[very thick,navy] (0,2) -- (1.2,2) (1.2,3) -- (2.6,3) (2.6,2) -- (4.0,2) (4.0,1) -- (5.6,1) (5.6,2) -- (7.0,2) (7.0,3) -- (8.6,3) (8.6,2) -- (10.4,2);
+% hops: time, from, to, kind (b=bare,a=assisted)
+\foreach \t/\a/\b/\k in {1.2/2/3/a,2.6/3/2/b,4.0/2/1/a,5.6/1/2/a,7.0/2/3/b,8.6/3/2/a} {
+  \ifx\k a\draw[brick,very thick] (\t,\a) -- (\t,\b); \fill[brick] (\t,{(\a+\b)/2}) circle (2.6pt);
+  \else\draw[navy,densely dotted,thick] (\t,\a) -- (\t,\b); \fill[navy] (\t,{(\a+\b)/2}) circle (1.8pt);\fi}
+% bond-phonon pairings on same bond (bond 2: hops at 1.2 and 8.6; bond 1: 4.0 and 5.6)
+\draw[phonon,brick] (1.2,2.5) .. controls (3.5,4.4) and (6.3,4.4) .. (8.6,2.5);
+\draw[phonon,brick] (4.0,1.5) .. controls (4.5,0.35) and (5.1,0.35) .. (5.6,1.5);
+% Holstein lines on the same site
+\draw[phonon,opacity=0.5] (2.8,2) to[bend left=55] (3.8,2);
+\draw[phonon,opacity=0.5] (5.8,2) to[bend left=55] (6.8,2);
+\node[font=\footnotesize,align=left,anchor=north west] at (0,-0.9) {
+\textcolor{navy}{$\bullet$ bare hop, weight $J$}\qquad\textcolor{amber!80!black}{faint wavy: Holstein lines $g_H^2D_\beta$ on the same site}\\
+\textcolor{brick}{$\bullet$ assisted hop, weight $g_P$; pairs joined by a bond phonon $g_P^2D_\beta(\tau_k-\tau_l)$ on the same bond}};
+\end{tikzpicture}
+\caption{A worldline of the Holstein--Peierls model in imaginary time. Every hop is bare (weight $J$) or assisted (weight $g_P$); assisted hops are paired by bond phonons, which must connect hops across the same bond. All weights are positive, which gives the sign-free representation and the variational bound below.}
+\label{fig:peierlsworldline}
+\end{figure}
 
 \subsection{Variational bound}
 \paragraph{Assisted hops as separate events.} Expanding the product, each hop is either \emph{bare} (weight $J$) or \emph{assisted} (weight $g_P$, to be paired). Assisted hops have no survival factor in the reference measure. The Gibbs principle on this augmented space gives, for any trial jump process $Q$ that generates both kinds of event,
 \begin{equation}
--\beta F\ge2J\beta+\E_Q[\mathcal S_H]+\E_Q\Big[\sum_{\text pairs}\ln D_\beta\Big]-\KL(Q\|P),
+-\beta F\ge2J\beta+\E_Q[\mathcal S_H]+\E_Q\Big[\sum_{\text{pairs}}\ln D_\beta\Big]-\KL(Q\|P),
 \end{equation}
 where the relative entropy with respect to the augmented reference $P$ charges $\lambda\ln(\lambda/J)-\lambda+J$ per unit time for each bare channel and $\lambda\ln(\lambda/g_P)-\lambda$ for each assisted channel. Restricting the trial to configurations with at most one excited bond, where an assisted pair is opened and later closed on the same bond, only drops positive terms, so the bound stays rigorous.
 
@@ -32,7 +107,33 @@ where the relative entropy with respect to the augmented reference $P$ charges $
 \end{equation}
 The pair weight therefore becomes linear in the excursion duration $\Delta$: an assisted channel with reference intensity $g_P\sqrt{2n_B+1}$, and a cost $\omega_0/(2n_B+1)$ per unit time while the bond phonon exists. Thermal phonons enhance assisted hopping, as in Holstein's phonon-assisted rates. At $T=0$ the cost is simply $\omega_0$ per unit time with the bond excited.
 
-\paragraph{Trial process.} We extend the memory walk (relaxed state; ``came by $\pm1$'' states with return, continue and forget rates) by excursion states $E_r$, which record the electron's position $r$ relative to the excited bond (sites 0 and 1, truncated at $|r|\le3$). From the relaxed state, assisted hops at rate $\lambda_a$ open an excursion. Inside it the electron hops barely, at rates $k_{\text in}$ towards the bond and $k_{\text out}$ away from it (a drift that keeps it near the bond), and closes the excursion by an assisted crossing of the bond at rate $\lambda_c$. The $9\times9$ generator $\mathsf M(q)$ gives every term in closed form, through the stationary resolvent at $T=0$ and the loop expressions of the Holstein theory at finite $T$. Two features proved essential. A frozen electron during the excursion recovers only half of the second-order Peierls energy, because its energy denominator is $\omega_0+2J$ instead of $\omega_0+\epsilon_q$. A uniform hop rate during the excursion lets the electron wander away from the bond; the drift fixes this.
+\paragraph{Trial process.} We extend the memory walk (relaxed state; ``came by $\pm1$'' states with return, continue and forget rates) by excursion states $E_r$, which record the electron's position $r$ relative to the excited bond (sites 0 and 1, truncated at $|r|\le3$). From the relaxed state, assisted hops at rate $\lambda_a$ open an excursion. Inside it the electron hops barely, at rates $k_{\text{in}}$ towards the bond and $k_{\text{out}}$ away from it (a drift that keeps it near the bond), and closes the excursion by an assisted crossing of the bond at rate $\lambda_c$. The $9\times9$ generator $\mathsf M(q)$ gives every term in closed form, through the stationary resolvent at $T=0$ and the loop expressions of the Holstein theory at finite $T$. Two features proved essential. A frozen electron during the excursion recovers only half of the second-order Peierls energy, because its energy denominator is $\omega_0+2J$ instead of $\omega_0+\epsilon_q$. A uniform hop rate during the excursion lets the electron wander away from the bond; the drift fixes this. The states and rates are drawn in \cref{fig:excursion}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1cm,st/.style={circle,draw=#1,very thick,fill=#1!10,minimum size=0.82cm,font=\footnotesize,inner sep=0pt}]
+% lattice with excited bond
+\foreach \r in {-3,...,4} \node[ion=navy!45,minimum size=5mm] (L\r) at (\r,3.2) {};
+\foreach \a/\b in {-3/-2,-2/-1,-1/0,1/2,2/3,3/4} \draw[thick,slate] (L\a) -- (L\b);
+\draw[decorate,decoration={coil,aspect=0.45,segment length=3pt,amplitude=3pt},very thick,brick] (L0) -- (L1);
+\node[brick,font=\footnotesize] at (0.5,3.75) {excited bond ($n$ phonons)};
+\node[electron,minimum size=3mm] at (-2,3.2) {};
+\draw[->,thick,navy] (-2,2.85) -- (-2,2.35);
+\node[navy,font=\footnotesize] at (-2,2.1) {electron at $r=-2$};
+% hidden-state chain
+\node[st=slate] (R) at (-4.7,0) {relaxed};
+\foreach \r in {-3,...,4} \node[st=brick] (E\r) at (\r,0) {$E_{\r}$};
+\foreach \a/\b in {-3/-2,-2/-1,-1/0,1/2,2/3,3/4} {
+  \draw[->,thick,navy] (E\a) to[bend left=18] (E\b); \draw[->,thick,navy] (E\b) to[bend left=18] (E\a);}
+\node[navy,font=\footnotesize,align=center] at (2.6,1.05) {bare hops inside the excursion:\\$k_{\text{in}}$ towards the bond, $k_{\text{out}}$ away};
+\draw[->,very thick,brick] (R) to[bend left=35] node[above,font=\footnotesize]{assisted hop, $\lambda_a$: open} (E0);
+\draw[->,very thick,brick,dashed] (E1) to[bend left=40] node[below,font=\footnotesize]{assisted crossing of the bond, $\lambda_c$: close} (R);
+\node[font=\footnotesize,text=slate,align=left,anchor=north west] at (-4.9,-2.0) {cost while the bond is excited: $n\,\omega_P$ per unit time ($T=0$) or $n\,\omega_P/(2n_P+1)$ (Jensen, finite $T$);\\
+multi-bond trial (\cref{sec:multibond}): second excited bond $E_2(r,s)$, up to four phonons per bond, distance-resolved $k$'s};
+\end{tikzpicture}
+\caption{The excursion trial for the Peierls bound. From the relaxed memory-walk states an assisted hop excites the bond it crosses and opens an excursion; inside it the electron hops barely, with a drift that keeps it near the excited bond ($|r|\le3$), and an assisted crossing of the same bond reabsorbs the phonon. Every rate enters the bound through one tilted generator.}
+\label{fig:excursion}
+\end{figure}
 
 \subsection{Conductivity}
 The current is $j=j_J+j_P$ with $j_P=-ig_P\sum_\ell u_\ell(T_\ell-T_\ell^\dagger)$ ($T_\ell=c^\dagger_{\ell+1}c_\ell$), and the two parts do not cross-correlate because $j_P$ is odd in $u_\ell$. In the frame dressed by the Holstein Gibbs--Bogoliubov transformation, the Peierls coupling adds two pieces to the closure.
@@ -47,7 +148,7 @@ with $V(q)=64\langle\cos^4(k+q/2)\rangle_k\sin^2(q/2)$ and $\tilde g_P^2=g_P^2\e
 \begin{equation}
 S_P(t)=2g_P^2D_P(t)\,\ee^{-\Phi_f(t)}\,\ee^{-W}I_0(W),
 \end{equation}
-with the full Holstein bond factor $\ee^{-\Phi_f}$, because the bond phonon makes the hop dynamic. This is the dynamic-disorder (phonon-assisted) transport channel familiar from organic semiconductors. The total conductivity is $\sigma=\sigma_{\text coh}+\sigma_{\text hop}+\sigma_P$, iterated to self-consistency with $W(it)$ and $\langle v^2\rangle$ from the total $\Rea\sigma$.
+with the full Holstein bond factor $\ee^{-\Phi_f}$, because the bond phonon makes the hop dynamic. This is the dynamic-disorder (phonon-assisted) transport channel familiar from organic semiconductors. The total conductivity is $\sigma=\sigma_{\text{coh}}+\sigma_{\text{hop}}+\sigma_P$, iterated to self-consistency with $W(it)$ and $\langle v^2\rangle$ from the total $\Rea\sigma$.
 
 \paragraph{Weak-coupling check.} At $\alpha_H=0$ and small $g_P$, the closure is compared with the exact second-order (golden-rule) memory function using the full $k$-dependent vertex and energy conservation (\cref{tab:grP}). The agreement at $g_P=0.1$ is within 11\%, and both scale as $g_P^{-2}$. Larger deviations at $g_P=0.2$ reflect self-consistent broadening, which is an effect beyond lowest order.
 
@@ -159,6 +260,34 @@ Their frozen-phonon couplings give $E_H=106.8$~meV at $\hbar\omega_H=149.9$~meV,
 H_{\mathbf k}=\begin{pmatrix}\epsilon_b(\mathbf k)&-4J_{AC}c_bc_c\\-4J_{AC}c_bc_c&\epsilon_b(\mathbf k)\end{pmatrix},
 \end{equation}
 with $\epsilon_b=-2J_b\cos k_bb-2J_{b2}\cos2k_bb$ and $c_\alpha=\cos(k_\alpha\ell_\alpha/2)$. Interlayer coupling doubles it again to the four bands of Ref.~\cite{Ordejon2017}. Because all four diagonal transfer integrals are equal, the two bands are exactly the single band of the centred lattice folded into the smaller zone. We verified this numerically: the spectra coincide and so do the thermal velocity moments, $\langle v_b^2\rangle b^2/\langle v_c^2\rangle c^2=2.09$ in both descriptions. With independent bond modes the electronic part of the herringbone problem is therefore solved exactly on the centred lattice, and we use that.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\foreach \i in {0,...,3} \foreach \j in {0,1,2} {
+  \node[draw=navy,thick,fill=navy!18,ellipse,minimum width=1.25cm,minimum height=0.36cm,rotate=55] (A\i\j) at (1.8*\i,2.6*\j) {};
+  \node[draw=leaf!70!black,thick,fill=leaf!18,ellipse,minimum width=1.25cm,minimum height=0.36cm,rotate=-55] (C\i\j) at (1.8*\i+0.9,2.6*\j+1.3) {};}
+\foreach \i in {0,1,2} \foreach \j in {0,1,2} {\draw[very thick,brick] (A\i\j) -- (A\the\numexpr\i+1\relax\j);}
+\foreach \i in {0,1,2} \foreach \j in {0,1} {\draw[thick,amber] (A\i\j) -- (C\i\j); \draw[thick,amber] (C\i\j) -- (A\the\numexpr\i+1\relax\j);
+  \draw[thick,amber] (C\i\j) -- (A\i\the\numexpr\j+1\relax); \draw[thick,amber] (C\i\j) -- (A\the\numexpr\i+1\relax\the\numexpr\j+1\relax);}
+\node[brick,font=\footnotesize,fill=white,inner sep=1pt] at (3.6,-0.85) {$J_b=134$ meV, $g_b=12.1$ meV};
+\node[amber!80!black,font=\footnotesize,fill=white,inner sep=1pt] at (2.7,6.55) {$J_{AC}=28.9$ meV, $g_{AC}=2.6$ meV (diagonal)};
+\draw[->,thick] (-1.0,-0.9) -- (0.3,-0.9) node[right,font=\footnotesize] {$b$ (7.19 \AA)};
+\draw[->,thick] (-1.0,-0.9) -- (-1.0,0.4) node[above,font=\footnotesize] {$c$ (14.43 \AA)};
+\node[navy,font=\footnotesize] at (-0.9,2.6) {A}; \node[leaf!60!black,font=\footnotesize] at (0.25,3.6) {C};
+\end{scope}
+\begin{scope}[xshift=7.5cm,yshift=0.6cm]
+\node[font=\footnotesize,align=left,anchor=north west,text width=6.1cm] at (0,4.9) {
+\textbf{Herringbone $(b,c)$ plane.} Molecules A and C are related by a glide; strongest transfer along the $\pi$-stacked $b$ axis, weaker diagonal A--C transfer.\\[4pt]
+\textbf{Interlayer} ($a$ axis, 26.86~\AA): $J_{AB}=4.1$ meV, $g_{AB}=0.4$ meV.\\[4pt]
+\textbf{Couplings} (Ordej\'on \emph{et al.}): Holstein $E_H=106.8$ meV at $\hbar\omega_H=149.9$ meV (frozen at 300~K); Peierls $E_P=21.9$ meV at $\hbar\omega_P=14.6$ meV (classical at 300~K), shared between bonds in proportion to $J_\delta$.\\[4pt]
+Equal diagonal $J_{AC}$ make the two-molecule cell equivalent to a centred lattice with one molecule per cell.};
+\end{scope}
+\end{tikzpicture}
+\caption{Rubrene's herringbone plane with the first-principles transfer integrals and Peierls couplings used here~\cite{Ordejon2017}. Red: $\pi$-stacking bonds along $b$; orange: diagonal A--C bonds. Each bond carries its own intermolecular mode, which modulates its transfer integral.}
+\label{fig:rubrenelattice}
+\end{figure}
 
 \paragraph{Checks.} For the 1D reduction, the closure agrees with the golden rule to 1.4\% and is converged in the time window to 1\%. Exact diagonalisation gives a ground state 59.5~meV below the band bottom, within 4.5~meV of the variational bound. The free energy at 300~K is $-286.5$~meV. The 2D calculations use $64^2$ momenta and the 3D ones $16^3$.
 

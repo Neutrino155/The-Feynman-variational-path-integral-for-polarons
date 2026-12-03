@@ -41,5 +41,5 @@ if __name__=='__main__':
     ts,rs,N=run(0.0,g2,T,gam,10,np.array([[0.5,0.5],[0.5,0.5]],complex),6.0,0.01)
     v=np.linspace(0,6,6001); ReC=g2*(2*n+1)*np.cos(v)*np.exp(-gam*v)
     for tt in [1,2,4,6]:
-        i=int(tt/0.01); vv=v[v<=tt]; ex=np.exp(-2*np.trapezoid((tt-vv)*ReC[:len(vv)],vv))
+        i=int(tt/0.01); vv=v[v<=tt]; ex=np.exp(-2*getattr(np, "trapezoid", np.trapz)((tt-vv)*ReC[:len(vv)],vv))
         print('t',tt,'HEOM |rho12|/0.5',abs(rs[i,0,1])/0.5,' exact',ex,'ADOs',N)

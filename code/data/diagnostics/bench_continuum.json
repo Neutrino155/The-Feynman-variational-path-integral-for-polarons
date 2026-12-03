@@ -1,0 +1,72 @@
+{
+ "lowestT_vs_T0_corrected_max_abs": 0.012995933439861496,
+ "lowest_T": 0.04,
+ "lowT_mobility_over_asymptote_beta_gt_8R": {
+  "n": 195,
+  "min": 0.930893747882704,
+  "max": 1.1285520039400796
+ },
+ "all_mobilities_positive": true,
+ "all_v_gt_w": true,
+ "weak_c2": -0.012345547516283488,
+ "weak_c2_exact": -0.012345679012345678,
+ "strong_const": -2.8293934252945956,
+ "strong_const_exact": -2.8294415416798357,
+ "contour_vs_direct": [
+  {
+   "alpha": 1.0,
+   "beta": 1.0,
+   "mu_series": 0.7042674500705435,
+   "mu_contour_quadrature": 0.7042674532898556,
+   "mu_direct": 0.7044210660515325,
+   "rel_diff": 0.00021807408720764254,
+   "gamma_rel_diff_low_freq": 0.00021824407119308553,
+   "fsum": 1.5528351036968377,
+   "fsum_target": 1.5707963267948966
+  },
+  {
+   "alpha": 1.0,
+   "beta": 3.0,
+   "mu_series": 3.1875847393601626,
+   "mu_contour_quadrature": 3.1875850143752915,
+   "mu_direct": 3.1895335363036583,
+   "rel_diff": 0.0006109974770022175,
+   "gamma_rel_diff_low_freq": 0.0006136414183961492,
+   "fsum": 1.5052983451822257,
+   "fsum_target": 1.5707963267948966
+  },
+  {
+   "alpha": 3.0,
+   "beta": 1.0,
+   "mu_series": 0.15683356833623494,
+   "mu_contour_quadrature": 0.1568335693186212,
+   "mu_direct": 0.15687369867211015,
+   "rel_diff": 0.0002558130280276849,
+   "gamma_rel_diff_low_freq": 0.0002560522708425772,
+   "fsum": 1.555727025045476,
+   "fsum_target": 1.5707963267948966
+  },
+  {
+   "alpha": 3.0,
+   "beta": 2.0,
+   "mu_series": 0.30541451753897597,
+   "mu_contour_quadrature": 0.305414530383833,
+   "mu_direct": 0.30570346154955746,
+   "rel_diff": 0.0009451774249362721,
+   "gamma_rel_diff_low_freq": 0.0009467096734907532,
+   "fsum": 1.5575908060267096,
+   "fsum_target": 1.5707963267948966
+  },
+  {
+   "alpha": 5.0,
+   "beta": 1.0,
+   "mu_series": 0.05716134657728569,
+   "mu_contour_quadrature": 0.05716134711920073,
+   "mu_direct": 0.05718069961125217,
+   "rel_diff": 0.0003384539555837396,
+   "gamma_rel_diff_low_freq": 0.0003388271264781473,
+   "fsum": 1.5490609811077471,
+   "fsum_target": 1.5707963267948966
+  }
+ ]
+}

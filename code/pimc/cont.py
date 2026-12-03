@@ -40,4 +40,4 @@ if __name__=='__main__':
     for rel in [1e-3,3e-3]:
         err=rel*W+1e-4; Wn=W+err*rng.standard_normal(len(W))
         f=fit(Wn,err,tau,beta,chi0); print('noise',rel,'mu fit',round(f['mu'],4),'true',round(chi0/Gtrue[np.argmin(abs(Om))],4),'chi2/n',round(f['chi2'],2))
-    print('f-sum check',np.trapezoid(rs,Om)/2,'pi/2*chi0',np.pi/2*chi0)
+    print('f-sum check',getattr(np, "trapezoid", np.trapz)(rs,Om)/2,'pi/2*chi0',np.pi/2*chi0)

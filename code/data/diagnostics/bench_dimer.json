@@ -1,0 +1,37 @@
+{
+ "1.0": {
+  "min_gap": 0.002145374685345036,
+  "max_gap": 1.496365103753078,
+  "g_at_max": 1.35,
+  "max_cutoff_change": 1.2683797079304782e-07,
+  "bound_holds": true
+ },
+ "2.0": {
+  "min_gap": 0.001534937867896602,
+  "max_gap": 0.6762841076602182,
+  "g_at_max": 1.0,
+  "max_cutoff_change": 2.0157903124484733e-12,
+  "bound_holds": true
+ },
+ "4.0": {
+  "min_gap": 0.0009522924137352895,
+  "max_gap": 0.3266735889557114,
+  "g_at_max": 0.85,
+  "max_cutoff_change": 1.6653345369377348e-14,
+  "bound_holds": true
+ },
+ "10.0": {
+  "min_gap": 0.0008345080031701979,
+  "max_gap": 0.24478158084628898,
+  "g_at_max": 0.8,
+  "max_cutoff_change": 2.1760371282653068e-14,
+  "bound_holds": true
+ },
+ "25.0": {
+  "min_gap": 0.0008342026222032395,
+  "max_gap": 0.24166839676520985,
+  "g_at_max": 0.8,
+  "max_cutoff_change": 2.4313884239290928e-14,
+  "bound_holds": true
+ }
+}

@@ -36,7 +36,16 @@ measures.
 
 ## Code
 
-`code/README.md` maps every figure to the script that draws it and the script that computes its data.
-Python 3 with numpy, scipy and matplotlib; run each script from its own folder.
+```
+cd code
+python workflow.py list               # every figure/benchmark target
+python workflow.py run benchmarks     # dense sweeps with exact comparisons and diagnostics (all cores)
+python workflow.py run all            # every figure
+python workflow.py check              # stored diagnostics
+```
+
+`code/pvpi/` is the shared library, `code/benchmarks/` the parameter sweeps (summarised in the paper's
+"Numerical benchmarks and diagnostics" appendix), and `code/README.md` maps every figure to the scripts
+that compute and draw it. Python 3 with numpy, scipy and matplotlib.
 A maintained implementation of the continuum Feynman-FHIP method is
 [PolaronMobility.jl](https://github.com/Frost-group/PolaronMobility.jl).

@@ -17,7 +17,7 @@ for k,a in enumerate(alphas):
     for key,c,lab in [('fhip','C0','FHIP/DSG'),('sc','C3','self-consistent')]:
         if key not in S: continue
         r=np.array(S[key]); ax[k].plot(Om,r,color=c,label=lab)
-        ri=np.interp(x,Om,r); L1=np.trapezoid(abs(ri-y),x)/np.trapezoid(y,x)
+        ri=np.interp(x,Om,r); L1=getattr(np, "trapezoid", np.trapz)(abs(ri-y),x)/getattr(np, "trapezoid", np.trapz)(y,x)
         i=np.argmax(r); rows.append((a,key,Om[i],r[i],fwhm(Om,r),L1))
     j=np.argmax(y); rows.append((a,'DiagMC',x[j],y[j],fwhm(x,y),0.0))
     ax[k].set_xlim(0,x.max()); ax[k].set_ylim(0,1.25*max(y.max(),0.13)); ax[k].set_title(f'α={a}'); ax[k].set_xlabel('ω/ω₀')

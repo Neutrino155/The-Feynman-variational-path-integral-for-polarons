@@ -13,5 +13,5 @@ for a,(x0,sx,xoff,sy,ss) in cal2.items():
     P=np.vstack([m2[i] for i in ss]); D[a]=np.c_[xoff+(P[:,0]-x0)/sx,(P[:,1]-227)/sy]
 for a in D:
     d=D[a]; d=d[np.argsort(d[:,0])]; D[a]=d
-    i=np.argmax(d[:,1]); print(a,len(d),'peak',d[i],'area',np.trapezoid(d[:,1],d[:,0]))
+    i=np.argmax(d[:,1]); print(a,len(d),'peak',d[i],'area',getattr(np, "trapezoid", np.trapz)(d[:,1],d[:,0]))
 np.savez('dmc_defilippis2006.npz',**{str(k):v for k,v in D.items()})

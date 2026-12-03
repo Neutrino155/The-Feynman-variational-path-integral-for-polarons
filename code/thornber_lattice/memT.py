@@ -13,7 +13,7 @@ def F_memT(p,alpha,beta,J=1.0):
     g2=2*alpha; l0,lb,lf,kap=np.exp(np.clip(p,-12,6)); nB=1/np.expm1(beta)
     u=np.linspace(0,beta/2,240); pr,pi=pret(l0,lb,lf,kap,u)
     Db=(nB+1)*np.exp(-u)+nB*np.exp(u)
-    bind=g2*np.trapezoid(Db*pr,u)
+    bind=g2*getattr(np, "trapezoid", np.trapz)(Db*pr,u)
     C=2*pi[0]*cost(l0,J)+pi[1:].sum()*(cost(lb,J)+cost(lf,J))
     return -2*J+C-bind
 def solve_memT(alpha,beta):

@@ -32,34 +32,17 @@ trapz = getattr(np, "trapezoid", None) or np.trapz
 hbar, e, me, kB = 1.054571817e-34, 1.602176634e-19, 9.1093837015e-31, 1.380649e-23
 
 
-def G_tau(u, v, w, b):
-    Y = (1 + np.exp(-v * b) - np.exp(-v * u) - np.exp(-v * (b - u))) / (1 - np.exp(-v * b))
-    return (w / v) ** 2 * u * (1 - u / b) + (v * v - w * w) / v ** 3 * Y
-
-
-def free_energy(v, w, b, modes):
-    F0 = 3 / b * (np.log(np.sinh(v * b / 2) / np.sinh(w * b / 2)) - np.log(v / w))
-    S0 = 0.75 * (v * v - w * w) / v * (1 / np.tanh(v * b / 2) - 2 / (v * b))
-    Si = -sum(a * om ** 1.5 / np.sqrt(np.pi) * quad(lambda u: np.cosh(om * (b / 2 - u)) / np.sinh(om * b / 2)
-              / np.sqrt(G_tau(u, v, w, b)), 0, b / 2)[0] for a, om in modes)
-    return F0 - S0 + Si
+sys.path.insert(0, os.path.join(HERE, ".."))
+from pvpi import continuum as C   # noqa: E402  (shared Feynman/FHIP library; series mobility)
 
 
 def solve(b, modes, x0):
-    f = lambda p: free_energy(p[0] + p[1], p[1], b, modes) if min(p) > 0 else 1e9
-    d, w = minimize(f, [x0[0] - x0[1], x0[1]], method="Nelder-Mead",
-                    options=dict(xatol=1e-9, fatol=1e-12)).x
-    return d + w, w
+    v, w, _ = C.solve(b, modes, x0)
+    return v, w
 
 
-def mobility(v, w, b, modes, X=400.0, dx=0.002):
-    R = (v * v - w * w) / (w * w * v)
-    a2 = b * b / 4 + R * b / np.tanh(b * v / 2); bb = R * b / np.sinh(b * v / 2)
-    x = np.arange(0, X, dx)
-    G = (w / v) ** 2 / b * (x * x + a2 - bb * np.cos(v * x))
-    S = sum(2 * a * om ** 1.5 / (3 * np.sqrt(np.pi)) * np.cos(om * x) / np.sinh(b * om / 2)
-            for a, om in modes) * G ** -1.5
-    return 1 / (b / 2 * trapz(S, x))
+def mobility(v, w, b, modes):
+    return C.mobility(v, w, b, modes)
 
 
 def curve(modes, hw_ref, mb, Ts):

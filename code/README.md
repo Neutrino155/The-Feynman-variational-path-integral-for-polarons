@@ -8,6 +8,39 @@ Scripts used to compute the data and draw the figures for
 
 Python 3 with numpy, scipy and matplotlib. Units throughout are hbar = k_B = 1 and omega_0 (or omega_H) = 1 unless a script says otherwise.
 
+## Workflow (start here)
+
+Everything runs through one driver:
+
+```
+python workflow.py list                    # every target, the figures it writes, rough cost
+python workflow.py run benchmarks          # dense sweeps with exact comparisons (uses all cores)
+python workflow.py run bench_lattice       # a single target
+python workflow.py run revision            # figures added in the December 2026 revision
+python workflow.py run legacy              # original figure scripts (plots from saved data)
+python workflow.py run peierls --compute   # also rerun a legacy target's compute scripts first
+python workflow.py check                   # print stored diagnostics
+```
+
+Options: `--jobs N` (default all cores, or `$PVPI_JOBS`), `--force` to ignore cached results.
+
+* `pvpi/` is the shared library: `continuum` (Feynman/Osaka bound in the F_0, <S_0,int>_0, <S_int>_0 form,
+  mass, FHIP mobility by the contour formula and by direct real-time integration), `lattice` (renormalised
+  and memory walks, perturbative limits), `exact` (Holstein-ring and Holstein-dimer exact diagonalisation),
+  `util` (paths, process-parallel map, parameter-keyed result cache, plotting style).
+* `benchmarks/` holds the large sweeps. Each module defines `PARAMS`, `compute()`, `diagnostics()` and
+  `plot()`; results are cached in `data/<target>.json` with the parameters, host, date and run time, and
+  diagnostics (limits, consistency checks, bound violations, exact-diagonalisation convergence) go to
+  `data/diagnostics/<target>.json`. Change `PARAMS` to widen a sweep; the cache invalidates itself.
+* The legacy and revision scripts are unchanged in behaviour and run in their own folders, so their
+  relative paths keep working; `workflow.py` records which compute scripts feed which figure.
+
+| Benchmark | What it sweeps | Exact or independent comparison |
+|---|---|---|
+| `bench_continuum` | Frohlich, alpha = 0.25-12 (48 values) x k_BT = 0.04-8 (36 values): v, w, F_var, mu_DC; T = 0 solution and mass | weak (-1/81) and strong (-3 ln 2 - 3/4) coupling constants fitted from the bound; lowest-T vs T = 0; low-T mobility asymptote; contour mobility vs direct real-time memory function; f-sum rule |
+| `bench_lattice` | 1D tight-binding Holstein, gamma = 0.5, 1, 2 and 16 couplings each | exact diagonalisation on rings with three (N, M) settings; second-order and strong-coupling perturbation theory; bound violations |
+| `bench_dimer` | half-filled Holstein dimer, beta omega_0 = 1, 2, 4, 10, 25 and 40 couplings | exact grand potential (phonon cutoff 60 vs 45) against the deterministic phonon-side bound |
+
 ## Layout
 
 ```

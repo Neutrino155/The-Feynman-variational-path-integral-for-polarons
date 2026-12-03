@@ -1,0 +1,31 @@
+{
+ "per_gamma": {
+  "0.5": {
+   "max_rel_err_T1": 0.2437771486184293,
+   "at_alpha_T1": 1.5,
+   "max_rel_err_mem": 0.10922717260027442,
+   "at_alpha_mem": 1.25,
+   "mean_rel_err_mem": 0.04007841191969054,
+   "max_ed_rel_uncertainty": 0.007156223650615687,
+   "bound_violations_beyond_2_spread": 0
+  },
+  "1.0": {
+   "max_rel_err_T1": 0.1379512255971685,
+   "at_alpha_T1": 2.0,
+   "max_rel_err_mem": 0.0664008068591773,
+   "at_alpha_mem": 1.75,
+   "mean_rel_err_mem": 0.022654208167993167,
+   "max_ed_rel_uncertainty": 0.0005739078797734632,
+   "bound_violations_beyond_2_spread": 0
+  },
+  "2.0": {
+   "max_rel_err_T1": 0.05900555606766636,
+   "at_alpha_T1": 2.25,
+   "max_rel_err_mem": 0.030682814558369784,
+   "at_alpha_mem": 2.25,
+   "mean_rel_err_mem": 0.019791359546607705,
+   "max_ed_rel_uncertainty": 3.7126615159704856e-05,
+   "bound_violations_beyond_2_spread": 0
+  }
+ }
+}

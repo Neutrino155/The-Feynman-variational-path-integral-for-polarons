@@ -8,7 +8,7 @@ def rate(g2,J,beta,gam=0.1,tmax=None):
     t=np.linspace(0,tmax,200001); env=np.exp(-(gam*t)**2/2)
     Q=2*g2*((2*n+1)*(1-np.cos(t)*env)+1j*np.sin(t)*env)
     f=np.exp(-Q)-np.exp(-2*g2*(2*n+1))     # subtract coherent (elastic, band) part
-    return 2*J**2*np.trapezoid(f.real,t)
+    return 2*J**2*getattr(np, "trapezoid", np.trapz)(f.real,t)
 def marcus(g2,J,beta):
     lam=2*g2; T=1/beta
     return J**2*np.sqrt(np.pi/(lam*T))*np.exp(-lam/(4*T))

@@ -38,7 +38,7 @@ def bound(p,alpha,beta,J=1.0,nu=40,ret=False):
         A=expM(M,uu).sum(0)/Nq; B=expM(M,beta-uu).sum(0)/Nq
         r.append(np.real(pi@A@B@np.ones(3))/Z)
     r=np.array(r); Db=(nB+1)*np.exp(-u)+nB*np.exp(u)
-    ES=beta*g2*np.trapezoid(Db*r,u)
+    ES=beta*g2*getattr(np, "trapezoid", np.trapz)(Db*r,u)
     mbF=L0+2*J*beta+ES-lndq          # -beta F (relative), includes e^{beta Gamma} with Gamma=2J
     chi0=sum(n)/beta
     if ret=='full': return -mbF/beta, chi0, ES
