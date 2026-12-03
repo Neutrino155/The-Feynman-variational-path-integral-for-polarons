@@ -143,7 +143,7 @@ which we use throughout. It agrees with quadrature to better than $10^{-7}$ wher
 \begin{equation}
 \mu_{\text{DC}}\approx\frac{3}{4\alpha\beta}\left(\frac wv\right)^3\ee^{R}\,\ee^{\beta}.
 \end{equation}
-The mobility rises exponentially as LO phonons freeze out; at all 195 points of our $(\alpha,T)$ grid with $\beta>8R$ the series result lies within $-7\%$ and $+13\%$ of this asymptote. The Boltzmann equation gives $\mu\approx\ee^\beta/2\alpha$ at weak coupling; the factor $3/2\beta$ between them is an artefact of the factorised (electron $\times$ phonon) ensemble used to evaluate the force correlation, which neglects the initial correlations between electron and phonons. In practice \cref{eq:muFHIP} should not be used for $k_BT\ll\hbar\omega_0$ at weak coupling.
+The mobility rises exponentially as LO phonons freeze out; at all 195 points of our $(\alpha,T)$ grid with $\beta>8R$ the series result lies within $-7\%$ and $+13\%$ of this asymptote. The Boltzmann equation gives $\mu\approx\ee^\beta/2\alpha$ at weak coupling; the factor $3/2\beta$ between them is the artefact of the factorised initial state discussed in \cref{sec:FHIPfact}. In practice \cref{eq:muFHIP} should not be used for $k_BT\ll\hbar\omega_0$ at weak coupling.
 
 \paragraph{High temperature.} When $k_BT\gg\hbar\omega_0$ the cloud is stripped ($v^2/w^2\to1$) and $\mu\propto T^{-1/2}$, the classical result for scattering by a thermal phonon field.
 
@@ -316,5 +316,5 @@ S(t)=2\,\Sigma_{\text{opt}}[G](\tau\to it),
 \end{equation}
 where $\Sigma_{\text{opt}}[G]$ is the right-hand side of \cref{eq:Sopt} evaluated with whatever $G$ is used.
 \end{keyresult}
-For the optimal Gaussian the same kernel therefore drives the trial dynamics and the response. This is the variational counterpart of Thornber's self-consistent memory function, and suggests computing response functions with the self-consistent $G$ rather than Feynman's.
+For the optimal Gaussian the same kernel therefore drives the trial dynamics and the response. \Cref{sec:thornber} shows that this is no coincidence: continued to real time, the optimal Gaussian is exactly Thornber's self-consistent memory function.
 

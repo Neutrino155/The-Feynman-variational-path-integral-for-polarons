@@ -109,3 +109,6 @@ Truncating at $\sum n_{mk}\le L_{\text{H}}$ gives a numerically exact method as 
 \label{fig:heom}
 \end{figure}
 
+\subsection{Many hopping carriers: exclusion processes}\label{sec:exclusion}
+
+At finite density on the lattice, spinless carriers cannot hop onto occupied sites. In the hopping regime the NIBA master equation of \cref{sec:blips} then becomes the symmetric simple exclusion process: each carrier hops to each empty neighbour at rate $k_{\text{hop}}$. Two results follow directly. The collective diffusion constant is unchanged, $D_{\text{diff}}=k_{\text{hop}}a^2$, because in the symmetric process the density obeys the same linear equation as for independent walkers. The compressibility is that of lattice fermions, $\partial n/\partial\mu=n(1-n)/k_BT$ per site. The Einstein relation $\sigma=e^2D_{\text{diff}}\,\partial n/\partial\mu$ ($\mu$ here the chemical potential) then gives a mobility per carrier $\mu_{\text{hop}}=\sigma/ne=ea^2k_{\text{hop}}(1-n)/k_BT$, reduced by the blocking factor $1-n$, while the tracer (single-particle) diffusion is suppressed much more strongly in 1D (sub-diffusive). This is the lattice counterpart of the Pauli blocking of band carriers treated in \cref{sec:beyondMB}, and connects the hopping problem to the probability theory of interacting particle systems~\cite{Liggett1985}.
