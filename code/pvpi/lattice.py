@@ -44,3 +44,16 @@ def strong_coupling(alpha, gamma):
     J = 1 / gamma; g2 = 2 * alpha / gamma; x = 2 * g2
     s = expi(x) - np.euler_gamma - np.log(x)              # sum_m x^m/(m m!)
     return -g2 - 2 * J * np.exp(-g2) - 2 * J * J * np.exp(-x) * s
+
+
+def second_order_n(alpha, gamma, n):
+    """Second-order Rayleigh-Schroedinger energy in n dimensions (Brillouin-zone average)."""
+    from lattice import eg
+    J = 1 / gamma; g2 = 2 * n * alpha / gamma
+    return -2 * n * J - g2 * np.mean(1 / (1 + J * eg(n)))
+
+
+def strong_coupling_n(alpha, gamma, n):
+    J = 1 / gamma; g2 = 2 * n * alpha / gamma; x = 2 * g2
+    s = expi(x) - np.euler_gamma - np.log(x)
+    return -g2 - 2 * n * J * np.exp(-g2) - 2 * n * J * J * np.exp(-x) * s

@@ -15,5 +15,5 @@ for i,a in enumerate(alphas):
     ax.plot(Ts,mu,color=C[i],label=fr'$\alpha={a}$'); ax.plot(Ts[Ts<0.5],lt[Ts<0.5],':',color=C[i])
 ax.plot(Ts[Ts>4],3*np.sqrt(np.pi)/(8*1.0)*Ts[Ts>4]**-0.5*1.0,'--',color='gray',lw=0.9,label=r'$\propto T^{-1/2}$ ($\alpha=1$, $v{=}w$)')
 ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlabel(r'$k_BT/\hbar\omega_0$'); ax.set_ylabel(r'$\mu$ ($e/m_0\omega_0$)')
-ax.legend(); ax.set_ylim(1e-2,1e4); plt.tight_layout(); plt.savefig(OUT+'my_mobility.pdf')
+ax.legend(); ax.set_ylim(1e-2,1e4); plt.tight_layout(); plt.savefig(OUT+'../code/continuum_and_lattice/my_mobility_legacy.pdf')  # superseded by benchmarks/continuum.py
 for a in alphas: print(a, out[a][[0,10,20,30,35],2])

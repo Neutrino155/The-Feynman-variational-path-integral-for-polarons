@@ -23,12 +23,13 @@ with $u_\ell=a_\ell+a^\dagger_\ell$ the displacement of the Einstein mode on bon
 \node[electron,minimum size=3.4mm] at ($(m2)+(0,-0.2)$) {};
 \foreach \a/\b/\c in {0/1/0,1/2/1,2/3/2,3/4/3,4/5/4} {
   \draw[decorate,decoration={coil,aspect=0.45,segment length=4pt,amplitude=2.5pt},thick,amber] (M\a.east) -- (M\b.west);}
-\node[amber!80!black,font=\footnotesize,align=center] at ($(m1)!0.5!(m2)+(0,-0.85)$) {compressed\\$J_\ell>J$};
-\node[amber!80!black,font=\footnotesize,align=center] at ($(m3)!0.5!(m4)+(0,-0.85)$) {stretched\\$J_\ell<J$};
+\draw[slate,thin] ($(m1)!0.5!(m2)+(0,-0.12)$) -- ($(m1)!0.5!(m2)+(0,-1.85)$);
+\node[amber!80!black,font=\footnotesize,below] at ($(m1)!0.5!(m2)+(0,-1.85)$) {compressed bond: $J_\ell>J$};
+\draw[slate,thin] ($(m3)!0.5!(m4)+(0,-0.12)$) -- ($(m3)!0.5!(m4)+(0,-1.85)$);
+\node[amber!80!black,font=\footnotesize,below] at ($(m3)!0.5!(m4)+(0,-1.85)$) {stretched bond: $J_\ell<J$};
 \draw[->,very thick,brick] ($(m2)+(-0.25,0.42)$) to[bend right=45] node[above,font=\footnotesize]{$J-g_Pu_{\ell}$} ($(m1)+(0.25,0.42)$);
 \draw[->,very thick,brick,densely dashed] ($(m2)+(0.25,0.42)$) to[bend left=45] ($(m3)+(-0.25,0.42)$);
-\node[navy,font=\footnotesize,align=center] at ($(m2)+(0.0,-2.0)$) {site mode $\omega_H$, shift $\propto g_H$};
-\node[font=\footnotesize,text=slate] at ($(m5)+(0,-2.0)$) {molecule $m$};
+\draw[slate,thin] ($(m5)+(0.12,-0.95)$) -- ($(m5)+(0.75,-0.95)$) node[right,font=\footnotesize,text=navy,align=left] {site mode $\omega_H$\\(shift $\propto g_H$)};
 \node[font=\bfseries\small,anchor=west] at (-0.6,1.35) {(a)};
 \end{scope}
 % (b) transfer integral against bond displacement
@@ -38,7 +39,7 @@ with $u_\ell=a_\ell+a^\dagger_\ell$ the displacement of the Einstein mode on bon
 \draw[->,thick] (2.1,-0.3) -- (2.1,2.3) node[above] {$J_\ell$};
 \draw[very thick,brick] (0,1.85) -- (4.2,0.45);
 \draw[densely dotted] (2.1,1.15) -- (-0.2,1.15) node[left,font=\footnotesize] {$J$};
-\node[brick,font=\footnotesize] at (3.5,1.25) {slope $-g_P$};
+\node[brick,font=\footnotesize] at (3.9,1.05) {slope $-g_P$};
 \fill[amber!50] (2.1,1.15) ellipse (0.9 and 0.12);
 \node[amber!80!black,font=\footnotesize,align=center] at (2.1,-0.65) {thermal spread $\langle u_\ell^2\rangle=2n_P+1$};
 \end{scope}
@@ -121,14 +122,14 @@ The pair weight therefore becomes linear in the excursion duration $\Delta$: an 
 \draw[->,thick,navy] (-2,2.85) -- (-2,2.35);
 \node[navy,font=\footnotesize] at (-2,2.1) {electron at $r=-2$};
 % hidden-state chain
-\node[st=slate] (R) at (-4.7,0) {relaxed};
+\node[st=slate,minimum size=1.2cm] (R) at (-4.8,0) {relaxed};
 \foreach \r in {-3,...,4} \node[st=brick] (E\r) at (\r,0) {$E_{\r}$};
 \foreach \a/\b in {-3/-2,-2/-1,-1/0,1/2,2/3,3/4} {
   \draw[->,thick,navy] (E\a) to[bend left=18] (E\b); \draw[->,thick,navy] (E\b) to[bend left=18] (E\a);}
 \node[navy,font=\footnotesize,align=center] at (2.6,1.05) {bare hops inside the excursion:\\$k_{\text{in}}$ towards the bond, $k_{\text{out}}$ away};
 \draw[->,very thick,brick] (R) to[bend left=35] node[above,font=\footnotesize]{assisted hop, $\lambda_a$: open} (E0);
 \draw[->,very thick,brick,dashed] (E1) to[bend left=40] node[below,font=\footnotesize]{assisted crossing of the bond, $\lambda_c$: close} (R);
-\node[font=\footnotesize,text=slate,align=left,anchor=north west] at (-4.9,-2.0) {cost while the bond is excited: $n\,\omega_P$ per unit time ($T=0$) or $n\,\omega_P/(2n_P+1)$ (Jensen, finite $T$);\\
+\node[font=\footnotesize,text=slate,align=left,anchor=north west] at (-5.2,-2.45) {cost while the bond is excited: $n\,\omega_P$ per unit time ($T=0$) or $n\,\omega_P/(2n_P+1)$ (Jensen, finite $T$);\\
 multi-bond trial (\cref{sec:multibond}): second excited bond $E_2(r,s)$, up to four phonons per bond, distance-resolved $k$'s};
 \end{tikzpicture}
 \caption{The excursion trial for the Peierls bound. From the relaxed memory-walk states an assisted hop excites the bond it crosses and opens an excursion; inside it the electron hops barely, with a drift that keeps it near the excited bond ($|r|\le3$), and an assisted crossing of the same bond reabsorbs the phonon. Every rate enters the bound through one tilted generator.}
@@ -266,15 +267,16 @@ with $\epsilon_b=-2J_b\cos k_bb-2J_{b2}\cos2k_bb$ and $c_\alpha=\cos(k_\alpha\el
 \begin{tikzpicture}[x=1cm,y=1cm]
 \begin{scope}
 \foreach \i in {0,...,3} \foreach \j in {0,1,2} {
-  \node[draw=navy,thick,fill=navy!18,ellipse,minimum width=1.25cm,minimum height=0.36cm,rotate=55] (A\i\j) at (1.8*\i,2.6*\j) {};
+  \node[draw=navy,thick,fill=navy!18,ellipse,minimum width=1.25cm,minimum height=0.36cm,rotate=55] (A\i\j) at (1.8*\i,2.6*\j) {};}
+\foreach \i in {0,1,2} \foreach \j in {0,1} {
   \node[draw=leaf!70!black,thick,fill=leaf!18,ellipse,minimum width=1.25cm,minimum height=0.36cm,rotate=-55] (C\i\j) at (1.8*\i+0.9,2.6*\j+1.3) {};}
 \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\draw[very thick,brick] (A\i\j) -- (A\the\numexpr\i+1\relax\j);}
 \foreach \i in {0,1,2} \foreach \j in {0,1} {\draw[thick,amber] (A\i\j) -- (C\i\j); \draw[thick,amber] (C\i\j) -- (A\the\numexpr\i+1\relax\j);
   \draw[thick,amber] (C\i\j) -- (A\i\the\numexpr\j+1\relax); \draw[thick,amber] (C\i\j) -- (A\the\numexpr\i+1\relax\the\numexpr\j+1\relax);}
-\node[brick,font=\footnotesize,fill=white,inner sep=1pt] at (3.6,-0.85) {$J_b=134$ meV, $g_b=12.1$ meV};
-\node[amber!80!black,font=\footnotesize,fill=white,inner sep=1pt] at (2.7,6.55) {$J_{AC}=28.9$ meV, $g_{AC}=2.6$ meV (diagonal)};
-\draw[->,thick] (-1.0,-0.9) -- (0.3,-0.9) node[right,font=\footnotesize] {$b$ (7.19 \AA)};
-\draw[->,thick] (-1.0,-0.9) -- (-1.0,0.4) node[above,font=\footnotesize] {$c$ (14.43 \AA)};
+\node[brick,font=\footnotesize,fill=white,inner sep=1pt] at (3.4,-0.85) {$J_b=134$ meV, $g_b=12.1$ meV};
+\node[amber!80!black,font=\footnotesize,fill=white,inner sep=1pt] at (2.7,6.1) {$J_{AC}=28.9$ meV, $g_{AC}=2.6$ meV (diagonal)};
+\draw[->,thick] (-1.9,-1.4) -- (-0.9,-1.4) node[right,font=\footnotesize] {$b$};
+\draw[->,thick] (-1.9,-1.4) -- (-1.9,-0.4) node[above,font=\footnotesize] {$c$};
 \node[navy,font=\footnotesize] at (-0.9,2.6) {A}; \node[leaf!60!black,font=\footnotesize] at (0.25,3.6) {C};
 \end{scope}
 \begin{scope}[xshift=7.5cm,yshift=0.6cm]

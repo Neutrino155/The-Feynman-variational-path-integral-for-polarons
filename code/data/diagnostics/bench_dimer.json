@@ -1,4 +1,30 @@
 {
+ "sampled": {
+  "4.0_gauss": {
+   "min_gap_in_sigma": 0.5270422627857443,
+   "max_gap": 0.26326630725940925,
+   "max_err": 0.003439980563487342,
+   "violations_beyond_3sigma": 0
+  },
+  "4.0_sym": {
+   "min_gap_in_sigma": -0.026141897051058446,
+   "max_gap": 0.08997951253420933,
+   "max_err": 0.0034399805603957546,
+   "violations_beyond_3sigma": 0
+  },
+  "10.0_gauss": {
+   "min_gap_in_sigma": 1.016954075513778,
+   "max_gap": 0.0821980374693182,
+   "max_err": 0.0021218251261679306,
+   "violations_beyond_3sigma": 0
+  },
+  "10.0_sym": {
+   "min_gap_in_sigma": 0.619590497983304,
+   "max_gap": 0.014891000494987483,
+   "max_err": 0.002121825126167931,
+   "violations_beyond_3sigma": 0
+  }
+ },
  "1.0": {
   "min_gap": 0.002145374685345036,
   "max_gap": 1.496365103753078,

@@ -44,8 +44,8 @@ python workflow.py run all            # every figure
 python workflow.py check              # stored diagnostics
 ```
 
-`code/pvpi/` is the shared library, `code/benchmarks/` the parameter sweeps (summarised in the paper's
-"Numerical benchmarks and diagnostics" appendix), and `code/README.md` maps every figure to the scripts
-that compute and draw it. Python 3 with numpy, scipy and matplotlib.
+`code/pvpi/` is the shared library, `code/benchmarks/` the large parameter sweeps that produce the main
+benchmark figures (T = 0 vs DiagMC, mobility, lattice bounds vs exact diagonalisation, many-electron bound),
+and `code/README.md` maps every figure to the scripts that compute and draw it. Python 3 with numpy, scipy and matplotlib.
 A maintained implementation of the continuum Feynman-FHIP method is
 [PolaronMobility.jl](https://github.com/Frost-group/PolaronMobility.jl).

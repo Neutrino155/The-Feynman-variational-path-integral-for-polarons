@@ -132,13 +132,18 @@ Inserting into \cref{eq:contour}:
 \mu_{\text{DC}}=\frac{3\sqrt\pi}{\alpha}\,\frac{\sinh(\beta/2)}{\beta^{5/2}}\,\frac{w^3}{v^3}\,\frac1{\mathcal I},\qquad \mathcal I=\int_0^\infty\dd x\,\frac{\cos x}{\left[x^2+a^2-b\cos(vx)\right]^{3/2}}\qquad[e/m_0\omega_0].\label{eq:muFHIP}
 \end{equation}
 \end{keyresult}
-We checked \cref{eq:muFHIP} against brute-force real-time integration of \cref{eq:SigmaFHIP} (agreement better than 0.3\%) and against the f-sum rule below.
+At low temperature the integrand of $\mathcal I$ oscillates with an amplitude $\sim a^{-3}$ while the integral is $\propto\ee^{-a}$, $a\approx\beta/2$, so direct quadrature loses all significant digits below $k_BT\approx0.1\hbar\omega_0$. Expanding in $b\cos(vx)/(x^2+a^2)$ avoids the cancellation and gives a convergent series ($b<a^2$ always),
+\begin{gather}
+\mathcal I=\sum_{k\ge0}\frac{(\frac32)_k\,b^k}{k!\,2^k}\sum_{j=0}^k\binom kj\frac{\mathcal I_k(|1+(k-2j)v|)+\mathcal I_k(|1-(k-2j)v|)}{2},\nonumber\\
+\mathcal I_k(W)=\int_0^\infty\frac{\cos(Wx)\,\dd x}{(x^2+a^2)^{k+3/2}}=\frac{\sqrt\pi}{\Gamma(k+\frac32)}\Big(\frac W{2a}\Big)^{k+1}K_{k+1}(aW),\label{eq:Iseries}
+\end{gather}
+which we use throughout. It agrees with quadrature to better than $10^{-7}$ where both are reliable, and with $\Gamma(\Omega\to0)$ from brute-force real-time integration of \cref{eq:SigmaFHIP} to 0.02--0.09\% at $\alpha=1$--5 and $\beta=1$--3. It is also checked against the f-sum rule below.
 
 \paragraph{Low temperature.} As $\beta\to\infty$: $b\to0$, $a\approx\beta/2+R$ and $\mathcal I\approx K_1(a)/a\approx\sqrt{\pi/2a}\,\ee^{-a}/a$ (using $\int_0^\infty\cos x\,(x^2+a^2)^{-3/2}\dd x=K_1(a)/a$). With $\sinh(\beta/2)\approx\ee^{\beta/2}/2$,
 \begin{equation}
 \mu_{\text{DC}}\approx\frac{3}{4\alpha\beta}\left(\frac wv\right)^3\ee^{R}\,\ee^{\beta}.
 \end{equation}
-The mobility rises exponentially as LO phonons freeze out. The Boltzmann equation gives $\mu\approx\ee^\beta/2\alpha$ at weak coupling; the factor $3/2\beta$ between them is an artefact of the factorised (electron $\times$ phonon) ensemble used to evaluate the force correlation, which neglects the initial correlations between electron and phonons. In practice \cref{eq:muFHIP} should not be used for $k_BT\ll\hbar\omega_0$ at weak coupling.
+The mobility rises exponentially as LO phonons freeze out; at all 195 points of our $(\alpha,T)$ grid with $\beta>8R$ the series result lies within $-7\%$ and $+13\%$ of this asymptote. The Boltzmann equation gives $\mu\approx\ee^\beta/2\alpha$ at weak coupling; the factor $3/2\beta$ between them is an artefact of the factorised (electron $\times$ phonon) ensemble used to evaluate the force correlation, which neglects the initial correlations between electron and phonons. In practice \cref{eq:muFHIP} should not be used for $k_BT\ll\hbar\omega_0$ at weak coupling.
 
 \paragraph{High temperature.} When $k_BT\gg\hbar\omega_0$ the cloud is stripped ($v^2/w^2\to1$) and $\mu\propto T^{-1/2}$, the classical result for scattering by a thermal phonon field.
 
@@ -168,7 +173,7 @@ $\sigma$ itself is analytic in the upper half plane and behaves as $i\mathcal K/
 \begin{equation}
 \int_0^\infty\Rea\sigma(\Omega)\,\dd\Omega=\frac\pi2\mathcal K ,
 \end{equation}
-shared between a Drude peak (weight $\pi\mathcal K/2M$) and an incoherent part. With \cref{eq:SigmaFHIP} at $\alpha=3$, $\beta=2$, integrating to $\Omega=40$ gives 1.564, against $\pi/2=1.571$.
+shared between a Drude peak (weight $\pi\mathcal K/2M$) and an incoherent part. With \cref{eq:SigmaFHIP} at $\alpha=3$, $\beta=2$, integrating to $\Omega=40$ gives 1.564, against $\pi/2=1.571$; over $\alpha=1$--5 and $\beta=1$--3 the integral over $0.02<\Omega<40$ is 1.51--1.56, the remainder being the Drude weight below $\Omega=0.02$ and the $\Omega^{-2}$ tail.
 
 \subsection{An exact link between conductivity and displacement}\label{sec:FDT}
 
@@ -267,7 +272,7 @@ These sharp peaks are where the method is least reliable: DiagMC spectra at the 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{figs/my_mobility.pdf}
-\caption{FHIP DC mobility of the 3D Fr\"ohlich polaron from \cref{eq:muFHIP}, with $v,w$ minimised at each temperature. Dotted: low-temperature asymptote. Dashed: $T^{-1/2}$.}
+\caption{FHIP DC mobility of the 3D Fr\"ohlich polaron from \cref{eq:muFHIP} with the series \cref{eq:Iseries}, with $v,w$ minimised at each of 160 temperatures. Dotted: low-temperature asymptote. Dashed: $T^{-1/2}$.}
 \label{fig:mobility}
 \end{figure}
 

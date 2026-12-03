@@ -55,7 +55,7 @@ Hence $E\approx\frac{3w}4\varepsilon^2-\alpha-\alpha f(w)\varepsilon$. Minimisin
 \begin{equation}
 E=-\alpha-\frac{\alpha^2}{81}+O(\alpha^3)=-\alpha-0.01235\,\alpha^2 .
 \end{equation}
-(The full minimisation at $\alpha=0.1$ gives $-0.1001241$, against $-0.1001235$.) The exact coefficient is $-0.01592$~\cite{Smondyrev1986}, so the bound is close but not exact at second order.
+(The full minimisation at $\alpha=0.1$ gives $-0.1001241$, against $-0.1001235$; a fit of $(E+\alpha)/\alpha^2$ over $\alpha=0.02$--0.1 gives $-0.0123455$, against $-1/81=-0.0123457$.) The exact coefficient is $-0.01592$~\cite{Smondyrev1986}, so the bound is close but not exact at second order.
 
 \paragraph{Strong coupling.} For $\alpha\gg1$ take $w\to1$, $v\gg1$. Then $G(\tau)\approx(1-\ee^{-v\tau})/v\approx1/v$ over the range $\tau\lesssim1$ that dominates the integral, so
 \begin{equation}
@@ -73,7 +73,7 @@ At the leading-order optimum $\sqrt v=2\alpha/3\sqrt\pi$, $\alpha/\sqrt{\pi v}=\
 \begin{equation}
 E=-\frac{\alpha^2}{3\pi}-3\ln2-\frac34+O(\alpha^{-2})=-0.1061\,\alpha^2-2.829,
 \end{equation}
-Feynman's strong-coupling result. The internal frequency $v$ grows as $\alpha^2$: the electron is tightly bound to a heavy cloud.
+Feynman's strong-coupling result. A fit of $E+\alpha^2/3\pi$ to the minimised bound over $\alpha=20$--50 gives the constant $-2.82939$, against $-3\ln2-\frac34=-2.82944$. The internal frequency $v$ grows as $\alpha^2$: the electron is tightly bound to a heavy cloud.
 
 \begin{table}[htbp]
 \centering
@@ -119,10 +119,12 @@ R=\sqrt{\frac{3}{2\mu_rv}}\,r_0=\sqrt{\frac{3v}{2(v^2-w^2)}}\;r_0 .
 \end{equation}
 The continuum model is self-consistent only if $R$ is several lattice constants.
 
+\paragraph{Comparison with diagrammatic Monte Carlo.} \Cref{fig:T0} includes the DiagMC energies and masses of Hahn \emph{et al.}~\cite{Hahn2018}. The bound lies above every DiagMC energy, by 0.35\% at $\alpha=1$, 1.1\% at $\alpha=3$ and 1.9--2.4\% for $\alpha=5$--15, so the error per unit $\alpha$ saturates rather than grows. The mass is a different story. Feynman's mass is within 2\% of DiagMC up to $\alpha=3$, but it overshoots through the crossover, by 26\% at $\alpha=6$, 48\% at $\alpha=7$ and 54\% at $\alpha=8$, before the two approach again (4\% at $\alpha=12$). The Feynman trial switches too abruptly from a light to a heavy polaron; the energy, being stationary, is much less sensitive to this than the mass.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/my_T0.pdf}
-\caption{Zero-temperature Feynman solution of the 3D Fr\"ohlich model. (a) Energy per unit coupling with the weak- and strong-coupling expansions. (b) Variational parameters: $w$ falls from 3 to 1, $v$ grows as $\alpha^2$. (c) Feynman mass, the trial-pair mass $v^2/w^2$, and the limiting forms. (d) Schultz radius and spring constant. The crossover is near $\alpha\approx6$.}
+\caption{Zero-temperature Feynman solution of the 3D Fr\"ohlich model. (a) Energy per unit coupling with the weak- and strong-coupling expansions. (b) Variational parameters: $w$ falls from 3 to 1, $v$ grows as $\alpha^2$. (c) Feynman mass, the trial-pair mass $v^2/w^2$, and the limiting forms. (d) Schultz radius and spring constant. The crossover is near $\alpha\approx6$. Stars: diagrammatic Monte Carlo~\cite{Hahn2018} (error bars smaller than the symbols). Curves from 300 couplings.}
 \label{fig:T0}
 \end{figure}
 
@@ -148,7 +150,7 @@ The crossover moves from $\alpha\approx6$ in 3D to $\alpha\approx2.5$ in 2D. In 
 
 \subsection{Finite temperature}\label{sec:thermal}
 
-\Cref{fig:thermal,fig:thermalmaps} show the thermal solution. Three features have no zero-temperature counterpart. (i) At weak coupling there is a window where the polaronic free energy is slightly positive, which closes above $\alpha\approx2$ in 3D. (ii) For $\alpha\lesssim6$, $v$ and $w$ have a minimum near $k_BT\approx0.25\hbar\omega_0$, where the trial mass is largest. (iii) At high temperature $v^2/w^2\to1$: thermal phonons strip the cloud.
+\Cref{fig:thermal,fig:thermalmaps} show the thermal solution. Three features have no zero-temperature counterpart. (i) At weak coupling there is a window where the polaronic free energy is slightly positive, which closes above $\alpha\approx2$ in 3D. (ii) For $\alpha\lesssim6$, $v$ and $w$ have a minimum near $k_BT\approx0.25\hbar\omega_0$, where the trial mass is largest. (iii) At high temperature $v^2/w^2\to1$: thermal phonons strip the cloud. At the lowest temperatures the bound approaches the $T=0$ energy minus the free energy of the trial's centre of mass, $F_{\text{var}}\approx E_0-\frac32k_BT\ln(v^2/w^2)$; on a grid of 48 couplings ($\alpha\le12$) and 36 temperatures this holds to $1.3\times10^{-2}\hbar\omega_0$ at $k_BT=0.04\hbar\omega_0$.
 
 \begin{figure}[htbp]
 \centering

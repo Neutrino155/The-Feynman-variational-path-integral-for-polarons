@@ -32,14 +32,14 @@ class Bound:
             E[:,0,0]=ch[:,l]-sh[:,l]*az[:,l]; E[:,1,1]=ch[:,l]+sh[:,l]*az[:,l]
             E[:,0,1]=E[:,1,0]=-sh[:,l]*ax
             B=E@B; nrm=np.abs(B).max(axis=(1,2)); B/=nrm[:,None,None]; lsc+=np.log(nrm)
-        tr=B[:,0,0]+B[:,1,1]; de=B[:,0,0]*B[:,1,1]-B[:,0,1]*B[:,1,0]
+        tr=B[:,0,0]+B[:,1,1]; de=-2*lsc   # log det(B_normalised): each slice has det 1 exactly
         return lsc,tr,de
     def ld_given(s,lsc,tr,de,u):
         # 2 ln|1+e^{L}tr+e^{2L}de|, L=lsc+u ; arrays broadcast
         Lg=lsc[:,None]+u[None,:]
-        t0=np.zeros_like(Lg); t1=Lg+np.log(np.abs(tr)+1e-300)[:,None]; t2=2*Lg+np.log(np.abs(de)+1e-300)[:,None]
+        t0=np.zeros_like(Lg); t1=Lg+np.log(np.abs(tr)+1e-300)[:,None]; t2=2*Lg+de[:,None]
         mx=np.maximum(np.maximum(t0,t1),t2)
-        val=np.exp(t0-mx)+np.sign(tr)[:,None]*np.exp(t1-mx)+np.sign(de)[:,None]*np.exp(t2-mx)
+        val=np.exp(t0-mx)+np.sign(tr)[:,None]*np.exp(t1-mx)+np.exp(t2-mx)
         return 2*(mx+np.log(np.abs(val)))
     def omega(s,p,return_samples=False):
         sbar,lr0s,abar,Om,lr0a=p; Om=abs(Om)+1e-6; r0s=np.exp(lr0s); r0a=np.exp(lr0a)

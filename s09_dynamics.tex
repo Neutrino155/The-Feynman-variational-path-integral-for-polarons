@@ -135,10 +135,10 @@ As $a\to0$ the kernel becomes $\sqrt{2/\pi G}$, the $\alpha/\sqrt{\pi G}$ of \cr
 \begin{tikzpicture}[x=0.92cm,y=1cm,box/.style={card=#1,minimum width=3.0cm,minimum height=1.05cm,font=\small}]
 \node[box=brick] (F) at (-0.4,0) {field\\$eE\cdot V$ per carrier};
 \node[box=navy] (D) at (5.2,0) {drift of the electron\\(momentum $\propto V$)};
-\node[box=amber] (L) at (11.4,0) {lattice (LO phonons)\\temperature $T$};
+\node[box=amber] (L) at (11.7,0) {lattice (LO phonons)\\temperature $T$};
 \node[box=plum] (H) at (5.2,-2.4) {random motion of the electron\\temperature $T_e$};
 \draw[->,very thick] (F) -- node[above,font=\footnotesize]{work} (D);
-\draw[->,very thick] (D) -- node[above,font=\footnotesize]{$\omega_{\vq}$ per phonon}node[below,font=\footnotesize]{power $P$} (L);
+\draw[->,very thick] (D) -- node[above,font=\footnotesize]{power $P$}node[below,font=\scriptsize,align=center]{$\omega_{\vq}$ per\\phonon} (L);
 \draw[->,very thick] (D) -- node[right,font=\footnotesize,align=left]{recoil $q^2/2$\\per phonon} (H);
 \draw[->,very thick,dashed] (H) -| node[below,pos=0.25,font=\footnotesize]{emission $\propto$ heating} (L);
 \node[font=\footnotesize,text=slate,align=center] at (5.2,-3.5) {steady state: $eE=F(V;T_e,T)$ (momentum), $eEV=P(V;T_e,T)$ (energy)};

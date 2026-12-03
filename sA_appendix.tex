@@ -35,45 +35,9 @@ Removing the $n=0$ term from \cref{eq:sum1} at $\tau=0$:
 \item $\sum_{m\ge1}\frac{x^m}{m\cdot m!}=\mathrm{Ei}(x)-\gamma_E-\ln x$.
 \end{enumerate}
 
-\section{Numerical benchmarks and diagnostics}\label{app:bench}
-
-All numerical results can be regenerated with a single driver, \texttt{code/workflow.py}, which runs every figure script and three large sweeps built on a shared library (\texttt{code/pvpi}). Each sweep stores its data with the parameters, host and run time, and writes machine-readable diagnostics: known limits, consistency between independent evaluations, bound violations and the convergence of the exact references. This appendix summarises them; the full records are in \texttt{code/data/diagnostics}.
-
-\paragraph{Continuum (\cref{fig:benchcont}).} The \=Osaka bound and the FHIP mobility were computed on a grid of 48 couplings, $\alpha=0.25$--12, and 36 temperatures, $k_BT=0.04$--$8\,\hbar\omega_0$, together with the $T=0$ solution and Feynman's mass at each coupling. (i) Fitting the $T=0$ bound at $\alpha=0.02$--0.1 gives the second-order coefficient $-0.0123455$, against $-1/81=-0.0123457$; fitting at $\alpha=20$--50 gives the strong-coupling constant $-2.82939$, against $-3\ln2-\frac34=-2.82944$. (ii) At the lowest temperature the bound equals the $T=0$ energy minus the entropy of the trial's centre of mass, $F_{\text{var}}\approx E_0-\frac32k_BT\ln(v^2/w^2)$, to $1.3\times10^{-2}\hbar\omega_0$ over all couplings. (iii) The DC mobility is evaluated from the contour formula \cref{eq:contour} through the convergent series
-\begin{gather}
-\int_0^\infty\frac{\cos(\Omega x)\,\dd x}{(x^2+a^2-b\cos vx)^{3/2}}=\sum_{k\ge0}\frac{(\frac32)_k\,b^k}{k!\,2^k}\sum_{j=0}^k\binom kj\frac{\mathcal I_k(|\Omega+(k-2j)v|)+\mathcal I_k(|\Omega-(k-2j)v|)}{2},\\
-\mathcal I_k(W)=\int_0^\infty\frac{\cos(Wx)\,\dd x}{(x^2+a^2)^{k+3/2}}=\frac{\sqrt\pi}{\Gamma(k+\frac32)}\Big(\frac W{2a}\Big)^{k+1}K_{k+1}(aW),\nonumber
-\end{gather}
-which has no oscillatory cancellation and remains accurate at low temperature, where direct quadrature of \cref{eq:muFHIP} loses all significant digits (the integral is $\propto\ee^{-a}$ with $a\approx\beta/2$). It agrees with quadrature to better than $10^{-7}$ where both are reliable, and with an independent evaluation of $\Gamma(\Omega\to0)$ from the real-time memory function \cref{eq:SigmaFHIP} to 0.02--0.09\%. For $\beta>8R$ the mobility lies within $-7\%$ and $+13\%$ of the low-temperature asymptote of \cref{sec:contour} at all 195 such grid points. (iv) The f-sum integral of the direct real-time conductivity, taken over $0.02<\Omega<40$, is 1.51--1.56 against $\pi/2$; the remainder is the Drude weight below $\Omega=0.02$ and the $\Omega^{-2}$ tail.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figs/bench_continuum.pdf}
-\caption{Continuum benchmark: \=Osaka--Feynman solution of the Fr\"ohlich model on a $48\times36$ grid of coupling and temperature. (a) Variational free energy per unit coupling. (b) Trial mass $v^2/w^2$. (c) FHIP DC mobility. (d) Mobility at four couplings with the low-temperature asymptote (dotted).}
-\label{fig:benchcont}
-\end{figure}
-
-\paragraph{Lattice (\cref{fig:benchlat}).} The renormalised and memory walks were optimised for the 1D tight-binding Holstein model at three adiabaticities, $\gamma=\hbar\omega_0/J=0.5$, 1 and 2 (a wide, an intermediate and a narrow band), with 16 couplings each, up to $\alpha_H=2$ at $\gamma=0.5$ and $\alpha_H=4$ otherwise (so that $g^2\le8$ and exact diagonalisation converges). The exact references are Lanczos ground states of rings with $N=6$, 8 and 10 sites at a common phonon cutoff $M\approx2.2g^2+8$, plus a second cutoff $M+4$ at $N=6$; the largest ring is the reference, and the uncertainty is the larger of the ring-size and cutoff changes. It is below $7\times10^{-3}$ of the binding energy at $\gamma=0.5$ (finite size, wide band), $6\times10^{-4}$ at $\gamma=1$ and $10^{-5}$ at $\gamma=2$. No bound falls below the exact energy by more than twice this uncertainty. Measured relative to the binding energy $|E+2J|$, the memory walk's largest error is 11\%, 6.6\% and 3.1\% at $\gamma=0.5$, 1 and 2 (at the crossover, $\alpha_H\approx1.25$, 1.75 and 2.25), against 24\%, 14\% and 6\% for the renormalised walk; averaged over the couplings it is 2--4\%. The $\gamma=1$ values reproduce \cref{sec:latED}. The crossover error is largest for wide bands, where the large polaron is extended and a one-step memory captures least of its correlations.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figs/bench_lattice.pdf}
-\caption{Lattice benchmark: ground-state bounds of the 1D tight-binding Holstein model at three adiabaticities, against exact diagonalisation (ED) of rings. Top: energy per unit coupling, with second-order and strong-coupling perturbation theory. Bottom: relative error of the renormalised walk (circles) and the memory walk (squares), and the ED uncertainty (dotted; largest of the ring-size and phonon-cutoff changes).}
-\label{fig:benchlat}
-\end{figure}
-
-\paragraph{Many electrons (\cref{fig:benchdimer}).} For the half-filled Holstein dimer of \cref{sec:phononbound} we compared the deterministic phonon-side bound with the exact grand potential at 40 couplings, $g=0.05$--$2\,\omega_0$, and five temperatures, $\beta\omega_0=1$--25. The bound holds at every point (smallest gap $8\times10^{-4}\hbar\omega_0$). For $\beta\omega_0\ge4$ its gap peaks at 0.24--0.33 near $g\approx0.8\,\omega_0$, the onset of the bipolaron, and falls again at strong coupling; at high temperature it grows, to $1.5\,\hbar\omega_0$ at $\beta\omega_0=1$, because a static mean field omits the thermal phonon fluctuations. Reducing the phonon cutoff of the exact calculation from 60 to 45 changes it by less than $2\times10^{-7}$.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figs/bench_dimer.pdf}
-\caption{Half-filled Holstein dimer at five temperatures: (a) exact grand potential (solid) and the deterministic phonon-side bound (dashed); (b) the gap of the bound.}
-\label{fig:benchdimer}
-\end{figure}
-
 \section{A minimal reference implementation}\label{app:code}
 
-The following Python reproduces the continuum results (one or several modes) and the renormalised-walk lattice bound. The complete code used for every figure (including exact diagonalisation, the memory walk, the optimal Gaussian, Thornber self-consistency and the finite-field calculation) is in the \texttt{code} folder of the source repository, driven by \texttt{code/workflow.py} (\cref{app:bench}); a maintained implementation of the continuum Feynman--FHIP method is the open-source package PolaronMobility.jl~\cite{PolaronMobility}. Units are polaron units of a reference frequency; \texttt{modes} is a list of $(\alpha_j,\omega_j)$.
+The following Python reproduces the continuum results (one or several modes) and the renormalised-walk lattice bound. The complete code used for every figure (including exact diagonalisation, the memory walk, the optimal Gaussian, Thornber self-consistency and the finite-field calculation) is in the \texttt{code} folder of the source repository, driven by \texttt{code/workflow.py}, which also stores the diagnostics (limits, exact comparisons, convergence checks) behind the benchmarks quoted in the text; a maintained implementation of the continuum Feynman--FHIP method is the open-source package PolaronMobility.jl~\cite{PolaronMobility}. Units are polaron units of a reference frequency; \texttt{modes} is a list of $(\alpha_j,\omega_j)$.
 
 \begin{small}
 \begin{verbatim}

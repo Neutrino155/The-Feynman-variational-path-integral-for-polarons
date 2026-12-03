@@ -7,10 +7,8 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "..", "figs"))   # repository fi
 
 
 def apply_style():
-    plt.rcParams.update({
-        "font.size": 9, "axes.labelsize": 9, "legend.fontsize": 7.5,
-        "xtick.labelsize": 8, "ytick.labelsize": 8,
-        "axes.spines.top": False, "axes.spines.right": False,
-        "lines.linewidth": 1.4, "savefig.dpi": 200,
-        "mathtext.fontset": "cm",
-    })
+    """Same style as the rest of the paper (pvpi.util.style)."""
+    import sys
+    sys.path.insert(0, os.path.join(HERE, ".."))
+    from pvpi.util import style
+    style()

@@ -30,7 +30,7 @@ class BoundSym(mcb2.Bound):
         for l in range(s.L):
             E[:,0,0]=ch[:,l]-sh[:,l]*az[:,l]; E[:,1,1]=ch[:,l]+sh[:,l]*az[:,l]; E[:,0,1]=E[:,1,0]=-sh[:,l]*ax
             B=E@B; nrm=np.abs(B).max(axis=(1,2)); B/=nrm[:,None,None]; lsc+=np.log(nrm)
-        tr=B[:,0,0]+B[:,1,1]; de=B[:,0,0]*B[:,1,1]-B[:,0,1]*B[:,1,0]
+        tr=B[:,0,0]+B[:,1,1]; de=-2*lsc   # log det(B_normalised): each slice has det 1 exactly
         Xs=sbar+np.sqrt(r0s/(b*w0))*GH_x; u=-b*(g*Xs-mu)
         ld=s.ld_given(lsc,tr,de,u)@GH_w
         Fph=2*np.log(2*np.sinh(b*w0/2))/b

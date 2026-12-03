@@ -35,11 +35,11 @@ Options: `--jobs N` (default all cores, or `$PVPI_JOBS`), `--force` to ignore ca
 * The legacy and revision scripts are unchanged in behaviour and run in their own folders, so their
   relative paths keep working; `workflow.py` records which compute scripts feed which figure.
 
-| Benchmark | What it sweeps | Exact or independent comparison |
-|---|---|---|
-| `bench_continuum` | Frohlich, alpha = 0.25-12 (48 values) x k_BT = 0.04-8 (36 values): v, w, F_var, mu_DC; T = 0 solution and mass | weak (-1/81) and strong (-3 ln 2 - 3/4) coupling constants fitted from the bound; lowest-T vs T = 0; low-T mobility asymptote; contour mobility vs direct real-time memory function; f-sum rule |
-| `bench_lattice` | 1D tight-binding Holstein, gamma = 0.5, 1, 2 and 16 couplings each | exact diagonalisation on rings with three (N, M) settings; second-order and strong-coupling perturbation theory; bound violations |
-| `bench_dimer` | half-filled Holstein dimer, beta omega_0 = 1, 2, 4, 10, 25 and 40 couplings | exact grand potential (phonon cutoff 60 vs 45) against the deterministic phonon-side bound |
+| Target | Paper figures | What it sweeps | Exact or independent comparison |
+|---|---|---|---|
+| `bench_continuum` | `my_T0.pdf` (Sec. 5.3), `my_mobility.pdf` (Sec. 8.7) | Frohlich T = 0 solution at 300 couplings (alpha <= 15); Osaka/FHIP on a 48 x 36 (alpha, T) grid; mobility at 160 temperatures | DiagMC energies and masses (Hahn et al. 2018, `data/reference/`); fitted weak (-1/81) and strong (-3 ln 2 - 3/4) coupling constants; low-T limit; Bessel-series vs quadrature vs real-time memory function; f-sum rule |
+| `bench_lattice` | `lat_ed.pdf` (Sec. 10.8), `lat_energy.pdf` (Sec. 10.7) | 1D Holstein at gamma = 0.5, 1, 2 (16 couplings each); dense 1D (84) and 3D (40) curves at gamma = 1 | exact diagonalisation of 6-, 8- and 10-site rings with cutoff checks; perturbation theory; bound violations |
+| `bench_dimer` | `fig_manypolaron_bound.pdf` (Sec. 14.4), Table 14.1 | sampled phonon-side bounds at 31 couplings, beta omega_0 = 4 and 10 (2e5 evaluation paths); deterministic bound at 40 couplings and five temperatures | exact grand potential (phonon cutoff 60 vs 45); statistical violations |
 
 ## Layout
 

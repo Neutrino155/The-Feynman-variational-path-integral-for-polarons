@@ -28,16 +28,14 @@ def target(name, group, figs, folder=None, plot=None, compute=(), cost="s"):
 
 
 # --- benchmarks (native) ------------------------------------------------------------------------
-target("bench_continuum", "benchmarks", ["bench_continuum.pdf"], cost="~10 min on 48 cores")
-target("bench_lattice", "benchmarks", ["bench_lattice.pdf"], cost="~11 min on 48 cores")
-target("bench_dimer", "benchmarks", ["bench_dimer.pdf"], cost="seconds")
+target("bench_continuum", "benchmarks", ["my_T0.pdf", "my_mobility.pdf"], cost="~15 min on 48 cores")
+target("bench_lattice", "benchmarks", ["lat_ed.pdf", "lat_energy.pdf"], cost="~40 min on 48 cores")
+target("bench_dimer", "benchmarks", ["fig_manypolaron_bound.pdf"], cost="~15 min on 48 cores")
 
 # --- revision figures ---------------------------------------------------------------------------
 target("anisotropy", "revision", ["anisotropy.pdf"], "new_figures", "fig_anisotropy.py", cost="1 min")
 target("walk_spectra", "revision", ["walk_spectra.pdf"], "new_figures", "fig_walk_spectra.py", cost="3 min")
 target("materials_mobility", "revision", ["materials_mobility.pdf"], "new_figures", "fig_materials_mobility.py", cost="1 min")
-target("dimer_bound", "revision", ["fig_manypolaron_bound.pdf"], "new_figures", "fig_dimer_bound.py",
-       compute=["../open_problems/mcb2.py", "../open_problems/mcb3.py"], cost="1 min (sampling: hours)")
 target("sto_breakdown", "revision", ["sto_breakdown.pdf"], "new_figures", "fig_sto_breakdown.py",
        compute=["../open_problems/part2/run_sto.py 300"], cost="s (compute: 30 min)")
 target("energy_balance", "revision", ["fig_energy_balance.pdf"], "open_problems", "figs.py",
@@ -47,9 +45,7 @@ target("optgauss_diagmc", "revision", ["optgauss_diagmc.pdf"], "open_problems/pa
 
 # --- legacy figure scripts ----------------------------------------------------------------------
 CL = "continuum_and_lattice"
-target("continuum_T0", "legacy", ["my_T0.pdf"], CL, "f1.py")
 target("continuum_thermal", "legacy", ["my_thermal.pdf"], CL, "f2.py")
-target("continuum_mobility", "legacy", ["my_mobility.pdf"], CL, "f3.py")
 target("continuum_spectra", "legacy", ["my_spectra.pdf"], CL, "f4.py")
 target("kernel", "legacy", ["my_kernel.pdf"], CL, "f8.py")
 target("parabolic_holstein", "legacy", ["my_holstein.pdf"], CL, "f6new.py", ["f1.py", "f6a.py"])
@@ -59,10 +55,9 @@ target("misc_continuum", "legacy", ["bipolaron.pdf", "moment_bound.pdf", "niba.p
        "fig_new2.py", ["bipscan.py"])
 target("maps", "legacy", ["cond_map.pdf", "mob_planck.pdf", "specN.pdf", "thermal_maps.pdf"], CL, "fig_repl.py",
        ["condmap2.py", "mobplanck.py", "specN.py", "thermgrid2.py"])
-target("lattice_misc", "legacy", ["lat_ed.pdf", "lat_params.pdf", "lat_mc.pdf", "landscape.pdf", "thermmass.pdf",
+target("lattice_misc", "legacy", ["lat_params.pdf", "lat_mc.pdf", "landscape.pdf", "thermmass.pdf",
                                   "dsg_check.pdf", "multiN2.pdf"], CL,
-       "newfigs.py ed params mc land mass dsg multiN", ["ed_run.py", "memscan.py", "mc_mem.py", "land.py", "fmass.py"])
-target("lattice_energy", "legacy", ["lat_energy.pdf"], CL, "flat.py")
+       "newfigs.py params mc land mass dsg multiN", ["memscan.py", "mc_mem.py", "land.py", "fmass.py"])
 target("lattice_mobility", "legacy", ["lat_mobility.pdf"], CL, "flat2.py")
 target("manypolaron", "legacy", ["manypolaron.pdf"], CL, "manyfig.py")
 target("dispersions", "legacy", ["dispersions.pdf"], "dispersion", "dispfig.py", ["../continuum_and_lattice/edK.py", "frohK.py"])

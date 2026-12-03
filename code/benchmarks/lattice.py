@@ -2,14 +2,32 @@
 diagonalisation, over coupling alpha_H and adiabaticity gamma = hbar omega_0 / J, with ED convergence
 diagnostics (ring size N and phonon cutoff M).
 
-Outputs: figs/bench_lattice.pdf, code/data/bench_lattice.json, code/data/diagnostics/bench_lattice.json
+Outputs: figs/lat_ed.pdf and figs/lat_energy.pdf (paper Figs. in Secs. 10.7-10.8), code/data/bench_lattice.json, code/data/diagnostics/bench_lattice.json
 """
 import numpy as np
 from pvpi import util, lattice as L, exact as X
 
 GAMMAS = [0.5, 1.0, 2.0]
 AMAX = {0.5: 2.0, 1.0: 4.0, 2.0: 4.0}        # keep g^2 = 2 alpha_H/gamma <= 8 for converged ED
-PARAMS = dict(gammas=GAMMAS, amax=AMAX, n_alpha=16, dmax=6.0e6, version=3)
+PARAMS = dict(gammas=GAMMAS, amax=AMAX, n_alpha=16, dmax=6.0e6, version=4,
+              dense=dict(n1=list(np.round(np.linspace(0.05, 4.2, 84), 4)), n3=list(np.round(np.linspace(0.075, 3.0, 40), 4))))
+
+
+def _dense(args):
+    """Both trials at gamma = 1 in n dimensions; memory walk started from Trial I and from strong-coupling seeds."""
+    alpha, n = args
+    Jp, E1 = L.solve_T1(alpha, 1.0, n)
+    best = None
+    from scipy.optimize import minimize
+    seeds = [np.log([max(Jp, 1e-6)] * 3 + [1.0]), np.log([0.3, 3.0, 0.1, 1e-3]), np.log([1.0, 1.0, 1.0, 1.0]),
+             np.log([max(Jp, 1e-6), 10 * max(Jp, 1e-6), 0.3 * max(Jp, 1e-6), 0.03])]
+    for p0 in seeds:
+        r = minimize(lambda p: L.E_mem_safe(p, alpha, 1.0, n), p0, method="Nelder-Mead",
+                     options=dict(xatol=1e-8, fatol=1e-11, maxiter=4000 if n == 1 else 1500, maxfev=4000 if n == 1 else 1500))
+        if best is None or r.fun < best.fun:
+            best = r
+    return dict(alpha=alpha, n=n, E_T1=E1, Jp=Jp, E_mem=best.fun, mem_rates=list(np.exp(best.x)),
+                E_pt2=L.second_order_n(alpha, 1.0, n), E_sc=L.strong_coupling_n(alpha, 1.0, n))
 
 
 def _ed_settings(alpha, gamma):
@@ -29,9 +47,10 @@ def _point(args):
 
 
 def compute():
+    dense = util.pmap(_dense, [(a, 3) for a in PARAMS["dense"]["n3"]] + [(a, 1) for a in PARAMS["dense"]["n1"]])
     pts = [(float(a), g) for g in GAMMAS for a in np.linspace(AMAX[g] / PARAMS["n_alpha"], AMAX[g], PARAMS["n_alpha"])]
     pts.sort(key=lambda p: -p[0] / p[1])         # heaviest ED first for load balance
-    return dict(points=util.pmap(_point, pts))
+    return dict(points=util.pmap(_point, pts), dense=dense)
 
 
 def _best_ed(p):
@@ -90,5 +109,33 @@ def plot(d, diag):
         ax[1, j].semilogy(a, np.maximum(sp, 1e-7), "k:", lw=1, label="ED spread")
         ax[1, j].set_ylim(1e-6, 0.5); ax[1, j].set_xlabel(r"$\alpha_H$")
     ax[0, 0].set_ylabel(r"$(E+2J)/\alpha_H$ ($\hbar\omega_0$)"); ax[1, 0].set_ylabel(r"$(E_{\rm bound}-E_{\rm ED})/|E_{\rm ED}+2J|$")
-    ax[0, 0].legend(frameon=False, fontsize=6.5); ax[1, 0].legend(frameon=False, fontsize=6.5)
-    fig.tight_layout(); fig.savefig(util.FIGS + "/bench_lattice.pdf")
+    h, l = ax[0, 0].get_legend_handles_labels(); h2, l2 = ax[1, 0].get_legend_handles_labels()
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.legend(h + h2, l + ["ED uncertainty" for _ in l2], loc="lower center", ncol=6, frameon=False, fontsize=7)
+    fig.savefig(util.FIGS + "/lat_ed.pdf")
+    plot_energy(d)
+
+
+def plot_energy(d):
+    """Paper figure fig:latenergy (Sec. 10.7): dense bounds in 1D and 3D at gamma = 1, ED in 1D."""
+    plt = util.style()
+    fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.9))
+    for j, n in enumerate((1, 3)):
+        D = sorted([q for q in d["dense"] if q["n"] == n], key=lambda q: q["alpha"])
+        a = np.array([q["alpha"] for q in D]); J2 = 2 * n
+        f = lambda key: (np.array([q[key] for q in D]) + J2) / a
+        ax[j].plot(a, f("E_pt2"), "--", color="C2", lw=1, label="2nd-order PT")
+        sc = f("E_sc"); m = (a > 0.3 * a.max()) & (sc < f("E_pt2"))
+        ax[j].plot(a[m], sc[m], ":", color="C3", lw=1.5, label=r"strong-coupling PT")
+        ax[j].plot(a, f("E_T1"), "-", color="C0", label="renormalised walk")
+        ax[j].plot(a, f("E_mem"), "-", color="C1", label="memory walk")
+        if n == 1:
+            P = sorted([p for p in d["points"] if p["gamma"] == 1.0], key=lambda p: p["alpha"])
+            ae = np.array([p["alpha"] for p in P]); e = np.array([_best_ed(p)[0] for p in P])
+            ax[j].plot(ae, (e + 2) / ae, "k*", ms=5, label="ED")
+        lo = min(f("E_mem").min(), f("E_T1").min())
+        ax[j].set_ylim(lo - 0.08 * abs(lo), max(f("E_pt2").max(), -0.85 if n == 1 else -0.95) + 0.05)
+        ax[j].set_xlabel(r"$\alpha_H$"); ax[j].set_ylabel(r"$(E+2nJ)/\alpha_H$ ($\hbar\omega_0$)")
+        ax[j].set_title(f"({'ab'[j]}) {n}D, " + r"$\gamma=1$", fontsize=8.5, loc="left")
+    ax[0].legend(frameon=False, fontsize=6.8, loc="lower left")
+    fig.tight_layout(); fig.savefig(util.FIGS + "/lat_energy.pdf")
