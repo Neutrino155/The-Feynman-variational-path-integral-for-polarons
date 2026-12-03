@@ -41,7 +41,7 @@ def bound(lp,aH,gP,beta,J=1.0,nu_u=16,ret=False,wP=1.0):
     u=np.linspace(0,beta/2,nu_u); M=gen(p,q)[0]; Z=np.exp(L0); r=[]
     for uu in u:
         A=expM(M,uu).sum(0)/Nq; B=expM(M,beta-uu).sum(0)/Nq; r.append(np.real(pi@A@B@np.ones(NS))/Z)
-    Db=(nB+1)*np.exp(-u)+nB*np.exp(u); ES=beta*2*aH*getattr(np, "trapezoid", np.trapz)(Db*np.array(r),u)
+    Db=(nB+1)*np.exp(-u)+nB*np.exp(u); ES=beta*2*aH*(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(Db*np.array(r),u)
     mbF=L0+2*J*beta+ES-lndq-wt*texc
     chi0=(n[0]+n[1]+n[2]+n[5]+n[6])/beta; chiP=(n[3]+n[4])/beta
     return (-mbF/beta,chi0,chiP) if ret else -mbF/beta

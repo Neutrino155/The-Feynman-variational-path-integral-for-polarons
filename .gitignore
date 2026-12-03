@@ -8,3 +8,4 @@
 __pycache__/
 *.pyc
 main.pdf
+code/beyond_gaussian/diagmc/diagmc

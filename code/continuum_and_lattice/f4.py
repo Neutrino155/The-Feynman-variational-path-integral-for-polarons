@@ -4,7 +4,7 @@ for a in alphas:
     v,w,_=solve0(a,(3.2+a/2,3))
     v,w,_=solveT(a,10.0,(v,w)); S=Sigma_direct(W,v,w,10.0,[(a,1.0)],Tmax=1200,dt=0.008)
     Gam=-S.imag; sig=Gam/((W-S.real)**2+Gam**2)
-    out[a]=(v,w,S,sig); print(a,'v',v,'fsum incoherent',getattr(np, "trapezoid", np.trapz)(sig,W),' Drude weight pi/2*m0/M(Feyn)=',np.pi/2/mass0(v,w,a))
+    out[a]=(v,w,S,sig); print(a,'v',v,'fsum incoherent',(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(sig,W),' Drude weight pi/2*m0/M(Feyn)=',np.pi/2/mass0(v,w,a))
 np.save('spectra.npy',out,allow_pickle=True)
 fig,ax=plt.subplots(1,2,figsize=(7.0,2.7))
 for i,a in enumerate(alphas):

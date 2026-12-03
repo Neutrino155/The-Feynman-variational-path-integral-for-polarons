@@ -1,0 +1,1 @@
+alpha=3 E=-3.16304 +- 0.00390  chains=16  steps=7267800000  core-seconds=4800

@@ -1,0 +1,1 @@
+alpha=5 E=-5.53627 +- 0.00271  blocks=10827  steps=3151500000  core-seconds=4800

@@ -22,7 +22,7 @@ for k,a in enumerate(alphas):
     ext,raw=og(a,Om); curves.append(('optimal Gaussian, continued',raw if a==8.0 else ext,'C2','-'))
     for lab,r,c,ls in curves:
         ax[k].plot(Om,r,color=c,ls=ls,label=lab)
-        ri=np.interp(x,Om,r); L1=getattr(np,"trapezoid",np.trapz)(abs(ri-y),x)/getattr(np,"trapezoid",np.trapz)(y,x)
+        ri=np.interp(x,Om,r); L1=(np.trapezoid if hasattr(np,"trapezoid") else np.trapz)(abs(ri-y),x)/(np.trapezoid if hasattr(np,"trapezoid") else np.trapz)(y,x)
         mm=Om>0.5; i=np.argmax(r*mm); rows.append((a,lab,Om[i],r[i],fwhm(Om,r),L1))
     j=np.argmax(y); rows.append((a,'DiagMC',x[j],y[j],fwhm(x,y),0.0))
     ax[k].set_xlim(0,x.max()); ax[k].set_ylim(0,1.25*max(y.max(),0.13)); ax[k].set_title(f'α={a}'); ax[k].set_xlabel('ω/ω₀')

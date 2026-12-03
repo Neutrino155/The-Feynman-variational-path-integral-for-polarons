@@ -106,7 +106,7 @@ def KK_real(Om_grid,Gam):
             integ=np.where(np.abs(den)>1e-14,num/den,0.0)
         # derivative fill at singular point
         if 0<i<len(W)-1: integ[i]=(Gam[i+1]-Gam[i-1])/(W[i+1]-W[i-1])/(2*Om)
-        I1=getattr(np, "trapezoid", np.trapz)(integ,W)
+        I1=(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(integ,W)
         I2=np.log(abs((Wmax-Om)/(Wmax+Om)))/(2*Om) if Om>0 else -1/Wmax
         out[i]=-(2*Om/np.pi)*(I1+Gam[i]*I2)
     return out
@@ -145,7 +145,7 @@ def mu_contour(v,w,beta,modes,X=300.0,dx=0.002):
     x=np.arange(0,X,dx); G=Gx(v,w,beta,x); s=np.zeros_like(x)
     for (a,om) in modes:
         s+=(2/3)*a*om**1.5/np.sqrt(np.pi)*np.cos(om*x)/np.sinh(beta*om/2)*G**-1.5
-    return 1/((beta/2)*getattr(np, "trapezoid", np.trapz)(s,x))
+    return 1/((beta/2)*(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(s,x))
 
 def F_multi(v,w,beta,modes):
     A=3/beta*(np.log(v/w) - (np.log(np.sinh(v*beta/2))-np.log(np.sinh(w*beta/2))))
@@ -166,4 +166,4 @@ def mu_holstein(v,w,beta,alpha,gamma,n=3,X=300.0,dx=0.002):
     I2=(I0-(2*np.pi/a)*np.exp(-np.pi**2*G/(2*a*a)))/G
     Q=g2*(a/(2*np.pi))**n*I2*I0**(n-1)   # = sum_q |M_q|^2 q_x^2 e^{-q^2 G/2}
     s=2*np.cos(x)/np.sinh(beta/2)*Q
-    return 1/((beta/2)*getattr(np, "trapezoid", np.trapz)(s,x))
+    return 1/((beta/2)*(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(s,x))

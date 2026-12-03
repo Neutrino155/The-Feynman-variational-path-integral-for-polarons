@@ -35,7 +35,7 @@ def run(alpha,beta,W,it=12,mix=0.5,Tmax=150,dt=0.005):
         new=1j/(W-Sg)
         diff=np.max(np.abs(new-sig))
         sig=mix*new+(1-mix)*sig; hist.append(sig.copy())
-        print(k,'max change',diff,'Gamma(0)~',-Sg[0].imag,'f-sum',getattr(np, "trapezoid", np.trapz)(sig.real,W),flush=True)
+        print(k,'max change',diff,'Gamma(0)~',-Sg[0].imag,'f-sum',(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(sig.real,W),flush=True)
     return v,w,S0,sig,G,Gtr,t
 if __name__=='__main__':
     import sys

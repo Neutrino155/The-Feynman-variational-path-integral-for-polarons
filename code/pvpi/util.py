@@ -75,4 +75,4 @@ def style():
     return plt
 
 
-trapz = getattr(np, "trapezoid", None) or np.trapz
+trapz = (np.trapezoid if hasattr(np, "trapezoid") else np.trapz)

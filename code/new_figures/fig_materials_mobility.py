@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from style_new import apply_style, OUT   # noqa: E402
 
-trapz = getattr(np, "trapezoid", None) or np.trapz
+trapz = (np.trapezoid if hasattr(np, "trapezoid") else np.trapz)
 hbar, e, me, kB = 1.054571817e-34, 1.602176634e-19, 9.1093837015e-31, 1.380649e-23
 
 

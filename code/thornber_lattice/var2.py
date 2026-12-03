@@ -7,9 +7,9 @@ def F2(f,g,J,beta,nu=400):
     u=np.linspace(1e-6,beta/2,nu); x=2*Jt
     r=ive(0,x*u)*ive(0,x*(beta-u))/ive(0,x*beta)          # exponentials cancel
     Db=(nB+1)*np.exp(-u)+nB*np.exp(u)
-    Bres=getattr(np, "trapezoid", np.trapz)(Db*r,u)
+    Bres=(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(Db*r,u)
     Pinf=2*f*f*(2*nB+1)
-    inc=getattr(np, "trapezoid", np.trapz)((np.exp(-Pinf+2*f*f*Db)-np.exp(-Pinf))*r,u)
+    inc=(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)((np.exp(-Pinf+2*f*f*Db)-np.exp(-Pinf))*r,u)
     band=-(np.log(ive(0,2*beta*Jt))+2*beta*Jt)/beta
     return band+f*f-2*g*f-(g-f)**2*Bres-2*J*J*inc
 def opt(g,J,beta):

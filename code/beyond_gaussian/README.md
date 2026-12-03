@@ -26,3 +26,33 @@ python fig_beyond_gaussian.py                # figs/beyond_gaussian.pdf
 
 Caution: optimising at a large time step lets the optimiser exploit the discretisation error (alpha >= 9 at
 dt = 0.01); always optimise at dt <= 0.001 at strong coupling and check the gain is stable as dt -> 0.
+
+## Guided SMC, an amortised correction, finite T and response (Sec. 16.6)
+
+The trial is used as a proposal for sequential Monte Carlo (Girsanov weights, resampling, ln Z estimator with a
+short-time correction), which converges to the exact energy / free energy. Bootstrapping regresses the drift on
+the resampled paths. Training data then fit two small models so that inference needs no sampling.
+
+```
+smc.py, bootstrap.py           T = 0 guided SMC; drift regression (bootstrap.py GPU ALPHA: Feynman -> learned guide)
+amortised/datagen.py GPU A     one training point: optimal Gaussian + SMC with the drift model's guide + 2 refits
+amortised/chain.sh GPU A...    a chain of training points; refits both models after each (fit_models.py)
+amortised/models.py            DriftModel (guide coefficients vs ln alpha) and CorrectionModel (4 numbers):
+                               dE = -a^2 [G + (p0 + p1 a)/(1 + p2 a + p3^2 a^3)],  G = 0.108513 - 1/(3 pi)
+                               points with ESS < 5% are rejected (weight degeneracy biases ln Z upwards)
+smc_bridge.py                  finite-T guided Brownian-bridge SMC: F_pol and imaginary-time MSD W(tau)
+ftgrid.py GPU ALPHAS           F(alpha, beta) grid -> amortised/data/ft_*.json;  amortised/fit_finiteT.py (9 numbers)
+twobody.py                     anharmonic two-body trial: eigenstates, W(tau), closed-form FHIP Gamma(Omega)
+response.py GPU A B            exact W(tau) by bridge SMC + tiers 1-3 (anharmonic FHIP, Thornber closure, max-ent)
+retier.py results/*.json       re-run tiers 2-3 (adaptive Thornber damping) on saved exact data
+amortised/cost.py              training / inference timings and DiagMC comparison -> amortised/data/cost.json
+diagmc/diagmc.cpp              minimal DiagMC for the cost comparison (g++ -O3 -fopenmp; ./diagmc alpha mu tmin tmax s threads)
+fig_amortised.py               figs/nongauss_amortised.pdf, figs/nongauss_response.pdf
+```
+
+Results (L4 GPUs, Xeon Silver 4410Y): the 4-number correction trained on alpha = 1-10 (1.8 GPU-h) matches
+DiagMC (Hahn et al. 2018) to 0.016 (0.13%) for alpha <= 10 and to 0.5% when extrapolated to alpha = 15;
+inference costs 3 us on top of the Gaussian solve. One SMC energy to 1e-3 costs ~20 GPU-s at alpha = 5 but
+rises steeply past alpha ~ 8 (falling ESS). Response: exact W(tau) does not fix the DC mobility
+(max-ent reconstructions with different priors fit W to 0.3% and differ by 45% in mu); Thornber's closure fails
+to converge at alpha = 5, beta = 5 and at beta = 20.

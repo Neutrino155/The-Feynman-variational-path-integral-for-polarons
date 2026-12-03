@@ -8,7 +8,7 @@ def niba_damped(J,g2,T,gam,tmax=400,N=400001):
     I=2*(t*c0-c1)
     slope=2*np.imag(c0[-1])          # linear growth of Im I
     Q=I-1j*slope*t
-    return 2*J**2*getattr(np, "trapezoid", np.trapz)(np.real(np.exp(-Q)),t)
+    return 2*J**2*(np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(np.real(np.exp(-Q)),t)
 if __name__=='__main__':
     g2,T,gam,L=float(sys.argv[1]),float(sys.argv[2]),0.1,int(sys.argv[4])
     for J in [float(x) for x in sys.argv[3].split(',')]:

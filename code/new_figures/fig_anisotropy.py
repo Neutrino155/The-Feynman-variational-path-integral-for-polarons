@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from style_new import apply_style, OUT   # noqa: E402
 
-trapz = getattr(np, "trapezoid", None) or np.trapz
+trapz = (np.trapezoid if hasattr(np, "trapezoid") else np.trapz)
 PREF = np.sqrt(2) / (4 * np.sqrt(np.pi))
 from scipy.special import roots_genlaguerre
 ug, uw = roots_genlaguerre(120, -0.5)                  # int_0^inf u^{-1/2} e^{-u} g(u) du
