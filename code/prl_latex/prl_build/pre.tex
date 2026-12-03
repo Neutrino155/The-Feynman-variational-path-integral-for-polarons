@@ -1,0 +1,77 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[letterpaper,top=0.75in,bottom=0.8in,left=0.7in,right=0.7in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\AtBeginDocument{\renewcommand{\hbar}{{\mathchar'26\mkern-9mu h}}}
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,array}
+\usepackage[font=small,labelfont=bf,margin=0.5cm]{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,calc,positioning,shapes.geometric,patterns,fit,backgrounds,shadings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\usepackage{enumitem}
+\usepackage{placeins}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\definecolor{navy}{HTML}{1F4E79}
+\definecolor{brick}{HTML}{B03A2E}
+\definecolor{leaf}{HTML}{2E8B57}
+\definecolor{plum}{HTML}{7D3C98}
+\definecolor{amber}{HTML}{CA6F1E}
+\definecolor{slate}{HTML}{5D6D7E}
+
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  every picture/.append style={font=\small,line cap=round,line join=round},
+  electron/.style={circle,inner sep=0pt,minimum size=5.5mm,ball color=brick!80,draw=brick!60!black,thin},
+  ion/.style={circle,inner sep=0pt,ball color=#1,draw=black!35,very thin},
+  spring/.style={decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=3.2pt,pre length=2pt,post length=2pt},thick,slate},
+  phonon/.style={decorate,decoration={snake,amplitude=1.3pt,segment length=5pt},thick,amber},
+  card/.style={draw=#1!70,fill=#1!8,rounded corners=3pt,thick,align=center,inner sep=5pt},
+  lab/.style={font=\small\itshape,text=slate},
+}
+
+\newenvironment{keyresult}[1]{\par}{\par}
+\newenvironment{aside}[1]{\par}{\par}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\vr}{\mathbf r}
+\newcommand{\vq}{\mathbf q}
+\newcommand{\vk}{\mathbf k}
+\newcommand{\vx}{\mathbf x}
+\newcommand{\ve}{\mathbf e}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\E}{\mathbb E}
+
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.5}\renewcommand{\textfraction}{0.12}\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dbltopfraction}{0.85}\renewcommand{\dblfloatpagefraction}{0.8}\setcounter{topnumber}{2}\setcounter{dbltopnumber}{2}\setcounter{totalnumber}{4}\raggedbottom
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -1ex minus -.2ex}{1.1ex}{\centering\normalfont\small\bfseries\MakeUppercase}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -1ex minus -.2ex}{0.8ex}{\normalfont\small\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .5ex minus .2ex}{-1em}{\normalfont\normalsize\itshape}}
+\makeatother
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}

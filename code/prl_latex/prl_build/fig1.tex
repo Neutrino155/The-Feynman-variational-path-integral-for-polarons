@@ -1,0 +1,38 @@
+\begin{figure*}[tb]
+\centering
+\begin{minipage}[t]{0.52\textwidth}{\small\bfseries (a)}\par\centering
+\begin{tikzpicture}[x=0.62cm,y=0.5cm]
+\draw[->,thick] (0,-0.4) -- (10.8,-0.4) node[below,font=\footnotesize] {$\tau$};
+\draw[->,thick] (0,-0.4) -- (0,4.7) node[above,font=\footnotesize] {site $X(\tau)$};
+\foreach \y in {0,...,4} {\draw[slate!40] (0,\y) -- (10.3,\y); \node[left,font=\scriptsize] at (0,\y) {\y};}
+\draw[very thick,navy] (0,2) -- (1.3,2) (1.3,3) -- (2.1,3) (2.1,2) -- (3.6,2) (3.6,1) -- (4.4,1) (4.4,2) -- (6.0,2) (6.0,3) -- (7.5,3) (7.5,4) -- (8.4,4) (8.4,3) -- (10.2,3);
+\foreach \t/\a/\b in {1.3/2/3,2.1/3/2,3.6/2/1,4.4/1/2,6.0/2/3,7.5/3/4,8.4/4/3} {
+  \draw[navy,densely dotted] (\t,\a) -- (\t,\b); \fill[brick] (\t,-0.4) circle (1.8pt);}
+\draw[phonon] (0.6,2.08) to[bend left=55] (2.8,2.08);
+\draw[phonon] (2.8,2.08) to[bend left=50] (5.2,2.08);
+\draw[phonon,opacity=0.6] (1.7,3.08) to[bend left=45] (6.8,3.08);
+\draw[phonon] (6.8,3.08) to[bend left=50] (9.2,3.08);
+\node[brick,font=\scriptsize,anchor=north west] at (0,-0.75) {red dots: jumps, a Poisson clock of rate $2dJ$};
+\node[amber!80!black,font=\scriptsize,anchor=north west] at (0,-1.85) {wavy lines: $\tfrac{g^2}{2}D_\beta(\tau-\sigma)$ joining times on the same site};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}{\small\bfseries (b)}\par\vspace{0.6cm}\centering
+\begin{tikzpicture}[x=0.58cm,y=1cm,
+ st/.style={circle,draw=navy,very thick,fill=navy!8,minimum size=0.95cm,align=center,font=\footnotesize,inner sep=0pt}]
+\node[st] (z) at (0,0) {$0$};
+\node[st] (p) at (4.4,0) {$+\ve$};
+\node[st] (m) at (-4.4,0) {$-\ve$};
+\draw[->,very thick,brick] (z.25) to[bend left=25] node[above,font=\footnotesize] {$\lambda_0$} (p.155);
+\draw[->,very thick,leaf] (p.205) to[bend left=25] node[below,font=\footnotesize] {$\lambda_b$} (z.335);
+\draw[->,very thick,brick] (z.155) to[bend right=25] node[above,font=\footnotesize] {$\lambda_0$} (m.25);
+\draw[->,very thick,leaf] (m.335) to[bend right=25] node[below,font=\footnotesize] {$\lambda_b$} (z.205);
+\draw[->,thick,slate,dashed] (p.270) to[out=-90,in=-90,looseness=0.9] node[below,font=\footnotesize] {$\nu$} (z.270);
+\draw[->,thick,slate,dashed] (m.270) to[out=-90,in=-90,looseness=0.9] node[below,font=\footnotesize] {$\nu$} (z.270);
+\draw[->,thick,amber] (p.35) to[out=40,in=-40,looseness=5] node[right,font=\footnotesize] {$\lambda_f$} (p.325);
+\draw[->,thick,amber] (m.145) to[out=140,in=220,looseness=5] node[left,font=\footnotesize] {$\lambda_f$} (m.215);
+\node[font=\scriptsize,slate] at (0,0.82) {relaxed};
+\end{tikzpicture}
+\end{minipage}
+\caption{(a) A worldline of the lattice carrier in imaginary time: piecewise constant, with jumps to neighbouring sites at Poisson times. After the phonons are integrated out, every pair of times spent on the same site is joined by a phonon propagator, which rewards returning to recently visited sites. (b) The memory walk in one dimension. After a jump to $X\pm\ve$ the walker remembers its direction (states $\pm\ve$). It then jumps back at rate $\lambda_b$ (green), continues in the same direction at rate $\lambda_f$ (orange), or forgets at rate $\nu$ without moving (dashed). From the relaxed state 0 it jumps either way at rate $\lambda_0$ (red). In $d$ dimensions there are $2d$ remembered directions and $2d-1$ continuing moves from each.}
+\label{fig:memwalk}\label{fig:jumppath}
+\end{figure*}

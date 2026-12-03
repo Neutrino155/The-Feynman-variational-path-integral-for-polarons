@@ -1,0 +1,72 @@
+\begin{figure*}[tb]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[x=1.12cm,y=1.12cm,
+  molA/.style={draw=navy!80!black,fill=navy!15,line width=0.6pt},
+  molC/.style={draw=brick!80!black,fill=brick!12,line width=0.6pt},
+  jb/.style={line width=1.5pt,draw=slate!80!black},
+  jd/.style={line width=0.8pt,draw=slate!60,densely dashed},
+  spring/.style={decorate,decoration={coil,aspect=0.45,segment length=2.1pt,amplitude=2.4pt},line width=0.7pt,draw=amber!80!black}]
+% ---------- (a) molecule ----------
+\node[font=\small\bfseries,anchor=west] at (-1.0,3.75) {(a)};
+\begin{scope}[xshift=0cm,yshift=1.55cm,scale=1.0]
+\def\r{0.34}\pgfmathsetmacro\dx{sqrt(3)*\r}
+\foreach \i in {0,1,2,3} {\pgfmathsetmacro\cx{\i*\dx}
+  \draw[navy!85!black,line width=0.9pt,fill=navy!12] ($(\cx,0)+(30:\r)$) -- ($(\cx,0)+(90:\r)$) -- ($(\cx,0)+(150:\r)$) -- ($(\cx,0)+(210:\r)$) -- ($(\cx,0)+(270:\r)$) -- ($(\cx,0)+(330:\r)$) -- cycle;
+  \draw[navy!60,line width=0.5pt] (\cx,0) circle (0.55*\r);}
+\def\rp{0.27}
+\foreach \i/\ang in {1/118,2/62} { \foreach \s in {1,-1} {
+  \pgfmathsetmacro\cx{\i*\dx}\pgfmathsetmacro\a{\s*\ang}
+  \coordinate (A) at ($(\cx,0)+(\s*90:\r)$); \coordinate (B) at ($(A)+(\a:0.30)$); \coordinate (P) at ($(B)+(\a:\rp)$);
+  \draw[slate!80,line width=0.8pt] (A) -- (B);
+  \draw[slate!80!black,line width=0.7pt,fill=slate!10] ($(P)+(\a:\rp)$) -- ($(P)+(\a+60:\rp)$) -- ($(P)+(\a+120:\rp)$) -- ($(P)+(\a+180:\rp)$) -- ($(P)+(\a+240:\rp)$) -- ($(P)+(\a+300:\rp)$) -- cycle;
+  \draw[slate!50,line width=0.4pt] (P) circle (0.55*\rp);}}
+\draw[<->,thick,teal!70!black] (-0.78,0) -- (-0.38,0);
+\draw[<->,thick,teal!70!black] (3*\dx+0.38,0) -- (3*\dx+0.78,0);
+\node[font=\scriptsize,navy!80!black] at (1.5*\dx,2.05) {rubrene};
+\node[font=\scriptsize,teal!60!black,align=center] at (1.5*\dx,-2.05) {C--C stretch\\(Holstein)};
+\end{scope}
+% ---------- (b) herringbone layer ----------
+\node[font=\small\bfseries,anchor=west] at (3.3,3.75) {(b)};
+\begin{scope}[xshift=4.3cm]
+\def\b{1.75}\def\c{1.55}
+\draw[slate!45,densely dotted,line width=0.6pt] (0,0) rectangle (\b,2*\c);
+\foreach \y in {0,3.1} {\draw[jb] (0,\y) -- (2*\b,\y);}
+\draw[jb] (\b/2,\c) -- (1.5*\b,\c);
+\foreach \x in {0,\b} {\draw[jd] (\x,0) -- (\x+\b/2,\c) -- (\x,2*\c); \draw[jd] (\x+\b,0) -- (\x+\b/2,\c) -- (\x+\b,2*\c);}
+\foreach \x in {0,\b,2*\b} {\foreach \y in {0,3.1} {\fill[molA,rotate around={35:(\x,\y)}] (\x,\y) ellipse (0.52 and 0.17);}}
+\foreach \x in {\b/2,1.5*\b} {\fill[molC,rotate around={-35:(\x,\c)}] (\x,\c) ellipse (0.52 and 0.17);}
+\node[font=\scriptsize,navy!80!black] at (-0.5,0.32) {A};
+\node[font=\scriptsize,brick!80!black] at (\b/2-0.52,\c+0.3) {C};
+\draw[->,thick] (-0.75,-0.75) -- (0.0,-0.75) node[right,font=\scriptsize] {$b$};
+\draw[->,thick] (-0.75,-0.75) -- (-0.75,0.0) node[above,font=\scriptsize] {$c$};
+\node[font=\scriptsize,fill=white,inner sep=1pt] at (1.5*\b,2*\c+0.42) {$J_b=134$\,meV};
+\node[font=\scriptsize,fill=white,inner sep=0.8pt,rotate=-41] at (0.27*\b,1.5*\c+0.02) {$J_{AC}=29$\,meV};
+\node[circle,fill=amber!90!black,inner sep=1.4pt] at (\b,0) {};
+\node[font=\scriptsize,amber!60!black] at (\b,-0.47) {hole};
+\draw[->,thick,amber!80!black] (\b+0.18,0.15) to[bend left=45] node[above,font=\scriptsize] {hop} (2*\b-0.18,0.15);
+\draw[<->,thick,teal!70!black,rotate around={35:(2*\b,2*\c)}] (2*\b-0.7,2*\c) -- (2*\b+0.7,2*\c);
+\draw[teal!60!black,thin] (2*\b+0.5,2*\c+0.3) -- (4.15,2*\c+0.05);
+\node[font=\scriptsize,teal!60!black,align=left,anchor=west] at (4.15,2*\c+0.05) {Holstein\\$\hbar\omega_H=150$\,meV\\$E_H=107$\,meV};
+\draw[spring] (\b/2+0.4,\c) -- (1.5*\b-0.4,\c);
+\draw[amber!70!black,thin] (\b+0.05,\c+0.1) .. controls (2.0,2.15) and (3.4,2.0) .. (4.15,\c+0.05);
+\node[font=\scriptsize,amber!70!black,align=left,anchor=west] at (4.15,\c+0.05) {Peierls\\$\hbar\omega_P=15$\,meV\\$E_P=22$\,meV};
+\end{scope}
+% ---------- (c) lattice model ----------
+\node[font=\small\bfseries,anchor=west] at (10.6,3.75) {(c)};
+\begin{scope}[xshift=11.2cm,yshift=1.95cm,scale=1.25]
+\def\s{1.45}
+\foreach \m/\lab in {0/m{-}1,1/m,2/m{+}1} {
+  \draw[decorate,decoration={coil,aspect=0.5,segment length=2.4pt,amplitude=2.7pt},line width=0.7pt,teal!70!black] (\m*\s,-0.15) -- (\m*\s,-1.0);
+  \fill[teal!50] (\m*\s-0.15,-1.18) rectangle (\m*\s+0.15,-1.0);
+  \node[circle,draw=slate!80!black,fill=white,minimum size=0.52cm,inner sep=0pt,font=\scriptsize] (s\m) at (\m*\s,0) {$\lab$};}
+\foreach \m/\n in {0/1,1/2} {\draw[spring] (s\m.east) -- (s\n.west);}
+\node[circle,fill=amber!90!black,inner sep=1.5pt] at (\s,0.38) {};
+\draw[->,thick,amber!80!black] (\s+0.1,0.48) to[bend left=50] node[above,font=\scriptsize] {$J-g_Pu_b$} (2*\s-0.1,0.48);
+\node[font=\scriptsize,amber!70!black] at (0.5*\s,0.42) {$u_b,\ \omega_P$};
+\node[font=\scriptsize,teal!60!black,align=center] at (\s,-1.6) {site modes $u_m$, $\omega_H$: $g_Hn_mu_m$};
+\end{scope}
+\end{tikzpicture}}
+\caption{From molecular crystal to lattice model. (a) Rubrene: a tetracene core with four phenyl groups; arrows mark the intramolecular C--C stretch that dominates the Holstein coupling. (b) Herringbone layer in the $(b,c)$ plane, conventional cell dotted. The inequivalent molecules A and C are linked by $J_b$ (solid) and $J_{AC}$ (dashed). A hole couples to intramolecular (Holstein) vibrations, which shift the energy of the occupied molecule, and to intermolecular (Peierls) vibrations, which modulate the transfer integrals; first-principles parameters from Ref.~\cite{Ordejon2017}. (c) The Holstein--Peierls lattice model, Eq.~(\ref{eq:H}): site oscillators couple to the occupation and bond oscillators modulate the hop.}
+\label{fig:model}
+\end{figure*}

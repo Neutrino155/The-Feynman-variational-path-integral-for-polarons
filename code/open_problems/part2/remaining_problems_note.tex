@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+% same macros as the review, so that sections can be pasted in
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\vq}{\mathbf q}
+\newcommand{\vr}{\mathbf r}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+
+\title{\textbf{The remaining open problems: results}\\[4pt]\large Second working note to accompany \emph{The Feynman variational path integral for polarons}}
+\author{Prepared for B.\ A.\ A.\ Martin}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This note works through the items that the review's open-problems subsection (\S17.2) still lists as open. Five are settled here, three of them in the negative. (1) \emph{Trial action.} The stationarity equations of the best quadratic trial action (Rosenfelder--Schreiber) are the Matsubara form of Thornber's self-consistent closure. Continuing the optimal Gaussian to real time is therefore not a separate route: it gives Thornber's spectra. We continue it without ill-conditioning, by solving the equations on rotated contours, and confirm the identity numerically at $\alpha=1$, $5.25$ and $6.5$. The rotation converges at every coupling, which fixes the $\alpha=8$ failure of the real-time iteration. At $\alpha=8$, however, the optimal Gaussian has nearly undamped internal lines at $5.9$ and $8.2\,\omega_0$ instead of DiagMC's broad band. The Gaussian class is exhausted, and the remaining discrepancy needs non-Gaussian physics. (2) \emph{Sharper bounds.} For one carrier the phonon-side bound with the free phonon measure is \emph{exact} in the thermodynamic limit at every temperature. It therefore cannot be ``evaluated'' as an improvement on Feynman: evaluating it is equivalent to solving the problem. (3) \emph{Many carriers.} On open one-dimensional chains, $\ln\det(1+B[x])$ is convex in the phonon path (Karlin--McGregor), which gives a deterministic, sign-free lower bound on $\E_Q\ln\det(1+B)$ and hence a deterministic upper bound on the grand potential. On rings and in two dimensions the determinant can vanish and the route fails. With Coulomb repulsion, the total retarded electron--electron interaction is repulsive at every Matsubara frequency, so no real auxiliary field exists and the phonon-side construction cannot include it. (4) \emph{Lattice.} Every reversible Markov-additive walk has a non-positive velocity autocorrelation, so its mean-square displacement is concave. A reversible trial with directional memory therefore does not exist. (5) \emph{Response theory.} The energy-balance closure is extended to several LO branches and applied to SrTiO$_3$ at 300\,K. Lumping the three branches into one at the highest frequency overestimates the breakdown field by 14\% and underestimates the low-field friction by 17\%. The remaining items, namely multi-phonon corrections, the finite-density benchmarks, transport, a two-temperature variational principle and the kinetics above breakdown, stay open, and we say why.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Trial action: the optimal Gaussian in real time}\label{sec:og}
+
+\subsection{The best quadratic trial is the Matsubara form of Thornber's closure}
+
+Take units $\hbar=m=\omega_0=1$ and $T=0$. The most general translation-invariant quadratic trial action is $S_t=\frac12\int\frac{\dd\omega}{2\pi}\,\omega^2m(\omega)\,|\tilde{\vr}(\omega)|^2$, with a frequency-dependent mass $m(\omega)\ge1$ (Feynman's trial has $m=(\omega^2+v^2)/(\omega^2+w^2)$). Per unit imaginary time, the Jensen--Feynman bound is
+\begin{equation}
+E[m]=\frac{3}{2\pi}\int_0^\infty\dd\omega\,\big[\ln m+m^{-1}-1\big]-\frac{\alpha}{\sqrt\pi}\int_0^\infty\dd u\,\frac{\ee^{-u}}{\sqrt{D(u)}},\qquad
+D(u)=\frac2\pi\int_0^\infty\dd\omega\,\frac{1-\cos\omega u}{\omega^2m(\omega)},\label{eq:Em}
+\end{equation}
+where $D$ is the mean-square displacement per Cartesian component. The first term is the relative entropy per unit time of the trial against the free particle. Setting $\delta E/\delta m^{-1}(\omega)=0$ gives~\cite{RS2001}
+\begin{equation}
+\omega^2m(\omega)=\omega^2+\Pi(\omega),\qquad \Pi(\omega)=\int_0^\infty\dd u\,K(u)\,(1-\cos\omega u),\qquad K(u)=\frac{2\alpha}{3\sqrt\pi}\,\ee^{-u}D(u)^{-3/2}.\label{eq:EL}
+\end{equation}
+Now compare Thornber's closure~\cite{Thornber1971} (review \S9.1). It uses the memory kernel $S(t)=\frac{2\alpha}{3\sqrt\pi}\ee^{-it}G(t)^{-3/2}$ built from the real-time mean-square displacement $G(t)$, and the memory function $\Sigma(\Omega)$ obtained from $S$ determines $\sigma(\Omega)=i/(\Omega-\Sigma)$, which in turn determines $G$. With $G(t)=D(it)$, the kernel is $S(t)=K(it)$. Rotating the $u$-contour in \eqref{eq:EL} onto the imaginary axis gives, formally, $\Pi(-i\Omega+0)=\Omega\,\Sigma(\Omega)$, so $\sigma(\Omega)=i/[\Omega\,m(-i\Omega+0)]$ is the trial's own conductivity.
+\begin{proposition}[proof sketched, verified numerically]\label{prop:og}
+Wherever the optimal $D(u)$ continues analytically to $\Rea u>0$, its continuation $G(t)=D(it)$ is a fixed point of Thornber's real-time closure. ``Continuing the optimal spectral function to real time'' and ``Thornber's self-consistent closure'' are one theory: the real-time and imaginary-time forms of the stationarity condition of the best Gaussian bound.
+\end{proposition}
+\noindent The review's \S8 already notes the kernel relation $S(t)=2\Sigma_{\rm opt}[G](it)$ for a given $G$, and Sels~\cite{Sels2016} observed that the conductivity of a quadratic model is fixed by its memory function. \Cref{prop:og} adds that the two self-consistency loops are the same fixed point. Sels also computed the absorption of the optimum, by a regularised numerical analytic continuation that he describes as ill-conditioned; he found peaks too narrow at strong coupling and slightly too high in frequency. The contour rotation below avoids the ill-conditioning. It places the intermediate-coupling peaks slightly \emph{below} DiagMC, in agreement with Thornber's real-time iteration, which is an independent calculation. Two consequences follow. First, the optimal Gaussian is dissipative. The spectral density of $K$ is continuous above the one-phonon threshold, so $m(-i\Omega+0)$ has an imaginary part for $\Omega>1$. The statement that ``none of these trial models dissipates'' holds for finite sets of fictitious particles but not for the optimal Gaussian. Second, the imaginary-time problem is a minimisation, so its iteration is stable. The non-convergence of the real-time iteration at $\alpha=8$ is a property of that iteration, not of the theory.
+
+\subsection{Numerical solution and real-time continuation}
+
+We solve \eqref{eq:EL} by damped iteration on a $u$-grid ($u=s^2$, $u\le50$) and a logarithmic $\omega$-grid ($10^{-5}$--$10^6$). The singular part $K_0=\frac{2\alpha}{3\sqrt\pi}u^{-3/2}\ee^{-u}$ is handled analytically, using $\int_0^\infty u^{-3/2}\ee^{-u}(1-\cos\omega u)\,\dd u=\sqrt\pi\,[\sqrt{1-i\omega}+\sqrt{1+i\omega}-2]$. The energies reproduce Rosenfelder and Schreiber's table~\cite{RS2001} to $10^{-6}$ for $\alpha\le3$ to $1.3\times10^{-4}$ at $\alpha=8$, and to $5\times10^{-4}$ at $\alpha=10$. Our values are $E=-1.013295$, $-3.135950$, $-5.756640$, $-7.403354$, $-9.706120$ and $-13.49768$ at $\alpha=1$, 3, 5.25, 6.5, 8 and 10, against Feynman's $-1.013031$, $-3.133334$, $-5.748269$, $-7.392028$, $-9.695371$ and $-13.49044$.
+
+For the continuation we solve the same equations on rotated contours, $u=\rho\,\ee^{i\phi}$ and $\omega=\nu\,\ee^{-i\phi}$. Both are analytic in the sector, so the equations keep their form: $D(\rho\ee^{i\phi})=\frac2\pi\ee^{-i\phi}\int\dd\nu\,(1-\cos\rho\nu)/[\nu^2\ee^{-2i\phi}+\Pi]$, and $\Pi(\nu\ee^{-i\phi})=\ee^{i\phi}\int\dd\rho\,K(\rho\ee^{i\phi})(1-\cos\nu\rho)$. Starting from the converged Euclidean solution, we raise $\phi$ in steps to $\phi=1.55$, i.e.\ to within $\epsilon=0.021$ of real time, using Anderson-accelerated iteration (6--24 iterations per step). At angle $\phi=\pi/2-\epsilon$, the spectrum is the retarded one evaluated at $\Omega(1+i\epsilon)$: a Lorentzian smoothing that we remove by linear extrapolation from $\epsilon=0.071$ and $0.021$. The f-sum rule, including the Drude weight $1/m^*$, holds to 1\%.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_optgauss_diagmc.pdf}
+\caption{Optical conductivity at $T=0$: DiagMC (circles; De Filippis \emph{et al.}~\cite{DeFilippis2006}), FHIP/DSG (blue), Thornber's real-time closure (red dashed; not converged at $\alpha=8$, so not shown), and the optimal Gaussian continued by contour rotation (green; $\epsilon\to0$ extrapolation, raw $\epsilon=0.021$ at $\alpha=8$).}
+\label{fig:og}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{c lccc c}
+\toprule
+$\alpha$ & & peak & height & FWHM & rel.\ $L_1$ from DiagMC\\
+\midrule
+1 & DiagMC & 1.33 & 0.122 & 1.54 & --\\
+ & Thornber, real-time iteration & 1.33 & 0.136 & 1.29 & 0.07\\
+ & optimal Gaussian, continued & 1.33 & 0.135 & 1.31 & 0.07\\
+5.25 & DiagMC & 3.67 & 0.313 & 2.82 & --\\
+ & Thornber, real-time iteration & 3.19 & 0.426 & 1.76 & 0.22\\
+ & optimal Gaussian, continued & 3.21 & 0.433 & 1.73 & 0.21\\
+6.5 & DiagMC & 4.55 & 0.327 & 2.90 & --\\
+ & Thornber, real-time iteration & 4.02 & 0.744 & 0.83 & 0.45\\
+ & optimal Gaussian, continued & 4.08 & 0.784 & 0.80 & 0.48\\
+8 & DiagMC & 7.06 & 0.265 & 4.64 & --\\
+ & FHIP & 10.32 & 0.857 & 0.33 & 1.09\\
+ & optimal Gaussian, continued ($\epsilon=0.021$) & 5.86 & 1.50 & 0.32 & 0.77\\
+\bottomrule
+\end{tabular}
+\caption{The two routes agree at $\alpha\le6.5$ to within the residual continuation error ($\lesssim5\%$ in peak height), as \cref{prop:og} predicts.}
+\label{tab:og}
+\end{table}
+
+\paragraph{What this settles.} (i) The continuation route of the review's outlook is Thornber's closure, so it inherits that closure's red shift and narrow peak (\cref{tab:og}). (ii) At $\alpha=8$, where the real-time iteration fails, the continued optimal Gaussian exists. Its spectrum has lines near $5.9$, $8.2$ and $10\,\omega_0$, whose heights keep growing as $\epsilon\to0$ (0.25, 0.52 and 1.50 at $\epsilon=0.17$, $0.07$ and $0.02$): the internal excitations of the self-trapped Gaussian are almost undamped. The DiagMC band ($\mathrm{FWHM}=4.6\,\omega_0$) is a Franck--Condon envelope~\cite{DeFilippis2006}, which no Gaussian process can produce. These narrow lines are also why the real-time iteration fails to converge. (iii) The Gaussian class is therefore exhausted: the best rigorous Gaussian bound, continued exactly, still misses the strong-coupling spectrum. Further progress needs non-Gaussian corrections (the second direction of the outlook). The extended memory-function results of De Filippis \emph{et al.}~\cite{DeFilippis2006} remain the benchmark.
+
+%======================================================================
+\section{Sharper bounds: the phonon-side bound for one carrier is exact}\label{sec:onecarrier}
+
+The review's outlook proposes evaluating the phonon-side bound of \S14.4 for a single Fr\"ohlich polaron at intermediate $\alpha$, as a candidate for a rigorous, extensive improvement on Feynman. For one carrier, the bound with $Q$ the free phonon path measure $P$ reads
+\begin{equation}
+F\le F_{\rm ph}-\beta^{-1}\,\E_P\ln\Tr_e B[x],\qquad\text{while}\qquad F=F_{\rm ph}-\beta^{-1}\ln\E_P\Tr_eB[x].
+\end{equation}
+Here $\Tr_eB[x]=\int\mathcal D\vr\,\ee^{-S_0[\vr]+\int\dd\tau\,x(\vr(\tau),\tau)}$ is the Feynman--Kac weight of the electron in the phonon field $x$.
+\begin{proposition}\label{prop:exact}
+For fixed $\beta$ and volume $V\to\infty$, the gap $\beta^{-1}(\ln\E_PX-\E_P\ln X)$, with $X=\Tr_eB/V$, tends to zero. The phonon-side bound with $Q=P$ is therefore exact for one carrier, at every temperature, in the thermodynamic limit.
+\end{proposition}
+\noindent\emph{Proof sketch.} (a) A lower bound: Jensen's inequality for the free-electron measure gives $\ln X\ge\ln X_0+\avg{\int x\rho}_0=\ln X_0$, because the free density is uniform and the Fr\"ohlich field has no $\vq=0$ component. So $\ln X$ is bounded below by a constant. (b) Concentration: $X$ is a spatial average of the local weights $W(\vr_0)$ of paths started at $\vr_0$. Their covariance $\E[W(\vr)W(\vr')]-\E W^2$ is the weight of two replicas coupled by the induced interaction, which decays as $|\vr-\vr'|^{-1}$ at large separation. Hence $\mathrm{Var}X/(\E X)^2=O(\beta V^{-1/3})+O(\ee^{\beta\Delta_2}/V)$, where $\Delta_2$ is the binding energy of the replica pair. (c) Points (a) and (b), with $X/\E X\to1$ in $L^2$, give $\E\ln X-\ln\E X\to0$. $\square$
+
+\noindent So for one carrier, the phonon-side bound is not a computable improvement: evaluating it is solving the problem. In a finite box it becomes the quenched free energy of a directed polymer in a Gaussian random environment. That equals the annealed (exact) value only when $V\gg\ee^{\beta\Delta_2}$, so any Monte Carlo evaluation at large $\beta$ is biased by finite-volume replica binding. The bound is useful only at finite density, where its gap is extensive and the optimisation over $Q$ matters. Within single-polaron Jensen bounds, the best rigorous and extensive result remains the optimal quadratic trial of \cref{sec:og}, which improves on Feynman by 0.03--0.15\% for $\alpha=1$--$10$. A rigorous, extensive bound beyond the Gaussian class remains open.
+
+%======================================================================
+\section{Many carriers}\label{sec:many2}
+
+\subsection{A deterministic lower bound on $\E_Q\ln\det(1+B)$ in one dimension}
+
+\begin{proposition}\label{prop:convex}
+Let $B[x]=\prod_{l=1}^{L}\big(\ee^{\Delta\tau\,\mathrm{diag}(x_l)}\ee^{-\Delta\tau K}\big)$, where $K$ is a nearest-neighbour hopping matrix on an open chain with any on-site energies. Then $\ln\det(1+B[x])$ is a convex function of the phonon path $x=(x_{il})$, and for any trial measure $Q$
+\[\E_Q\ln\det(1+B[x])\ge\ln\det\big(1+B[\E_Qx]\big).\]
+\end{proposition}
+\noindent\emph{Proof.} $\ee^{-\Delta\tau K}$ is totally non-negative (Karlin--McGregor~\cite{KarlinMcGregor1959}; a gauge transformation fixes the sign of the hopping on a chain), and so are the positive diagonal factors. Expanding $\det(1+B)=\sum_S\det B_{SS}$ and applying Cauchy--Binet across the time slices writes it as $\sum_\gamma w_\gamma\,\ee^{\langle x,n_\gamma\rangle}$. Here $\gamma=(S_1,\dots,S_L)$ runs over sequences of occupied sets, $w_\gamma=\prod_l\det(\ee^{-\Delta\tau K})_{S_{l+1}S_l}\ge0$, and $n_\gamma$ is the occupation history: these are the non-intersecting world lines of Lindstr\"om--Gessel--Viennot~\cite{GesselViennot1985}. A log-sum-exp of linear functions is convex, and Jensen's inequality does the rest. $\square$
+
+\noindent With Gaussian $Q$ of mean $\bar x$, the proposition gives the deterministic bound
+\[\Omega\le\Omega_{\rm ph}+\beta^{-1}\inf_{\bar x}\Big[\KL(P_{\bar x}\Vert P)-2\ln\det(1+B[\bar x])\Big],\]
+which is (time-dependent) Hartree theory: rigorous, sign-free and free of sampling. On the Holstein dimer of the first note it lies $0.036$ above the exact grand potential at $g=0.3$, and $0.16$--$0.32$ above it at $g=0.8$--$1.5$ ($\beta=4$, 10). The Monte Carlo phonon-side bound gaps are $4\times10^{-4}$--$0.09$. Fluctuations, which make the stochastic bound exact to $O(g^2)$, are lost, so the deterministic bound is a floor rather than a replacement.
+
+\paragraph{Beyond one dimension it fails.} Random tests (300--400 phonon paths per lattice, central differences, numerically stabilised products) find the second derivative of $\ln\det(1+B)$ non-negative to $10^{-11}$ on open chains of 4--10 sites. On rings of 5--6 sites and on an open $3\times3$ square lattice it is negative, and $\det(1+B[x])$ vanishes for some real paths. So the convexity route, and with it any deterministic Jensen-type lower bound, is limited to sign-free one-dimensional geometries. This also makes the 1D open Holstein chain the natural first finite-density benchmark (against DMRG and DQMC), which we have not yet run.
+
+\subsection{Coulomb repulsion: an obstruction}
+Integrating out the phonons of the Fr\"ohlich model with Coulomb repulsion gives the retarded electron--electron interaction
+\[
+V_{\rm eff}(\vq,\nu_n)=\frac{4\pi e^2}{q^2}\Big[\frac1{\varepsilon_0}+\Big(\frac1{\varepsilon_\infty}-\frac1{\varepsilon_0}\Big)\frac{\nu_n^2}{\nu_n^2+\omega_0^2}\Big]>0\quad\text{for all }\vq,\nu_n,
+\]
+which is repulsive at every Matsubara frequency. A Hubbard--Stratonovich representation with a real auxiliary field needs a negative-definite kernel. Here the field must be imaginary, $\det(1+B)$ becomes complex, and the weight on auxiliary paths is not a probability density, so the Gibbs--Donsker--Varadhan step is unavailable. The phonon-side construction cannot include Coulomb repulsion. The worldline bound of Brosens, Klimin and Devreese~\cite{BKD2005}, which antisymmetrises in configuration space, is the route that does.
+
+\subsection{Coherent-state formulation}
+The phonons couple only through their coordinates. Integrating the momenta out of the coherent-state path integral therefore returns the Gaussian coordinate measure $P$ of the phonon-side bound, and the two formulations give the same bound. The coherent-state measure itself is complex, so the Gibbs inequality cannot be applied there directly. A genuinely different coherent-state bound would arise only for momentum-dependent couplings (e.g.\ Peierls with phonon momenta), where the reduction fails.
+
+%======================================================================
+\section{Lattice: no reversible walk has directional memory}\label{sec:nogo}
+
+Let $(h_t,X_t)$ be a Markov-additive walk: a hidden state $h$ on a finite set, with jumps $a\to b$ that displace the electron by $d$ at rate $L_{ab}(d)$. It is \emph{reversible} if $\pi_aL_{ab}(d)=\pi_bL_{ba}(-d)$. This is the condition that makes the symmetrised tilted generator $\mathsf S(k)=\Pi^{1/2}\mathsf L(k)\Pi^{-1/2}$ Hermitian, and it holds for the reversible memory walk of review \S10.9.
+\begin{proposition}\label{prop:nogo}
+For a reversible Markov-additive walk in its stationary state,
+\[
+\avg{X_t^2}=b\,t-2\int_0^t\dd s\,(t-s)\,\big\Vert\ee^{s\mathsf S_0/2}\mathsf A\psi\big\Vert^2,\qquad b=\sum_{a,b,d}\pi_aL_{ab}(d)\,d^2,
+\]
+where $\psi=\sqrt\pi$, $\mathsf S_0=\mathsf S(0)\le0$, and $\mathsf A_{ab}=\sum_dd\sqrt{\pi_b/\pi_a}\,L_{ba}(d)$ is real antisymmetric. Hence the velocity autocorrelation is non-positive at all $s>0$, $\avg{X_t^2}$ is concave in $t$, and $D_{\rm eff}\le b/2$.
+\end{proposition}
+\noindent\emph{Proof.} Expand $\avg{\psi|\ee^{t\mathsf S(k)}|\psi}$ to second order in $k$. Reversibility makes $\mathsf S(k)$ Hermitian, so the first-order part $ik\mathsf A$ has $\mathsf A$ antisymmetric. The cross term is then $\avg{\psi|\mathsf A\,\ee^{s\mathsf S_0}\mathsf A|\psi}=-\Vert\ee^{s\mathsf S_0/2}\mathsf A\psi\Vert^2\le0$. $\square$
+
+\noindent A check on 200 random reversible walks with 2--6 hidden states and jumps of up to two sites finds $\max_s C(s)\le10^{-17}$. Directional memory, an electron that drags its trap and keeps going, is a \emph{positive} velocity correlation. The proposition rules it out in the reversible class, which is why the reversible walk of review \S10.9 gives no gain at weak coupling. Persistence needs a hidden direction variable that flips sign under time reversal, i.e.\ reversibility up to an involution $J$. The generator is then $J$-self-adjoint rather than Hermitian, and positivity of the real-time spectral function is no longer automatic. The well-posed open problem is therefore: \emph{find a $J$-reversible memory walk whose continued spectral function is positive}. The items ``its real-time spectra'' and ``self-consistent optimisation of such trials'' should be restated for that class.
+
+%======================================================================
+\section{Response theory: several LO branches}\label{sec:multi}
+
+With branches $(\alpha_j,\omega_j)$ the Fr\"ohlich action is a sum, $S_{\rm int}=-\sum_j\frac{\alpha_j\omega_j^{3/2}}{\sqrt8}\iint\dd\tau\dd\sigma\,\ee^{-\omega_j|\tau-\sigma|}/|\vr(\tau)-\vr(\sigma)|$, in units of a reference frequency. Force and power are additive. Branch $j$ is evaluated in its own units, with $V_j=V/\sqrt{\omega_j}$, $G_j(s)=\omega_jG(s/\omega_j)$, $\beta_j=\omega_j\beta$, and converted back as $F=\sum_j\omega_j^{3/2}F_j$ and $P=\sum_j\omega_j^2P_j$. A single Feynman trial is optimised against the summed \=Osaka functional. The code reproduces the one-branch results exactly, and the scaling check $(\alpha,\omega=2)\leftrightarrow(\alpha,\omega=1)$ holds to $10^{-6}$.
+
+For SrTiO$_3$ at 300\,K we use $\hbar\omega_j=21.2$, $58.4$ and $98.7$\,meV with $\alpha_j=0.013$, $0.414$ and $1.578$ (Devreese \emph{et al.}~\cite{Devreese2010}), in units of $\omega_3$, where $\beta\hbar\omega_3=3.82$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{l ccc c}
+\toprule
+model & low-field $eE/V$ & $eE_{\max}$ (energy balance) & $V$ at max & $T_e/T$ at max\\
+\midrule
+three branches & 0.527 & 1.452 & 1.14 & 5.1\\
+all $\alpha$ at $\omega_3$ ($\alpha=2.005$) & 0.435 & 1.653 & 1.14 & 4.7\\
+$\omega_3$ branch only & 0.307 & 1.261 & 1.14 & 4.4\\
+\bottomrule
+\end{tabular}
+\caption{SrTiO$_3$, 300\,K, energy-balance closure with $(v,w)$ at the lattice temperature. Units: $\hbar\omega_3/l_3$ for force, $l_3\omega_3$ for velocity, where $l_3=\sqrt{\hbar/m_b\omega_3}$; one force unit corresponds to $1.12\times10^8\sqrt{m_b/m_e}$\,V/m. $V$-grid spacing $0.17$.}
+\label{tab:sto}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_sto_breakdown.pdf}
+\caption{SrTiO$_3$ at 300\,K. Left: friction force against drift velocity, Thornber--Feynman (dashed) and with energy balance (solid). Right: electron temperature.}
+\label{fig:sto}
+\end{figure}
+
+\noindent The low-lying branches matter at room temperature because they are thermally populated. Lumping all the coupling into the top branch underestimates the low-field friction by 17\% (overestimating the mobility by 21\%) and overestimates the breakdown field by 14\%. Dropping the lower branches underestimates the breakdown field by 13\%. In all three models, energy balance lowers the breakdown field by a factor $1.95$--$1.99$ relative to the Thornber--Feynman maxima ($2.83$, $3.15$ and $2.51$ at $V\approx4.2$--$4.6$; \cref{fig:sto}). The weak electron cooling found in the first note also appears here ($T_e/T$ down to 0.95 with three branches and 0.89 lumped, near $V\approx0.4$).
+
+%======================================================================
+\section{What remains open, and why}\label{sec:open2}
+\begin{itemize}
+\item \emph{Non-Gaussian, multi-phonon corrections to the closure.} \Cref{sec:og} shows these are necessary. Second-cumulant corrections to Jensen are not bounds, and the systematic option, a memory function with multi-phonon vertices in the style of De Filippis \emph{et al.}, is a project of its own.
+\item \emph{A two-temperature variational principle.} Re-minimising $(v,w)$ at $T_e$ is a Jensen bound for an auxiliary \emph{equilibrium} ensemble. A steady state driven far from equilibrium has no Gibbs variational principle in general, so a genuine principle would have to come from a large-deviation (Donsker--Varadhan) functional for the driven path measure. We know of no tractable form.
+\item \emph{Kinetics above breakdown.} This needs the distribution's runaway tail, which a drifted Gaussian cannot represent.
+\item \emph{Finite-density benchmarks and transport.} The 1D open Holstein chain against DMRG/DQMC is now the natural first test (\cref{prop:convex} gives a deterministic floor there). The Fr\"ohlich electron gas also needs Coulomb repulsion, which \S\ref{sec:many2} shows is out of reach of the phonon-side bound.
+\end{itemize}
+
+\section*{Code}
+The scripts are in the project folder, \texttt{open\_problems/part2/}. \texttt{euclid.py} solves the optimal Gaussian. \texttt{rot.py} and \texttt{rot2.py} do the rotated-contour continuation (Anderson-accelerated), and \texttt{compare2.py} makes \cref{fig:og}. \texttt{convex.py}, \texttt{convex2.py} and \texttt{mfdimer.py} test convexity and compute the deterministic dimer bound. \texttt{mapcheck.py} checks \cref{prop:nogo}, and \texttt{ebmulti.py} and \texttt{run\_sto.py} compute the multi-branch energy balance.
+
+\begin{thebibliography}{99}\small
+\bibitem{RS2001} R.~Rosenfelder and A.~W.~Schreiber, ``On the best quadratic approximation in Feynman's path integral treatment of the polaron'', Phys.\ Lett.\ A \textbf{284}, 63 (2001), doi:10.1016/S0375-9601(01)00287-0; arXiv:cond-mat/0011332.
+\bibitem{Sels2016} D.~Sels, ``Dynamic polaron response from variational imaginary time evolution'', arXiv:1605.04998 (2016).
+\bibitem{Thornber1971} K.~K.~Thornber, ``Linear and nonlinear electronic transport in electron--phonon systems: self-consistent approach within the path-integral formalism'', Phys.\ Rev.\ B \textbf{3}, 1929 (1971), doi:10.1103/PhysRevB.3.1929.
+\bibitem{DeFilippis2006} G.~De~Filippis, V.~Cataudella, A.~S.~Mishchenko, C.~A.~Perroni and J.~T.~Devreese, Phys.\ Rev.\ Lett.\ \textbf{96}, 136405 (2006), doi:10.1103/PhysRevLett.96.136405.
+\bibitem{KarlinMcGregor1959} S.~Karlin and J.~McGregor, ``Coincidence probabilities'', Pacific J.\ Math.\ \textbf{9}, 1141 (1959), doi:10.2140/pjm.1959.9.1141.
+\bibitem{GesselViennot1985} I.~Gessel and G.~Viennot, ``Binomial determinants, paths, and hook length formulae'', Adv.\ Math.\ \textbf{58}, 300 (1985), doi:10.1016/0001-8708(85)90121-5.
+\bibitem{BKD2005} F.~Brosens, S.~N.~Klimin and J.~T.~Devreese, Phys.\ Rev.\ B \textbf{71}, 214301 (2005), doi:10.1103/PhysRevB.71.214301.
+\bibitem{Devreese2010} J.~T.~Devreese, S.~N.~Klimin, J.~L.~M.~van~Mechelen and D.~van~der~Marel, ``Many-body large polaron optical conductivity in SrTi$_{1-x}$Nb$_x$O$_3$'', Phys.\ Rev.\ B \textbf{81}, 125119 (2010), doi:10.1103/PhysRevB.81.125119.
+\end{thebibliography}
+\end{document}
