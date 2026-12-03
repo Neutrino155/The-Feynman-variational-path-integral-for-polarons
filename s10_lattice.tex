@@ -124,7 +124,9 @@ where $\E_Q$ is the stationary average under the trial (per unit time). The firs
 
 \paragraph{Cost.} $\sum_{\ve}c(J')=2n\big(J'\ln\frac{J'}{J}-J'+J\big)$, so $-2nJ+2nc(J')=-2nJ'\big(1+\ln\frac{J}{J'}\big)$.
 
-\paragraph{Return probability.} The displacement after time $u$ has characteristic function $\E_Q[\ee^{i\vq\cdot(X_u-X_0)}]=\exp[-uJ'\tilde\epsilon_{\vq}]$, where $\tilde\epsilon_{\vq}=\sum_{\ve}(1-\ee^{i\vq\cdot\ve})=2\sum_i(1-\cos q_i)$; each jump direction is an independent Poisson process. Inverting at the origin,
+\paragraph{Return probability.} Each jump direction is an independent Poisson process, so the displacement after time $u$ has characteristic function
+\[\E_Q\big[\ee^{i\vq\cdot(X_u-X_0)}\big]=\exp\big[-uJ'\tilde\epsilon_{\vq}\big],\qquad\tilde\epsilon_{\vq}=\sum_{\ve}(1-\ee^{i\vq\cdot\ve})=2\sum_i(1-\cos q_i).\]
+Inverting at the origin,
 \begin{equation}
 p(u)=\frac1N\sum_{\vq}\ee^{-uJ'\tilde\epsilon_{\vq}}=\big[\ee^{-2J'u}I_0(2J'u)\big]^n,
 \end{equation}
@@ -342,7 +344,7 @@ In 1D the $\vq$-integral is done on the energy shell: for each $k$ the final mom
 
 \paragraph{Memory walks in real time.} For a Markov-additive trial the electron correlator is built from the tilted generator. In imaginary time, between the two current-vertex insertions, the trial evolves as $\ee^{\tau\mathsf M(\vq)}$. Writing $-\mathsf M(\vq)=\sum_m\nu_m(\vq)\,\mathsf P_m(\vq)$ in terms of its eigenvalues and spectral projectors, every trial correlator is a sum $\sum_mc_m(\vq)\ee^{-\tau\nu_m(\vq)}$, and the continuation $\tau\to it$ gives transitions at $\Omega=\pm\omega_0+\Rea\nu_m(\vq)$. The relaxation rates of the hidden state thus act as internal excitation energies, opening multi-phonon-like channels in a narrow band, exactly as $v$ does for Feynman's model. If the trial is time-reversal symmetric (reversible), $\mathsf M(\vq)$ is similar to a Hermitian matrix, the $\nu_m$ are real and non-negative, and the $c_m$ are non-negative: the trial then defines a positive spectral function, and the continuation is a bona fide set of transition energies with weights. The memory walk above is not reversible, because its rates after a jump depend on the jump's direction, which breaks detailed balance on the joint $(X,s)$ space; accordingly its $\mathsf M(\vq)$ has complex eigenvalues at large $q$; its continuation contains damped oscillations rather than sharp lines. A reversible construction is given next.
 
-\paragraph{A reversible memory walk.} A reversible trial with the strong-coupling physics of the memory walk can be built from a hidden state $s\in\{-d_{\max},\dots,d_{\max}\}\cup\{\mathrm f\}$: $s=d$ means the electron is $d$ sites from a trap (the distorted site) and $s=\mathrm f$ means free. Give each state an energy, $V_d=\varepsilon|d|+2d^2\,\mathbf 1_{|d|>1}$ and $V_{\mathrm f}$, and let every transition $a\to b$ occur at rate $r(a\to b)=\lambda_{ab}\ee^{-(V_b-V_a)/2}$ with $\lambda_{ab}=\lambda_{ba}$. The moves are hops $d\to d\pm1$ (base $\lambda$), escape and entry at $|d|=d_{\max}$ ($\mathrm f\leftrightarrow\pm d_{\max}$, base $\lambda$), free hops (base $\lambda_{\mathrm f}$), and capture and release $\mathrm f\leftrightarrow0$ without moving (base $\kappa$). The joint process then satisfies detailed balance with respect to $\pi_s\propto\ee^{-V_s}$.
+\paragraph{A reversible memory walk.} A reversible trial with the strong-coupling physics of the memory walk can be built from a hidden state $s\in\{-d_{\max},\dots,d_{\max}\}\cup\{\mathrm f\}$: $s=d$ means the electron is $d$ sites from a trap (the distorted site) and $s=\mathrm f$ means free. Give each state an energy, $V_d=\varepsilon|d|+2d^2\,\mathbf 1_{|d|>1}$ and $V_{\mathrm f}$, and let every transition $a\to b$ occur at rate $r(a\to b)=\lambda_{ab}\ee^{-(V_b-V_a)/2}$ with $\lambda_{ab}=\lambda_{ba}$. The moves are hops $d\to d\pm1$ (base $\lambda$), escape and entry at $|d|=d_{\max}$ ($\mathrm f\leftrightarrow\pm d_{\max}$, base $\lambda$), free hops (base $\lambda_{\mathrm f}$), and capture and release $\mathrm f\leftrightarrow0$ without moving (base $\kappa$). The joint process then satisfies detailed balance with respect to $\pi_s\propto\ee^{-V_s}$ (\cref{fig:revwalk}, top).
 \begin{proposition}\label{prop:revwalk}
 For this walk $\mathsf H(\vq)=\mathsf S\mathsf M(\vq)\mathsf S^{-1}$, with $\mathsf S=\mathrm{diag}(\pi^{1/2})$, is Hermitian and negative semi-definite for every $\vq$. Hence the $\nu_m(\vq)$ are real and non-negative, the weights $c_m(\vq)=|\langle\pi^{1/2}|\psi_m\rangle|^2$ are non-negative, and the continuation $u\to it$ gives a positive spectral function.
 \end{proposition}
@@ -350,7 +352,26 @@ For this walk $\mathsf H(\vq)=\mathsf S\mathsf M(\vq)\mathsf S^{-1}$, with $\mat
 Detailed balance, $\pi_ar(a\to b;\Delta x)=\pi_br(b\to a;-\Delta x)$, gives
 \[\mathsf H_{ab}=\sum_{\Delta x}\sqrt{r(a\to b;\Delta x)\,r(b\to a;-\Delta x)}\,\ee^{iq\Delta x}=\overline{\mathsf H_{ba}}.\] The diagonal is independent of $q$ and $|\mathsf H(q)_{ab}|\le\mathsf H(0)_{ab}$ off the diagonal, so $v^\dagger\mathsf H(q)v\le|v|^{\mathsf T}\mathsf H(0)|v|\le0$, since $\mathsf H(0)$ is the symmetrised generator.
 \end{proof}
-With $d_{\max}=3$ (six parameters) the bound is the memory-walk formula of \cref{sec:memwalk} with this $\mathsf M(q)$. \Cref{tab:revwalk} compares it with Trials I and III for the 1D Holstein model at $\gamma=1$. At strong coupling ($\alpha_H\ge2$) it matches the memory walk to within $0.15\%$, and equals it at $\alpha_H=4$: virtual hopping is captured by a trap with $\varepsilon\approx4$--5 and needs no directional memory. At $\alpha_H\le1.5$ it gives no improvement over Trial I, because the weak-coupling gain comes from remembering the direction of the last jump, which is what breaks reversibility. The following result shows that no reversible trial can have that physics.
+With $d_{\max}=3$ (six parameters) the bound is the memory-walk formula of \cref{sec:memwalk} with this $\mathsf M(q)$. \Cref{tab:revwalk} compares it with Trials I and III for the 1D Holstein model at $\gamma=1$. At strong coupling ($\alpha_H\ge2$) it matches the memory walk to within $0.15\%$, and equals it at $\alpha_H=4$: virtual hopping is captured by a trap with $\varepsilon\approx4$--5 and needs no directional memory. At $\alpha_H\le1.5$ it gives no improvement over Trial I, because the weak-coupling gain comes from remembering the direction of the last jump, which is what breaks reversibility. \Cref{fig:revwalk} (bottom) compares the continued spectral weights of the two trials: those of the reversible walk are non-negative, as the proposition requires, while the memory walk has a branch of negative weight at weak coupling. The following result shows that no reversible trial can have the weak-coupling physics of directional memory.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1cm,st/.style={circle,draw=navy,very thick,fill=navy!8,minimum size=0.85cm,font=\footnotesize,inner sep=0pt}]
+\foreach \d in {-3,...,3} {\node[st,fill=navy!\the\numexpr 8+30*(3-\ifnum\d<0 -\d\else\d\fi)/3\relax] (s\d) at (\d,0) {$\d$};}
+\node[st,draw=leaf,fill=leaf!10] (f) at (0,2.1) {$\mathrm f$};
+\foreach \a/\b in {-3/-2,-2/-1,-1/0,0/1,1/2,2/3} \draw[<->,thick,brick] (s\a) -- (s\b);
+\node[brick,font=\footnotesize] at (0,-0.62) {$X\to X\pm1$, base $\lambda$};
+\draw[<->,thick,amber] (s3) to[bend right=25] node[pos=0.35,right=3pt,font=\footnotesize]{escape/entry, $\lambda$} (f);
+\draw[<->,thick,amber] (s-3) to[bend left=25] (f);
+\draw[<->,thick,slate,dashed] (s0) -- node[left,font=\footnotesize,fill=white,inner sep=1pt]{capture/release, $\kappa$ (no move)} (f);
+\draw[->,thick,leaf] (f) to[out=60,in=120,looseness=6] node[above,font=\footnotesize]{free hops, $\lambda_{\mathrm f}$} (f);
+\node[font=\footnotesize,text=slate] at (0,-1.15) {energies $V_d=\varepsilon|d|+2d^2\mathbf 1_{|d|>1}$, $V_{\mathrm f}$; rates $\lambda_{ab}\ee^{-(V_b-V_a)/2}$};
+\end{tikzpicture}
+
+\includegraphics[width=0.92\textwidth]{figs/walk_spectra.pdf}
+\caption{Top: hidden states of the reversible memory walk ($d_{\max}=3$). State $d$ is the electron's distance from the trap (shading: depth of the trap energy); $\mathrm f$ is the free state. Every move has a reverse with rates related by detailed balance. Bottom: continued spectral weights $c_m(\vq)$ at rates $\nu_m(\vq)$ of the optimal trials for the 1D Holstein model ($\gamma=1$), marker area proportional to $|c_m|$. All weights of the reversible walk are non-negative (\cref{prop:revwalk}), so its real-time continuation is a positive spectral function. The memory walk at $\alpha_H=1$ has a branch with negative weight near the zone boundary (total $0.16$), so its continuation is not a spectral function. At $\alpha_H=2$ both trials are dominated by the trap and nearly coincide, as do their energies (\cref{tab:revwalk}).}
+\label{fig:revwalk}
+\end{figure}
 
 \begin{table}[htbp]
 \centering\small

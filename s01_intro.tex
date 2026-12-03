@@ -159,7 +159,39 @@ Year & Authors & Contribution\\
 
 \subsection{Organisation of this paper}
 
-The paper has five parts.
+The paper has five parts. \Cref{fig:roadmap} places each section on two axes: continuum or lattice, and imaginary (equilibrium) or real (dynamical) time.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=1cm,sec/.style={card=#1,minimum width=3.3cm,minimum height=0.62cm,font=\footnotesize}]
+\fill[navy!4] (-0.2,-0.2) rectangle (7.3,4.6); \fill[leaf!5] (7.5,-0.2) rectangle (15.0,4.6);
+\node[font=\bfseries\small] at (3.55,4.95) {continuum (Gaussian trials)};
+\node[font=\bfseries\small] at (11.25,4.95) {lattice (jump-process trials)};
+\draw[densely dashed,slate] (-0.4,2.2) -- (15.2,2.2);
+\node[rotate=90,font=\bfseries\small] at (-0.75,3.4) {imaginary time};
+\node[rotate=90,font=\bfseries\small] at (-0.75,1.0) {real time};
+\node[sec=slate] at (1.75,3.95) {\S\ref{sec:models} models};
+\node[sec=slate] at (5.35,3.95) {\S\ref{sec:pathint} path integrals};
+\node[sec=navy] at (1.75,3.2) {\S\ref{sec:jensen} Jensen, Gaussians};
+\node[sec=navy] at (5.35,3.2) {\S\ref{sec:free} free energy, mass};
+\node[sec=navy] at (3.55,2.5) {\S\ref{sec:beyond} improving the bound};
+\node[sec=brick] at (1.75,1.6) {\S\ref{sec:realtime} influence functional};
+\node[sec=brick] at (5.35,1.6) {\S\ref{sec:response} Kubo, FHIP};
+\node[sec=brick] at (3.55,0.85) {\S\ref{sec:dynamics} self-consistency, fields};
+\node[sec=brick] at (3.55,0.15) {\S\ref{sec:beyondMB} many-carrier transport};
+\node[sec=leaf] at (9.45,3.6) {\S\ref{sec:lattice} jump-process bound};
+\node[sec=leaf] at (13.05,3.6) {\S\ref{sec:many} many electrons};
+\node[sec=leaf] at (11.25,2.75) {\S\ref{sec:prob} probability, ML};
+\node[sec=amber] at (9.45,1.6) {\S\ref{sec:blips} sojourns, blips};
+\node[sec=amber] at (13.05,1.6) {\S\ref{sec:latcond} lattice conductivity};
+\node[sec=amber] at (11.25,0.6) {\S\ref{sec:peierls} Holstein--Peierls};
+\draw[<->,thick,slate] (5.45,2.5) -- node[above,font=\scriptsize,fill=white,inner sep=1pt]{effective-mass limit $a\to0$} (9.55,2.5);
+\end{tikzpicture}
+\caption{Roadmap of the paper. Columns: continuum models with Gaussian trial actions, and lattice models with jump-process trial measures (the many-electron and probabilistic sections, which span both, are drawn on the right). Rows: imaginary time (thermodynamics and bounds) and real time (dynamics and transport). The lattice family reduces to the continuum one in the effective-mass limit $a\to0$ (\cref{fig:hierarchy}).}
+\label{fig:roadmap}
+\end{figure}
+
+
 \begin{itemize}
 \item \textbf{Part I} builds the Hamiltonians (\cref{sec:models}) and their imaginary-time path integrals, and integrates out the phonons (\cref{sec:pathint}).
 \item \textbf{Part II} is variational thermodynamics: the Feynman--Jensen inequality and the general Gaussian trial action (\cref{sec:jensen}), free energies, masses and radii (\cref{sec:free}), and improvements to the bound (\cref{sec:beyond}).

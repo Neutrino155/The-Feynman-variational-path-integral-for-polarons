@@ -103,7 +103,30 @@ whose stationary point is the Hartree--Fock self-energy with the retarded vertex
 
 \subsection{A phonon-side bound for spin-balanced electrons}\label{sec:phononbound}
 
-The worldline bound of Brosens, Klimin and Devreese integrates out the phonons and applies Jensen's inequality to the electron paths~\cite{Brosens2005}. For spin-$\frac12$ electrons with a spin-independent density coupling there is a mirror-image construction: integrate out the electrons exactly and apply the Gibbs principle of \cref{sec:prob} to the phonon paths. We are not aware of an earlier statement of it in this form; absence from a literature search is not proof of novelty.
+The worldline bound of Brosens, Klimin and Devreese integrates out the phonons and applies Jensen's inequality to the electron paths~\cite{Brosens2005}. For spin-$\frac12$ electrons with a spin-independent density coupling there is a mirror-image construction: integrate out the electrons exactly and apply the Gibbs principle of \cref{sec:prob} to the phonon paths (\cref{fig:mirror}). We are not aware of an earlier statement of it in this form; absence from a literature search is not proof of novelty.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={card=#1,minimum width=4.6cm,minimum height=0.8cm,font=\small,align=center}]
+\node[font=\bfseries\small] at (0,3.4) {Feynman, Brosens--Klimin--Devreese};
+\node[font=\bfseries\small] at (8,3.4) {phonon-side bound (\cref{prop:mpbound})};
+\node[box=amber] (p1) at (0,2.4) {phonons: Gaussian, linear coupling};
+\node[box=navy] (e1) at (0,0.9) {electron paths $\vr(\tau)$\\weight $\ee^{-S_{\text{kin}}+\mathcal S[\vr]}$};
+\node[box=leaf] (b1) at (0,-0.6) {Jensen over electron paths\\trial: Gaussian $S_0$ (worldlines)};
+\draw[->,thick] (p1) -- node[right,font=\footnotesize]{integrate out exactly} (e1);
+\draw[->,thick] (e1) -- (b1);
+\node[box=navy] (e2) at (8,2.4) {electrons: quadratic in fermions};
+\node[box=amber] (p2) at (8,0.9) {phonon paths $x(\tau)$\\weight $[\det(1+B[x])]^2\ge0$};
+\node[box=leaf] (b2) at (8,-0.6) {Gibbs over phonon paths\\trial: Gaussian $Q$ (phonons)};
+\draw[->,thick] (e2) -- node[left,font=\footnotesize]{integrate out exactly} (p2);
+\draw[->,thick] (p2) -- (b2);
+\draw[<->,thick,brick,dashed] (2.5,0.9) -- node[above,font=\footnotesize,text=brick]{mirror image} (5.5,0.9);
+\node[font=\footnotesize,text=slate,align=center] at (0,-1.55) {retardation via $D_\beta$; exchange via worldline\\permutations or ordered domains};
+\node[font=\footnotesize,text=slate,align=center] at (8,-1.55) {retardation via the phonon paths;\\Pauli blocking inside the determinant};
+\end{tikzpicture}
+\caption{Two routes to a rigorous variational bound. Left: integrate out the phonons and apply Jensen's inequality to electron paths. Right: for spin-balanced electrons, integrate out the electrons and apply the Gibbs principle to phonon paths, whose weight is a non-negative determinant squared.}
+\label{fig:mirror}
+\end{figure}
 
 \paragraph{Integrating out the electrons.} Take
 \begin{equation}
@@ -185,7 +208,7 @@ $\beta\omega_0$ & $g/\omega_0$ & $\Omega_{\text{exact}}$ & $Q=P$ & Gaussian $Q$ 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_manypolaron_bound.pdf}
-\caption{(a) Exact grand potential of the half-filled Holstein dimer at $\beta\omega_0=4$ (line) and the bound of \cref{prop:mpbound} with a Gaussian phonon trial (circles) and with the symmetry restoration of \cref{lem:mpsym} (squares). (b) The gap. Without symmetry restoration it saturates near $\beta^{-1}\ln2$ (dotted), the entropy of the bipolaron's two sites.}
+\caption{(a) Exact grand potential of the half-filled Holstein dimer at $\beta\omega_0=4$ (line) and the bound of \cref{prop:mpbound} with a Gaussian phonon trial (circles) and with the symmetry restoration of \cref{lem:mpsym} (squares). Green line: the deterministic one-dimensional bound (convexity of $\ln\det(1+B)$ with a static mean field). (b) The gap. Without symmetry restoration it saturates near $\beta^{-1}\ln2$ (dotted), the entropy of the bipolaron's two sites. The deterministic bound lies 0.04--0.32 above the exact result.}
 \label{fig:mpdimer}
 \end{figure}
 

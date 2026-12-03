@@ -130,7 +130,24 @@ P(V)=\sqrt2\,\alpha\int_0^\infty\dd s\;\Rea\left\{\tilde D(s)\,\frac{\erf\big(a/
 \end{equation}
 As $a\to0$ the kernel becomes $\sqrt{2/\pi G}$, the $\alpha/\sqrt{\pi G}$ of \cref{eq:qsum0}. At $V=0$ with $G$ at the lattice temperature, $P=0$ identically by the KMS relation of the trial correlator.
 
-\paragraph{Two-temperature closure.} A drifting electron that emits a phonon of momentum $\vq$ loses $\vq\cdot\mathbf V\approx\omega_{\vq}+q^2/2$, of which only $\omega_{\vq}$ reaches the lattice; the recoil heats the electron's random motion, so in general $P\ne V\,eE$. We give the trial system its own temperature $T_e$: $G(s)$ is evaluated at $\beta_e=1/T_e$ while $D$ and $\tilde D$ stay at the lattice $\beta$. The steady state then satisfies
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=1cm,box/.style={card=#1,minimum width=3.0cm,minimum height=1.05cm,font=\small}]
+\node[box=brick] (F) at (-0.4,0) {field\\$eE\cdot V$ per carrier};
+\node[box=navy] (D) at (5.2,0) {drift of the electron\\(momentum $\propto V$)};
+\node[box=amber] (L) at (11.4,0) {lattice (LO phonons)\\temperature $T$};
+\node[box=plum] (H) at (5.2,-2.4) {random motion of the electron\\temperature $T_e$};
+\draw[->,very thick] (F) -- node[above,font=\footnotesize]{work} (D);
+\draw[->,very thick] (D) -- node[above,font=\footnotesize]{$\omega_{\vq}$ per phonon}node[below,font=\footnotesize]{power $P$} (L);
+\draw[->,very thick] (D) -- node[right,font=\footnotesize,align=left]{recoil $q^2/2$\\per phonon} (H);
+\draw[->,very thick,dashed] (H) -| node[below,pos=0.25,font=\footnotesize]{emission $\propto$ heating} (L);
+\node[font=\footnotesize,text=slate,align=center] at (5.2,-3.5) {steady state: $eE=F(V;T_e,T)$ (momentum), $eEV=P(V;T_e,T)$ (energy)};
+\end{tikzpicture}
+\caption{Energy flow in the two-temperature closure. The field does work on the drift; each emitted phonon carries $\omega_{\vq}$ to the lattice, while the recoil heats the electron's random motion to $T_e$. Momentum balance alone (Thornber--Feynman) keeps $T_e=T$; energy balance fixes $T_e$.}
+\label{fig:ebflow}
+\end{figure}
+
+\paragraph{Two-temperature closure.} A drifting electron that emits a phonon of momentum $\vq$ loses $\vq\cdot\mathbf V\approx\omega_{\vq}+q^2/2$, of which only $\omega_{\vq}$ reaches the lattice; the recoil heats the electron's random motion, so in general $P\ne V\,eE$ (\cref{fig:ebflow}). We give the trial system its own temperature $T_e$: $G(s)$ is evaluated at $\beta_e=1/T_e$ while $D$ and $\tilde D$ stay at the lattice $\beta$. The steady state then satisfies
 \begin{equation}
 eE=F(V;T_e,T),\qquad eE\,V=P(V;T_e,T),\label{eq:eb2T}
 \end{equation}
