@@ -20,7 +20,11 @@ exact for the renormalised walk of \cref{sec:T1}. The $q$-integral is then a Bes
 \begin{equation}
 \avg{F(t)F(0)}=g^2\avg{v^2}D(t)\,\frac{4\,\ee^{-W(it)}I_1\big(W(it)\big)}{W(it)},\label{eq:latC}
 \end{equation}
-the lattice analogue of $S(t)\propto D(t)G(t)^{-3/2}$. Both $W(it)$ (by \cref{eq:FDTreal}) and $\avg{v^2}=\pi^{-1}\int_0^\infty\Omega\coth(\beta\Omega/2)\Rea\sigma\,\dd\Omega$ are exact functionals of $\sigma$, so $\sigma\to(W,\avg{v^2})\to\Sigma\to\sigma$ closes.
+the lattice analogue of $S(t)\propto D(t)G(t)^{-3/2}$. Both $W(it)$ (by \cref{eq:FDTreal}) and
+\begin{equation}
+\avg{v^2}=\frac1\pi\int_0^\infty\Omega\coth(\beta\Omega/2)\,\Rea\sigma(\Omega)\,\dd\Omega
+\end{equation}
+are exact functionals of $\sigma$, so the loop $\sigma\to(W,\avg{v^2})\to\chi\to\sigma$ closes.
 
 \subsection{Dressing and two channels}
 
@@ -39,24 +43,24 @@ minimised over $f$. The optimum moves continuously from $f/g\approx0.3$ at weak 
 
 \paragraph{Two channels.} The bond phonon factor splits exactly,
 \begin{equation}
-\avg{X^\dagger_{m+1}X_m(t)\,X^\dagger_mX_{m+1}(0)}=\ee^{-\Phi(t)},\qquad\Phi(t)=2f^2\big[(2n_B+1)(1-\cos\omega_0t)+i\sin\omega_0t\big],
+\avg{X^\dagger_{m+1}X_m(t)\,X^\dagger_mX_{m+1}(0)}=\ee^{-\Phi_f(t)},\qquad\Phi_f(t)=2f^2\big[(2n_B+1)(1-\cos\omega_0t)+i\sin\omega_0t\big],
 \end{equation}
-into a zero-phonon part $\ee^{-\Phi(\infty)}$ and a phonon-assisted part. The zero-phonon part is \emph{coherent} band transport in $\tilde J$, scattered by the residual coupling $g-f$ through \cref{eq:latC}. Following Holstein, every incoherent hop also randomises the band phase, which adds the incoherent hop rate $2W$ to the coherent memory function. The phonon-assisted part is \emph{incoherent} hopping, whose current correlation follows from the return amplitude of the walk closure, $\int\frac{\dd q}{2\pi}\varphi=\ee^{-W}I_0(W)$:
+into a zero-phonon part $\ee^{-\bar\Phi_f}$, with $\bar\Phi_f=2f^2(2n_B+1)$ the time average of $\Phi_f$, and a phonon-assisted part. ($\Phi_f$ is the NIBA exponent $\Phi_g$ of \cref{sec:blips} with $g/\omega_0$ replaced by the dressing $f$.) The zero-phonon part is \emph{coherent} band transport in $\tilde J$, scattered by the residual coupling $g-f$ through \cref{eq:latC}. Following Holstein, every incoherent hop also randomises the band phase, which adds the incoherent hop rate $2k_{\text{hop}}$ to the coherent memory function. The phonon-assisted part is \emph{incoherent} hopping, whose current correlation follows from the return amplitude of the walk closure, $\int\frac{\dd q}{2\pi}\varphi=\ee^{-W}I_0(W)$:
 \begin{equation}
-S_{\text{inc}}(t)=2J^2\,\ee^{-W(it)}I_0\big(W(it)\big)\Big[\ee^{-\Phi(t)}-\ee^{-\Phi(\infty)}\Big],\qquad\Rea\sigma=\Rea\sigma_{\text{coh}}+\frac{1-\ee^{-\beta\Omega}}{2\Omega}\tilde S_{\text{inc}}(\Omega).
+S_{\text{inc}}(t)=2J^2\,\ee^{-W(it)}I_0\big(W(it)\big)\Big[\ee^{-\Phi_f(t)}-\ee^{-\bar\Phi_f}\Big],\qquad\Rea\sigma=\Rea\sigma_{\text{coh}}+\frac{1-\ee^{-\beta\Omega}}{2\Omega}\tilde S_{\text{inc}}(\Omega).
 \end{equation}
-For a localised polaron ($W\to0$) the incoherent DC mobility is exactly $\beta W_{\text{NIBA}}$ of \cref{sec:blips}. $W(it)$ is computed from the total $\sigma$, so both channels are self-consistent together (\cref{fig:closureschem}).
+For a localised polaron ($W\to0$) the incoherent DC mobility is exactly $\beta k_{\text{hop}}$ of \cref{sec:blips}. $W(it)$ is computed from the total $\sigma$, so both channels are self-consistent together (\cref{fig:closureschem}).
 
-\paragraph{The f-sum weight from the memory walk.} The dressed trial is static and misses the kinetic energy of virtual excursions. A trial measure with memory does not. At temperature $T$ the memory walk of \cref{sec:memwalk} is optimised on loops in imaginary time: starting its hidden state from the stationary distribution $\pi$, the loop weight is $Z_Q=\int\frac{\dd q}{2\pi}\pi^{\mathsf T}\ee^{\beta\mathsf M(q)}\mathbf 1$, and every term of the bound (jump counts, occupation times, returns within the loop) is a derivative of $\ln Z_Q$ or a product of $3\times3$ matrix exponentials. By the Hellmann--Feynman theorem the variational f-sum weight is the loop jump rate, $\chi_0=-J\partial F/\partial J=\E_{\hat Q}[N]/\beta$. It is within 0.1\% of the exact value at $\alpha_H=0.25$ and within 2--5\% at $\alpha_H=2$, where the renormalised walk misses 43\% at $k_BT=0.5\hbar\omega_0$. The incoherent channel's weight is fixed so that the total f-sum equals this $\chi_0$.
+\paragraph{The f-sum weight from the memory walk.} The dressed trial is static and misses the kinetic energy of virtual excursions. A trial measure with memory does not. At temperature $T$ the memory walk of \cref{sec:memwalk} is optimised on loops in imaginary time: starting its hidden state from the stationary distribution $\pi$, the loop weight is $Z_Q=\int\frac{\dd q}{2\pi}\pi^{\mathsf T}\ee^{\beta\mathsf M(q)}\mathbf 1$, and every term of the bound (jump counts, occupation times, returns within the loop) is a derivative of $\ln Z_Q$ or a product of $3\times3$ matrix exponentials. By the Hellmann--Feynman theorem the variational f-sum weight is the loop jump rate, $\mathcal K=-J\partial F/\partial J=\E_{\hat Q}[N]/\beta$. It is within 0.1\% of the exact value at $\alpha_H=0.25$ and within 2--5\% at $\alpha_H=2$, where the renormalised walk misses 43\% at $k_BT=0.5\hbar\omega_0$. The incoherent channel's weight is fixed so that the total f-sum equals this $\mathcal K$.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,box/.style={card=#1,minimum width=3.2cm,minimum height=1.05cm,font=\small}]
 \node[box=slate] (gb) at (-4.6,2.2) {Gibbs--Bogoliubov dressing\\$f$, $\tilde J$ (both channels)};
 \node[box=leaf] (W) at (0,2.2) {$W(it)$, $\avg{v^2}$\\exact identities};
-\node[box=slate] (mw) at (4.6,2.2) {memory walk on loops\\f-sum weight $\chi_0$};
+\node[box=slate] (mw) at (4.6,2.2) {memory walk on loops\\f-sum weight $\mathcal K$};
 \node[box=navy] (coh) at (-2.8,0) {coherent channel\\band $\tilde J$, residual $g-f$};
-\node[box=amber] (inc) at (2.8,0) {incoherent channel\\$\ee^{-\Phi(t)}-\ee^{-\Phi(\infty)}$};
+\node[box=amber] (inc) at (2.8,0) {incoherent channel\\$\ee^{-\Phi_f(t)}-\ee^{-\bar\Phi_f}$};
 \node[box=brick] (sig) at (0,-2.2) {conductivity $\sigma(\Omega)$};
 \draw[->,thick] (gb.south) -- (coh.north west);
 \draw[->,thick] (mw.south) -- (inc.north east);
@@ -109,7 +113,7 @@ so the mean displacement at the carrier's own site, in units of the full Lang--F
 \begin{equation}
 \frac fg=\int_0^{\beta/2}D_\beta(u)\,p(u)\,du ,
 \end{equation}
-with $p(u)$ the imaginary-time return probability. This integral is exactly the attraction term of the worldline bound, $\E_Q[\mathcal S]=\beta g^2\int_0^{\beta/2}D_\beta p$. The optimal memory walk therefore supplies a retarded dressing $f_{\rm ret}=\E_Q[\mathcal S]/(\beta g)$ with no further optimisation. It equals $g$ for a localised carrier and decreases when the carrier escapes faster than $1/\omega_0$. Where two optima of the memory walk exchange, it steps by at most 0.07; we take, at each temperature, the optimum with the lower variational free energy, found by sweeping the temperature in both directions. At high temperature the displacement correlation becomes classical and static, so $f_{\rm ret}\to g$.
+with $p(u)$ the imaginary-time return probability. This integral is exactly the attraction term of the worldline bound, $\E_Q[\mathcal S]=\beta g^2\int_0^{\beta/2}D_\beta p$. The optimal memory walk therefore supplies a retarded dressing $f_{\text{ret}}=\E_Q[\mathcal S]/(\beta g)$ with no further optimisation. It equals $g$ for a localised carrier and decreases when the carrier escapes faster than $1/\omega_0$. Where two optima of the memory walk exchange, it steps by at most 0.07; we take, at each temperature, the optimum with the lower variational free energy, found by sweeping the temperature in both directions. At high temperature the displacement correlation becomes classical and static, so $f_{\text{ret}}\to g$.
 
 Figure~\ref{fig:ret} compares the two dressings over the full grid. The retarded dressing rises smoothly at $\alpha_H\le0.75$, for example from 0.56 to 0.97 at $\alpha_H=0.5$ between $k_BT=0.25$ and $3\hbar\omega_0$. Small steps remain at $\alpha_H=1$ (0.79 to 0.72 near $k_BT=0.3$) and $\alpha_H=1.5$ (0.92 to 0.87 near $k_BT=0.65$), against jumps of up to 0.7 for the static dressing, and the mobility curves are nearly smooth. Holstein's crossover survives: at $\alpha_H=3$ the mobility still has its minimum near $k_BT=0.35\hbar\omega_0$ and its hopping maximum near $1$--$1.4\hbar\omega_0$. Against exact path sampling (Table~\ref{tab:ret}) the retarded dressing removes the large errors at the crossover. The worst deviation over the nine benchmark points falls from 12.6\% to 5.4\%. The price is a few per cent at weak coupling and high temperature, where the equal-time displacement over-dresses a fast carrier.
 
@@ -149,14 +153,14 @@ $\alpha_H$ & GB & retarded & GB & retarded & GB & retarded\\\midrule
 
 In one dimension the lattice polaron can be computed exactly in several ways, so we collect here every exact comparison of the variational path-integral results. The exact references are exact diagonalisation (ED) of rings and chains, finite-temperature ED with the current operator, and continuous-time path sampling of the jump process.
 
-\paragraph{Static quantities.} (i) \emph{Ground-state energy}: the memory-walk bound lies above ED at every coupling, within 1\% for $\alpha_H\le0.25$ and $\alpha_H\ge2.5$, and within 6.7\% at the crossover (\cref{fig:latED}). (ii) \emph{Dispersion}: the momentum-resolved variational bound follows ED at weak coupling, with masses 1.38 against 1.47 at $\alpha_H=0.5$, but is 0.2 too high and gives masses off by factors of 2--3 at strong coupling (\cref{fig:dispersion}c). (iii) \emph{Finite-temperature free energy}: on a 4-site ring, where the memory-walk loop bound and ED can be evaluated for the same system, the bound lies within 0.002 of the exact value at $\alpha_H=0.25$ and within 0.025 (1\%) at $\alpha_H=1$ for $k_BT\le\hbar\omega_0$ (\cref{tab:ring}). (iv) \emph{f-sum weight}: the memory-walk jump rate gives $\chi_0$ within 0.05--0.1\% of ED at $\alpha_H=0.25$ and within 2--3\% at $\alpha_H=1$ on the ring, and within 0.1\% to 5\% of path sampling on the infinite chain.
+\paragraph{Static quantities.} (i) \emph{Ground-state energy}: the memory-walk bound lies above ED at every coupling, within 1\% for $\alpha_H\le0.25$ and $\alpha_H\ge2.5$, and within 6.7\% at the crossover (\cref{fig:latED}). (ii) \emph{Dispersion}: the momentum-resolved variational bound follows ED at weak coupling, with masses 1.38 against 1.47 at $\alpha_H=0.5$, but is 0.2 too high and gives masses off by factors of 2--3 at strong coupling (\cref{fig:dispersion}c). (iii) \emph{Finite-temperature free energy}: on a 4-site ring, where the memory-walk loop bound and ED can be evaluated for the same system, the bound lies within 0.002 of the exact value at $\alpha_H=0.25$ and within 0.025 (1\%) at $\alpha_H=1$ for $k_BT\le\hbar\omega_0$ (\cref{tab:ring}). (iv) \emph{f-sum weight}: the memory-walk jump rate gives $\mathcal K$ within 0.05--0.1\% of ED at $\alpha_H=0.25$ and within 2--3\% at $\alpha_H=1$ on the ring, and within 0.1\% to 5\% of path sampling on the infinite chain.
 
 \begin{table}[htbp]
 \centering
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-$\alpha_H$ & $k_BT/\hbar\omega_0$ & $F$ (bound) & $F$ (ED) & $\chi_0$ (variational) & $\chi_0$ (ED)\\
+$\alpha_H$ & $k_BT/\hbar\omega_0$ & $F$ (bound) & $F$ (ED) & $\mathcal K$ (variational) & $\mathcal K$ (ED)\\
 \midrule
 0.25 & 0.5 & $-1.6235$ & $-1.6257$ & 1.7769 & 1.7777\\
 0.25 & 1.0 & $-1.2640$ & $-1.2635$ & 1.3805 & 1.3821\\

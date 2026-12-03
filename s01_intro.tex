@@ -171,3 +171,41 @@ The paper has five parts.
 
 \paragraph{Units and conventions.}
 Unless stated otherwise we use \emph{polaron units} $\hbar=m_0=\omega_0=1$, where $m_0$ is the band mass and $\omega_0$ the phonon frequency. Energies are then in $\hbar\omega_0$, lengths in $r_0=\sqrt{\hbar/m_0\omega_0}$, times in $1/\omega_0$, temperatures in $\hbar\omega_0/k_B$ and mobilities in $e/m_0\omega_0$. The inverse temperature is $\beta=\hbar\omega_0/k_BT$. Imaginary time is $\tau\in[0,\beta]$ and real time is $t$, with $\tau=it$. Bosonic Matsubara frequencies are $\omega_n=2\pi n/\beta$. Electrostatics in \cref{sec:models} uses Gaussian units; SI forms of coupling constants are also given. For optical response we use $E(t)\propto\ee^{-i\Omega t}$.
+
+\paragraph{Notation.} One set of symbols is used throughout; the main ones are collected in \cref{tab:notation}. Two conventions matter most. (i) A subscript 0 on $Z$, $F$ or an average always refers to the trial system: $S_0$ is the trial action, $Z_0$ and $F_0=-\beta^{-1}\ln Z_0$ its partition function and free energy, and $\avg{\cdot}_0$ the average over its paths. The Feynman--Jensen bound is then always written $F\le F_{\text{var}}=F_0+\beta^{-1}\avg{S-S_0}_0$, and for Gaussian trials it splits into the three terms $F_0$, $\beta^{-1}\avg{S_{0,\text{int}}}_0$ and $\beta^{-1}\avg{S_{\text{int}}}_0$ (Feynman's and \=Osaka's $-A$, $C$ and $-B$). In the probabilistic language of \cref{sec:lattice,sec:prob} the same objects are the reference measure $P$, the trial measure $Q$ (so $\avg{\cdot}_0\equiv\E_Q$), the exact polaron measure $Q^*$ and the positive weight $\ee^{\mathcal S}$ with $\mathcal S=-S_{\text{int}}$. (ii) $G(\tau)$ is always a \emph{trial} mean-square displacement and $W(\tau)$ the \emph{exact} one; $\Sigma(u)$ is the imaginary-time trial self-energy and $\chi(\Omega)$ the memory function.
+
+{\small
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}L{3.2cm}L{11.6cm}@{}}
+\caption{Principal symbols.}\label{tab:notation}\\
+\toprule
+Symbol & Meaning\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\emph{\tablename~\thetable\ (continued)}}\\
+\toprule
+Symbol & Meaning\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\alpha$, $\alpha_j$; $\alpha_H$, $\gamma$ & Fr\"ohlich coupling (per branch); Holstein coupling $E_p/2nJ$ and adiabaticity $\hbar\omega_0/J$\\
+$M_{\vq}$, $g$, $E_p$ & electron--phonon matrix element; Holstein coupling; small-polaron energy $g^2/\hbar\omega_0$\\
+$D_\beta(u)$, $D(t)$ & thermal phonon propagator in imaginary time (\cref{eq:Dbeta}); its real-time continuation $D_\beta(it)$\\
+$S=S_{\text{kin}}+S_{\text{int}}$ & model action after integrating out the phonons (\cref{eq:Seff})\\
+$S_0=S_{\text{kin}}+S_{0,\text{int}}$ & trial action; $Z_0$, $F_0$, $\avg{\cdot}_0$ its partition function, free energy and averages\\
+$F_{\text{var}}$ & variational free energy $F_0+\beta^{-1}\avg{S-S_0}_0\ge F$ (\cref{eq:FJ})\\
+$\Sigma(u)$, $A_n$, $A(\omega)$ & trial self-energy (kernel) of a Gaussian trial and its inverse covariance, $A_n=\omega_n^2+\tilde\Sigma_0-\tilde\Sigma_n$\\
+$v$, $w$, $\kappa$, $m_f$ & Feynman's variational frequencies, spring constant $v^2-w^2$ and fictitious mass $(v^2-w^2)/w^2$\\
+$G(\tau)$, $G(t)$ & trial mean-square displacement per component, imaginary and real time\\
+$W(\tau)$, $W(it)$ & exact mean-square displacement (\cref{eq:FDT})\\
+$P$, $Q$, $Q^*$ & reference (free), trial and exact polaron path measures; $\E_Q$ expectation, $\KL(Q\|P)$ relative entropy\\
+$\mathcal S$ & attractive functional $-S_{\text{int}}$, so that $Z\propto\E_P[\ee^{\mathcal S}]$\\
+$\chi(\Omega)$, $\Gamma(\Omega)$ & memory function, $\sigma=i\mathcal K/[\Omega-\chi(\Omega)]$, and its damping $\Gamma=-\Img\chi$\\
+$\mathcal K$ & diamagnetic (f-sum) weight, $1/m_0$ for a parabolic band\\
+$S(t)$ & normalised force--force correlation of FHIP, $2\avg{F(t)F(0)}/\mathcal K$ (\cref{eq:SigmaFHIP})\\
+$\mu_{\text{DC}}$, $M$ & DC mobility; polaron mass\\
+$\Lambda$, $\lambda_{\ve}$, $\mathsf M(\vq)$ & total jump rate $2nJ$ of the reference walk; trial jump rates; tilted generator of a Markov-additive trial\\
+$\Phi_g$, $\Phi_f$; $k_{\text{hop}}$ & multiphonon (NIBA) exponent with full ($g/\omega_0$) or variational ($f$) dressing; hopping rate\\
+\end{longtable}
+}

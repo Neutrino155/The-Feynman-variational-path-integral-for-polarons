@@ -6,18 +6,18 @@
 
 \paragraph{Set-up.} Write the hopping on an $n$-dimensional hypercubic lattice (spacing $a=1$) as
 \begin{equation}
-H_{\text{kin}}=-J\sum_x\sum_{\ve}|x+\ve\rangle\langle x|=-J\,\mathsf A,\qquad\Gamma\equiv2nJ,
+H_{\text{kin}}=-J\sum_x\sum_{\ve}|x+\ve\rangle\langle x|=-J\,\mathsf A,\qquad\Lambda\equiv2nJ,
 \end{equation}
 where $\ve$ runs over the $2n$ nearest-neighbour vectors and $\mathsf A$ is the adjacency matrix. We take $J>0$; on a bipartite lattice the sign of $J$ can always be changed by the gauge transformation $|x\rangle\to(-1)^{\sum_ix_i}|x\rangle$.
 
 \paragraph{The generator of a random walk.} Let $X(\tau)$ be a continuous-time random walk that jumps to each neighbour at rate $J$. Its generator acts on functions of position as $(\mathsf Lf)(x)=J\sum_{\ve}[f(x+\ve)-f(x)]$, that is,
 \begin{equation}
-\mathsf L=J\mathsf A-\Gamma\,\mathbb 1=-H_{\text{kin}}-\Gamma\,\mathbb 1 .
+\mathsf L=J\mathsf A-\Lambda\,\mathbb 1=-H_{\text{kin}}-\Lambda\,\mathbb 1 .
 \end{equation}
 The transition probabilities are $P_x(X_\tau=y)=(\ee^{\tau\mathsf L})_{yx}$. Since $\mathbb 1$ commutes with everything,
 \begin{keyresult}{Feynman--Kac formula for hopping}
 \begin{equation}
-\langle y|\ee^{-\beta H_{\text{kin}}}|x\rangle=\ee^{\beta\Gamma}\,P_x(X_\beta=y).\label{eq:FKhop}
+\langle y|\ee^{-\beta H_{\text{kin}}}|x\rangle=\ee^{\beta\Lambda}\,P_x(X_\beta=y).\label{eq:FKhop}
 \end{equation}
 \end{keyresult}
 
@@ -25,16 +25,16 @@ The transition probabilities are $P_x(X_\tau=y)=(\ee^{\tau\mathsf L})_{yx}$. Sin
 \begin{equation}
 \langle y|\ee^{\beta J\mathsf A}|x\rangle=\sum_{N\ge0}\ \sum_{\ve_1,\dots,\ve_N}\int_{0<t_1<\dots<t_N<\beta}\!\!\dd t_1\cdots\dd t_N\;J^N\;\delta_{y,\,x+\ve_1+\dots+\ve_N}.
 \end{equation}
-Multiplying and dividing by $\ee^{-\beta\Gamma}$, the weight $J^N\ee^{-\beta\Gamma}\dd t_1\cdots\dd t_N$ of a path with jumps $\{(t_k,\ve_k)\}$ is exactly the probability density of that path under the random walk: a Poisson clock of total rate $\Gamma$ with each jump direction chosen with probability $1/2n$ ($\Gamma^N/(2n)^N=J^N$). This recovers \cref{eq:FKhop} and shows that the measure is positive.
+Multiplying and dividing by $\ee^{-\beta\Lambda}$, the weight $J^N\ee^{-\beta\Lambda}\dd t_1\cdots\dd t_N$ of a path with jumps $\{(t_k,\ve_k)\}$ is exactly the probability density of that path under the random walk: a Poisson clock of total rate $\Lambda$ with each jump direction chosen with probability $1/2n$ ($\Lambda^N/(2n)^N=J^N$). This recovers \cref{eq:FKhop} and shows that the measure is positive.
 
 \paragraph{Stochastic-integral notation.} Let $N_{\ve}(\tau)$ count the jumps in direction $\ve$ up to time $\tau$. Then $X(\tau)=X(0)+\sum_{\ve}\ve\,N_{\ve}(\tau)=X(0)+\sum_{\ve}\int_0^\tau\ve\,\dd N_{\ve}(s)$, and under the reference walk each $N_{\ve}$ is a Poisson process with \emph{compensator} $J\tau$: for any function $f$ of the past,
 \begin{equation}
-\E\!\left[\int_0^\beta f(s)\,\dd N_{\ve}(s)\right]=\E\!\left[\int_0^\beta f(s)\,J\,\dd s\right].\label{eq:compensator}
+\E_P\!\left[\int_0^\beta f(s)\,\dd N_{\ve}(s)\right]=\E_P\!\left[\int_0^\beta f(s)\,J\,\dd s\right].\label{eq:compensator}
 \end{equation}
 
 \paragraph{Adding a diagonal potential.} A potential diagonal in the site basis, $V(x,\tau)$, is added by Trotter splitting exactly as for the continuum Feynman--Kac formula (\cref{sec:freePI}):
 \begin{equation}
-\langle y|\mathcal T\ee^{-\int_0^\beta[H_{\text{kin}}+V(\tau)]\dd\tau}|x\rangle=\ee^{\beta\Gamma}\,\E_x\!\left[\ee^{-\int_0^\beta V(X(\tau),\tau)\dd\tau}\;\mathbb 1\{X_\beta=y\}\right].
+\langle y|\mathcal T\ee^{-\int_0^\beta[H_{\text{kin}}+V(\tau)]\dd\tau}|x\rangle=\ee^{\beta\Lambda}\,\E_x\!\left[\ee^{-\int_0^\beta V(X(\tau),\tau)\dd\tau}\;\mathbb 1\{X_\beta=y\}\right].
 \end{equation}
 
 \subsection{Integrating out the phonons}
@@ -45,9 +45,9 @@ The Holstein coupling $g\,c^\dagger_mc_m(b_m+b^\dagger_m)$ is diagonal in the si
 \end{equation}
 \begin{keyresult}{Exact lattice representation of the Holstein polaron}
 \begin{gather}
-\frac{Z}{N\,Z_{\text{ph}}}=\ee^{\beta\Gamma}\,\E_0\!\left[\mathbb 1\{X_\beta=0\}\;\ee^{\mathcal S[X]}\right],\qquad
+\frac{Z}{N\,Z_{\text{ph}}}=\ee^{\beta\Lambda}\,\E_0\!\left[\mathbb 1\{X_\beta=0\}\;\ee^{\mathcal S[X]}\right],\qquad
 \mathcal S[X]=\frac{g^2}2\int_0^\beta\!\!\dd\tau\int_0^\beta\!\!\dd\sigma\;D_\beta(\tau-\sigma)\,\delta_{X(\tau),X(\sigma)},\label{eq:latZ}\\
-E_{\text{gs}}=-\Gamma-\lim_{\beta\to\infty}\frac1\beta\ln\E_0\!\left[\ee^{\mathcal S[X]}\right]\qquad(D_\beta\to\ee^{-|\tau-\sigma|}).\nonumber
+E_{\text{gs}}=-\Lambda-\lim_{\beta\to\infty}\frac1\beta\ln\E_0\!\left[\ee^{\mathcal S[X]}\right]\qquad(D_\beta\to\ee^{-|\tau-\sigma|}).\nonumber
 \end{gather}
 $\E_0$ is the expectation over the random walk started at the origin. The weight $\ee^{\mathcal S}\ge1$ rewards paths that revisit sites within about $1/\omega_0$.
 \end{keyresult}
@@ -62,7 +62,7 @@ For the ground state the endpoint constraint can be dropped: summing over $X_\be
 \draw[very thick,navy] (0,2) -- (1.3,2) (1.3,3) -- (2.1,3) (2.1,2) -- (3.6,2) (3.6,1) -- (4.4,1) (4.4,2) -- (6.0,2) (6.0,3) -- (7.5,3) (7.5,4) -- (8.4,4) (8.4,3) -- (10.2,3);
 \foreach \t/\a/\b in {1.3/2/3,2.1/3/2,3.6/2/1,4.4/1/2,6.0/2/3,7.5/3/4,8.4/4/3} {
   \draw[navy,densely dotted] (\t,\a) -- (\t,\b); \fill[brick] (\t,-0.4) circle (2.2pt);}
-\node[brick,below=3pt,font=\footnotesize] at (3.6,-0.5) {jump times: Poisson clock of rate $\Gamma=2nJ$};
+\node[brick,below=3pt,font=\footnotesize] at (3.6,-0.5) {jump times: Poisson clock of rate $\Lambda=2nJ$};
 \foreach \a/\b/\y/\o/\bend in {0.6/2.8/2/1/55, 2.8/5.2/2/1/50, 1.7/6.8/3/0.6/35, 6.8/9.2/3/1/50} {
   \draw[phonon,opacity=\o] (\a,\y) to[bend left=\bend] (\b,\y);
   \fill[amber!80!black,opacity=\o] (\a,\y) circle (1.8pt) (\b,\y) circle (1.8pt);}
@@ -78,7 +78,7 @@ A trial for this problem is another jump process $Q$ on the same paths: jumps in
 
 \paragraph{Path densities.} On $[0,\beta]$, a path with jumps $\{(t_k,\ve_k)\}_{k=1}^N$ has density, relative to the Lebesgue measure on jump times,
 \begin{equation}
-q[\text{path}]=\prod_{k=1}^N\lambda_{\ve_k}(t_k^-)\;\exp\left[-\int_0^\beta\sum_{\ve}\lambda_{\ve}(\tau)\dd\tau\right],\qquad p[\text{path}]=J^N\ee^{-\beta\Gamma}.
+q[\text{path}]=\prod_{k=1}^N\lambda_{\ve_k}(t_k^-)\;\exp\left[-\int_0^\beta\sum_{\ve}\lambda_{\ve}(\tau)\dd\tau\right],\qquad p[\text{path}]=J^N\ee^{-\beta\Lambda}.
 \end{equation}
 (The product is the probability of a jump of the right type in each $\dd t_k$; the exponential is the probability of no other jumps.)
 
@@ -109,9 +109,9 @@ $\E_P[\ee^{\mathcal S}]=\E_Q[\ee^{\mathcal S-\ln(\dd Q/\dd P)}]\ge\exp\E_Q[\math
 This is the Feynman--Jensen inequality with $S_0-S$ replaced by $\ln(\dd Q/\dd P)-\mathcal S$. For a stationary $Q$ at zero temperature, divide by $\beta\to\infty$. The interaction term becomes $\frac1\beta\E_Q\mathcal S=\frac{g^2}{2\beta}\iint\ee^{-|\tau-\sigma|}Q(X_\tau=X_\sigma)\to g^2\int_0^\infty\ee^{-u}p_Q(u)\dd u$, where $p_Q(u)=Q(X_u=X_0)$ is the return probability. With \cref{eq:latZ}:
 \begin{keyresult}{Lattice variational inequality (zero temperature)}
 \begin{equation}
-E_{\text{gs}}\le-2nJ+\underbrace{\Big\langle\sum_{\ve}c(\lambda_{\ve})\Big\rangle_Q}_{\text{kinetic cost}}\;-\;\underbrace{g^2\int_0^\infty\dd u\;\ee^{-\omega_0u}\,p_Q(u)}_{\text{binding}},\label{eq:latbound}
+E_{\text{gs}}\le-2nJ+\underbrace{\E_Q\Big[\sum_{\ve}c(\lambda_{\ve})\Big]}_{\text{kinetic cost}}\;-\;\underbrace{g^2\int_0^\infty\dd u\;\ee^{-\omega_0u}\,p_Q(u)}_{\text{binding}},\label{eq:latbound}
 \end{equation}
-where $\langle\cdot\rangle_Q$ is the stationary average of the rates. The first term is the free band bottom; the second is the cost of distorting the walk; the third rewards returns within $1/\omega_0$.
+where $\E_Q$ is the stationary average under the trial (per unit time). The first term is the free band bottom; the second is the cost of distorting the walk; the third rewards returns within $1/\omega_0$.
 \end{keyresult}
 
 \paragraph{Auxiliary variables.} Trials with memory need extra variables $s(\tau)$ (a hidden state). The bound survives: for any reference law $R$ of $s$ that leaves the marginal of $X$ equal to $P$ (for example, $s$ evolving by its own clock and deterministic relabelling at the jumps of $X$), $\E_P[\ee^{\mathcal S}]=\E_{P\otimes R}[\ee^{\mathcal S}]$, and the proposition applied to the joint law gives $\ln\E_P[\ee^{\mathcal S}]\ge\E_Q[\mathcal S]-\KL(Q_{X,s}\|P\otimes R)$. If $R$ uses the same spontaneous transition rates for $s$ as $Q$, those transitions cost nothing and only the electron's jump rates enter \cref{eq:KLjump}.
@@ -124,7 +124,7 @@ where $\langle\cdot\rangle_Q$ is the stationary average of the rates. The first 
 
 \paragraph{Cost.} $\sum_{\ve}c(J')=2n\big(J'\ln\frac{J'}{J}-J'+J\big)$, so $-2nJ+2nc(J')=-2nJ'\big(1+\ln\frac{J}{J'}\big)$.
 
-\paragraph{Return probability.} The displacement after time $u$ has characteristic function $\E[\ee^{i\vq\cdot(X_u-X_0)}]=\exp[-uJ'\tilde\epsilon_{\vq}]$ with $\tilde\epsilon_{\vq}=\sum_{\ve}(1-\ee^{i\vq\cdot\ve})=2\sum_i(1-\cos q_i)$, because each jump direction is a Poisson process. Inverting at the origin,
+\paragraph{Return probability.} The displacement after time $u$ has characteristic function $\E_Q[\ee^{i\vq\cdot(X_u-X_0)}]=\exp[-uJ'\tilde\epsilon_{\vq}]$, where $\tilde\epsilon_{\vq}=\sum_{\ve}(1-\ee^{i\vq\cdot\ve})=2\sum_i(1-\cos q_i)$; each jump direction is an independent Poisson process. Inverting at the origin,
 \begin{equation}
 p(u)=\frac1N\sum_{\vq}\ee^{-uJ'\tilde\epsilon_{\vq}}=\big[\ee^{-2J'u}I_0(2J'u)\big]^n,
 \end{equation}
@@ -147,23 +147,23 @@ This is the Lang--Firsov small-polaron result: binding energy $E_p=g^2/\omega_0$
 
 \paragraph{Finite temperature.} At finite $\beta$ the trace in \cref{eq:latZ} needs closed paths, so the reference and trial measures must be \emph{bridges}: walks conditioned on $X_\beta=X_0$.
 
-For the reference measure, write $p_J(\beta)=P(X_\beta=0)$ and let $\hat P$ be the reference walk conditioned on $X_\beta=0$. Then $Z/(NZ_{\text{ph}})=\ee^{\beta\Gamma}p_J(\beta)\,\E_{\hat P}[\ee^{\mathcal S}]$.
+For the reference measure, write $p_J(\beta)=P(X_\beta=0)$ and let $\hat P$ be the reference walk conditioned on $X_\beta=0$. Then $Z/(NZ_{\text{ph}})=\ee^{\beta\Lambda}p_J(\beta)\,\E_{\hat P}[\ee^{\mathcal S}]$.
 
 For the trial, let $\hat Q$ be the bridge of the walk with rate $J'$. On closed paths, conditioning divides each measure by its own return probability, so
 \begin{equation}
-\frac{\dd\hat Q}{\dd\hat P}=\frac{\dd Q}{\dd P}\,\frac{p_J(\beta)}{p_{J'}(\beta)}=\left(\frac{J'}J\right)^{N}\ee^{-(\Gamma'-\Gamma)\beta}\,\frac{p_J(\beta)}{p_{J'}(\beta)},\qquad\Gamma'=2nJ',
+\frac{\dd\hat Q}{\dd\hat P}=\frac{\dd Q}{\dd P}\,\frac{p_J(\beta)}{p_{J'}(\beta)}=\left(\frac{J'}J\right)^{N}\ee^{-(\Lambda'-\Lambda)\beta}\,\frac{p_J(\beta)}{p_{J'}(\beta)},\qquad\Lambda'=2nJ',
 \end{equation}
 with $N$ the number of jumps.
 
 The proposition applied to bridges gives $\ln\E_{\hat P}[\ee^{\mathcal S}]\ge\E_{\hat Q}[\mathcal S]-\E_{\hat Q}[\ln(\dd\hat Q/\dd\hat P)]$. Inserting the Radon--Nikodym derivative, the factors $p_J(\beta)$ cancel against those in $Z$ and
 \begin{equation}
--\beta F\ge\underbrace{\beta\Gamma'+\ln p_{J'}(\beta)}_{n\ln I_0(2J'\beta)}+\E_{\hat Q}[N]\ln\frac J{J'}+\E_{\hat Q}[\mathcal S].
+-\beta F\ge\underbrace{\beta\Lambda'+\ln p_{J'}(\beta)}_{n\ln I_0(2J'\beta)}+\E_{\hat Q}[N]\ln\frac J{J'}+\E_{\hat Q}[\mathcal S].
 \end{equation}
 The first term is $\ln[\frac1N\Tr\ee^{-\beta H_{\text{kin}}(J')}]$, the free band with hopping $J'$.
 
-To evaluate the jump term, note that under the unconditioned walk $N$ is Poisson with mean $\Gamma'\beta$, so $\ee^{\beta\Gamma'}p_{J'}(\beta)=\sum_N\frac{(\Gamma'\beta)^N}{N!}P(\text{return}\,|\,N)$. Applying $J'\partial_{J'}$ brings down a factor $N$ in each term, hence
+To evaluate the jump term, note that under the unconditioned walk $N$ is Poisson with mean $\Lambda'\beta$, so $\ee^{\beta\Lambda'}p_{J'}(\beta)=\sum_N\frac{(\Lambda'\beta)^N}{N!}P(\text{return}\,|\,N)$. Applying $J'\partial_{J'}$ brings down a factor $N$ in each term, hence
 \begin{equation}
-\E_{\hat Q}[N]=J'\partial_{J'}\ln\big[\ee^{\beta\Gamma'}p_{J'}(\beta)\big]=J'\partial_{J'}\,n\ln I_0(2J'\beta)=2nJ'\beta\,\frac{I_1(2J'\beta)}{I_0(2J'\beta)} .
+\E_{\hat Q}[N]=J'\partial_{J'}\ln\big[\ee^{\beta\Lambda'}p_{J'}(\beta)\big]=J'\partial_{J'}\,n\ln I_0(2J'\beta)=2nJ'\beta\,\frac{I_1(2J'\beta)}{I_0(2J'\beta)} .
 \end{equation}
 
 Finally, by the Markov property and translation invariance, the bridge returns to its position after time $u$ with probability $p_{J'}(u)\,p_{J'}(\beta-u)/p_{J'}(\beta)$. In each direction the factors $\ee^{-2J'u}$ cancel, leaving a ratio of Bessel functions. With the double-integral identity of \cref{app:matsubara}, $\frac1\beta\E_{\hat Q}[\mathcal S]=g^2\int_0^{\beta/2}\dd u\,D_\beta(u)[\cdots]^n$. Collecting terms:
@@ -215,7 +215,7 @@ $\lambda_0=\lambda_b=\lambda_f$ recovers Trial I. $\lambda_b>\lambda_f$ makes th
 
 \paragraph{Cost.} The relaxation $s=\ve\to0$ is an auxiliary transition; with the augmented reference it costs nothing. The jump rates enter \cref{eq:KLjump}. With stationary probabilities $\pi_0$ and $\pi_{\ve}$ ($\sum_{\ve}\pi_{\ve}=1-\pi_0$),
 \begin{equation}
-\Big\langle\sum_{\ve}c(\lambda_{\ve})\Big\rangle=2n\,\pi_0\,c(\lambda_0)+(1-\pi_0)\big[c(\lambda_b)+(2n-1)\,c(\lambda_f)\big].
+\E_Q\Big[\sum_{\ve}c(\lambda_{\ve})\Big]=2n\,\pi_0\,c(\lambda_0)+(1-\pi_0)\big[c(\lambda_b)+(2n-1)\,c(\lambda_f)\big].
 \end{equation}
 
 \paragraph{The tilted generator.} $(X,s)$ is a Markov-additive process: $s$ is a finite Markov chain and $X$ increments only when $s$ jumps (or at the $s\to s$ ``continue'' moves). Let $\mathsf M(\vq)$ be the generator of $s$ with every transition that moves $X$ by $\ve$ multiplied by $\ee^{i\vq\cdot\ve}$. By the Feynman--Kac formula for the joint process,
@@ -304,9 +304,9 @@ The last term comes from virtual hops to a neighbour: the overlap of the two dis
 
 \paragraph{Current and diamagnetic weight.} With $X$ the position operator (lattice units), $j=i[H,X_x]=iJ\sum_{\ve}e_x|x+\ve\rangle\langle x|$, diagonal in momentum with $j=\sum_{\vk}v_{\vk}n_{\vk}$, $v_{\vk}=2J\sin k_x$. In the jump representation a current insertion is a jump in direction $\pm\hat x$, the stochastic differential $\dd X_x=\sum_{\ve}e_x\,\dd N_{\ve}$. The diamagnetic weight in \cref{eq:kubo} is the kinetic energy per direction,
 \begin{equation}
-\chi_0=\avg{i[j,X_x]}=\sum_{\vk}n_{\vk}\,\partial^2_{k_x}\epsilon_{\vk}=\avg{2J\cos k_x},
+\mathcal K=\avg{i[j,X_x]}=\sum_{\vk}n_{\vk}\,\partial^2_{k_x}\epsilon_{\vk}=\avg{2J\cos k_x},
 \end{equation}
-and replaces $1/m_0$. In the walk it is the mean rate of jumps along $\pm\hat x$, $\chi_0=\E[N_{+\hat x}+N_{-\hat x}]/\beta$, because the Feynman--Kac weight carries $J^N$ and so $\avg{-H_{\text{kin}}}=J\partial_J\ln Z/\beta=\E[N]/\beta$.
+and replaces $1/m_0$. In the walk it is the mean rate of jumps along $\pm\hat x$, $\mathcal K=\E_{Q^*}[N_{+\hat x}+N_{-\hat x}]/\beta$, where $Q^*$ is the exact interacting walk measure of \cref{eq:latZ} (\cref{sec:prob}), because the Feynman--Kac weight carries $J^N$ and so $\avg{-H_{\text{kin}}}=J\partial_J\ln Z/\beta=\E_{Q^*}[N]/\beta$.
 
 \paragraph{An exact link between conductivity and the walk.} The identity \cref{eq:FDT} holds for any Hamiltonian, so it holds here with $x$ the lattice coordinate and $W(\tau)$ the mean-square displacement of the \emph{interacting} walk, computed with the exact measure of \cref{eq:latZ}. The lattice conductivity is therefore encoded in imaginary-time displacement statistics of the jump process, which lattice Monte Carlo samples directly; its analytic continuation is ill-posed, which is why we again use the memory function.
 
@@ -323,11 +323,11 @@ For a parabolic band $v_{\vk+\vq}-v_{\vk}=q_x$ and this reduces to the continuum
 The vertex uses the true velocity (the operator is exact); the dynamics and occupations are those of the trial. Fourier transforming and using \cref{eq:SigmaFHIP}:
 \begin{keyresult}{Lattice memory function with the renormalised-walk trial}
 \begin{gather}
-\Gamma(\Omega)=\frac{1-\ee^{-\beta\Omega}}{2\Omega\chi_0}\,\tilde C(\Omega),\\
+\Gamma(\Omega)=\frac{1-\ee^{-\beta\Omega}}{2\Omega\mathcal K}\,\tilde C(\Omega),\\
 \tilde C(\Omega)=\frac{2\pi g^2}N\sum_{\vq,\vk}n_{\vk}\big(v_{\vk+\vq}-v_{\vk}\big)^2\nonumber\\
 \times\Big[(n_B+1)\,\delta\big(\Omega-\omega_0-\epsilon'_{\vk+\vq}+\epsilon'_{\vk}\big)+n_B\,\delta\big(\Omega+\omega_0-\epsilon'_{\vk+\vq}+\epsilon'_{\vk}\big)\Big],\nonumber
 \end{gather}
-with $\epsilon'_{\vk}=-2J'\sum_i\cos k_i$, $n_B=(\ee^{\beta\omega_0}-1)^{-1}$, $\chi_0=\avg{2J\cos k_x}_{n}$, and $\mu_{\text{DC}}=\chi_0/\Gamma(0)=2\chi_0^2/\beta\tilde C(0)$ in units $ea^2/\hbar$.
+with $\epsilon'_{\vk}=-2J'\sum_i\cos k_i$, $n_B=(\ee^{\beta\omega_0}-1)^{-1}$, $\mathcal K=\avg{2J\cos k_x}_{n}$, and $\mu_{\text{DC}}=\mathcal K/\Gamma(0)=2\mathcal K^2/\beta\tilde C(0)$ in units $ea^2/\hbar$.
 \end{keyresult}
 In 1D the $\vq$-integral is done on the energy shell: for each $k$ the final momenta solve $\cos k'=\cos k\pm\omega_0/2J'$ and contribute $1/(2J'|\sin k'|)$. \Cref{fig:latmobility} shows the result with $J'$ minimised at each temperature. The optimal $J'$ is non-monotonic: thermal phonons first narrow the band and then, above $k_BT\approx\hbar\omega_0$, the walk recovers its bare hopping.
 
@@ -342,7 +342,7 @@ In 1D the $\vq$-integral is done on the energy shell: for each $k$ the final mom
 
 \paragraph{Memory walks in real time.} For a Markov-additive trial the electron correlator is built from the tilted generator. In imaginary time, between the two current-vertex insertions, the trial evolves as $\ee^{\tau\mathsf M(\vq)}$. Writing $-\mathsf M(\vq)=\sum_m\nu_m(\vq)\,\mathsf P_m(\vq)$ in terms of its eigenvalues and spectral projectors, every trial correlator is a sum $\sum_mc_m(\vq)\ee^{-\tau\nu_m(\vq)}$, and the continuation $\tau\to it$ gives transitions at $\Omega=\pm\omega_0+\Rea\nu_m(\vq)$. The relaxation rates of the hidden state thus act as internal excitation energies, opening multi-phonon-like channels in a narrow band, exactly as $v$ does for Feynman's model. If the trial is time-reversal symmetric (reversible), $\mathsf M(\vq)$ is similar to a Hermitian matrix, the $\nu_m$ are real and non-negative, and the $c_m$ are non-negative: the trial then defines a positive spectral function, and the continuation is a bona fide set of transition energies with weights. The memory walk above is not reversible, because its rates after a jump depend on the jump's direction, which breaks detailed balance on the joint $(X,s)$ space; accordingly its $\mathsf M(\vq)$ has complex eigenvalues at large $q$; its continuation contains damped oscillations rather than sharp lines. A reversible construction is given next.
 
-\paragraph{A reversible memory walk.} A reversible trial with the strong-coupling physics of the memory walk can be built from a hidden state $s\in\{-D,\dots,D\}\cup\{\mathrm f\}$: $s=d$ means the electron is $d$ sites from a trap (the distorted site) and $s=\mathrm f$ means free. Give each state an energy, $V_d=\varepsilon|d|+2d^2\,\mathbf 1_{|d|>1}$ and $V_{\mathrm f}$, and let every transition $a\to b$ occur at rate $r(a\to b)=\lambda_{ab}\ee^{-(V_b-V_a)/2}$ with $\lambda_{ab}=\lambda_{ba}$. The moves are hops $d\to d\pm1$ (base $\lambda$), escape and entry at $|d|=D$ ($\mathrm f\leftrightarrow\pm D$, base $\lambda$), free hops (base $\lambda_{\mathrm f}$), and capture and release $\mathrm f\leftrightarrow0$ without moving (base $\kappa$). The joint process then satisfies detailed balance with respect to $\pi_s\propto\ee^{-V_s}$.
+\paragraph{A reversible memory walk.} A reversible trial with the strong-coupling physics of the memory walk can be built from a hidden state $s\in\{-d_{\max},\dots,d_{\max}\}\cup\{\mathrm f\}$: $s=d$ means the electron is $d$ sites from a trap (the distorted site) and $s=\mathrm f$ means free. Give each state an energy, $V_d=\varepsilon|d|+2d^2\,\mathbf 1_{|d|>1}$ and $V_{\mathrm f}$, and let every transition $a\to b$ occur at rate $r(a\to b)=\lambda_{ab}\ee^{-(V_b-V_a)/2}$ with $\lambda_{ab}=\lambda_{ba}$. The moves are hops $d\to d\pm1$ (base $\lambda$), escape and entry at $|d|=d_{\max}$ ($\mathrm f\leftrightarrow\pm d_{\max}$, base $\lambda$), free hops (base $\lambda_{\mathrm f}$), and capture and release $\mathrm f\leftrightarrow0$ without moving (base $\kappa$). The joint process then satisfies detailed balance with respect to $\pi_s\propto\ee^{-V_s}$.
 \begin{proposition}\label{prop:revwalk}
 For this walk $\mathsf H(\vq)=\mathsf S\mathsf M(\vq)\mathsf S^{-1}$, with $\mathsf S=\mathrm{diag}(\pi^{1/2})$, is Hermitian and negative semi-definite for every $\vq$. Hence the $\nu_m(\vq)$ are real and non-negative, the weights $c_m(\vq)=|\langle\pi^{1/2}|\psi_m\rangle|^2$ are non-negative, and the continuation $u\to it$ gives a positive spectral function.
 \end{proposition}
@@ -350,7 +350,7 @@ For this walk $\mathsf H(\vq)=\mathsf S\mathsf M(\vq)\mathsf S^{-1}$, with $\mat
 Detailed balance, $\pi_ar(a\to b;\Delta x)=\pi_br(b\to a;-\Delta x)$, gives
 \[\mathsf H_{ab}=\sum_{\Delta x}\sqrt{r(a\to b;\Delta x)\,r(b\to a;-\Delta x)}\,\ee^{iq\Delta x}=\overline{\mathsf H_{ba}}.\] The diagonal is independent of $q$ and $|\mathsf H(q)_{ab}|\le\mathsf H(0)_{ab}$ off the diagonal, so $v^\dagger\mathsf H(q)v\le|v|^{\mathsf T}\mathsf H(0)|v|\le0$, since $\mathsf H(0)$ is the symmetrised generator.
 \end{proof}
-With $D=3$ (six parameters) the bound is the memory-walk formula of \cref{sec:memwalk} with this $\mathsf M(q)$. \Cref{tab:revwalk} compares it with Trials I and III for the 1D Holstein model at $\gamma=1$. At strong coupling ($\alpha_H\ge2$) it matches the memory walk to within $0.15\%$, and equals it at $\alpha_H=4$: virtual hopping is captured by a trap with $\varepsilon\approx4$--5 and needs no directional memory. At $\alpha_H\le1.5$ it gives no improvement over Trial I, because the weak-coupling gain comes from remembering the direction of the last jump, which is what breaks reversibility. The following result shows that no reversible trial can have that physics.
+With $d_{\max}=3$ (six parameters) the bound is the memory-walk formula of \cref{sec:memwalk} with this $\mathsf M(q)$. \Cref{tab:revwalk} compares it with Trials I and III for the 1D Holstein model at $\gamma=1$. At strong coupling ($\alpha_H\ge2$) it matches the memory walk to within $0.15\%$, and equals it at $\alpha_H=4$: virtual hopping is captured by a trap with $\varepsilon\approx4$--5 and needs no directional memory. At $\alpha_H\le1.5$ it gives no improvement over Trial I, because the weak-coupling gain comes from remembering the direction of the last jump, which is what breaks reversibility. The following result shows that no reversible trial can have that physics.
 
 \begin{table}[htbp]
 \centering\small
@@ -374,9 +374,9 @@ $\alpha_H$ & Trial I (renormalised) & Trial III (memory walk) & reversible walk\
 \end{table}
 
 \begin{keyresult}{No directional memory in the reversible class}
-For a Markov-additive walk with $\pi_aL_{ab}(d)=\pi_bL_{ba}(-d)$ (the condition that makes $\Pi^{1/2}\mathsf L(k)\Pi^{-1/2}$ Hermitian), the stationary mean-square displacement is
-\[\avg{X_t^2}=b\,t-2\int_0^t\dd s\,(t-s)\Vert\ee^{s\mathsf S_0/2}\mathsf A\psi\Vert^2,\qquad b=\textstyle\sum\pi_aL_{ab}(d)d^2,\]
-where $\mathsf A$ is real antisymmetric and $\psi=\sqrt\pi$. The velocity autocorrelation is non-positive, $\avg{X_t^2}$ is concave, and $D_{\rm eff}\le b/2$.
+For a Markov-additive walk whose rates obey detailed balance in the joint sense of \cref{prop:revwalk}, $\pi_a\,r(a\to b;d)=\pi_b\,r(b\to a;-d)$ (the condition that makes $\mathsf H(\vq)=\mathsf S\mathsf M(\vq)\mathsf S^{-1}$ Hermitian), the stationary mean-square displacement is
+\[\avg{X_t^2}=\lambda_2\,t-2\int_0^t\dd s\,(t-s)\,\big\Vert\ee^{s\mathsf H(0)/2}\,\mathsf B\,\pi^{1/2}\big\Vert^2,\qquad \lambda_2=\textstyle\sum_{a,b,d}\pi_a\,r(a\to b;d)\,d^2,\]
+where $\mathsf B=-i\,\partial_q\mathsf H(q)|_{q=0}$ is real and antisymmetric, $\mathsf H(0)\le0$, and $\pi^{1/2}$ is the vector with components $\pi_a^{1/2}$. The velocity autocorrelation is non-positive, $\avg{X_t^2}$ is concave, and the effective diffusion constant obeys $D_{\text{eff}}\le\lambda_2/2$.
 \end{keyresult}
-\noindent An electron that drags its trap has a positive velocity correlation, so no reversible walk can represent it. This is why the reversible walk gains nothing at weak coupling. Persistence needs a direction variable that is odd under time reversal, i.e.\ reversibility up to an involution $J$. The generator is then $J$-self-adjoint, and positivity of the continued spectral function is no longer automatic.
+\noindent An electron that drags its trap has a positive velocity correlation, so no reversible walk can represent it. This is why the reversible walk gains nothing at weak coupling. Persistence needs a direction variable that is odd under time reversal, i.e.\ reversibility up to a time-reversal involution $\Theta$. The generator is then $\Theta$-self-adjoint, and positivity of the continued spectral function is no longer automatic.
 

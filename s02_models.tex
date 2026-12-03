@@ -145,15 +145,15 @@ insert into $i\hbar\partial_t\Psi=[H_{\text{ph}}-\frac{\hbar^2\nabla^2}{2m}+\sum
 \end{enumerate}
 Using $[-\hbar^2\nabla^2/2m+U_m]\phi_m=E(x_m)\phi_m$ for the same-site part, the remaining terms give the Holstein--Peierls equations
 \begin{equation}
-i\hbar\frac{\partial a_n}{\partial t}=\Big[H_{\text{ph}}+E(x_n)+W_n(\{x\})\Big]a_n+\sum_{m\neq n}J_{nm}(x_n,x_m)\,a_m,
+i\hbar\frac{\partial a_n}{\partial t}=\Big[H_{\text{ph}}+E(x_n)+\delta E_n(\{x\})\Big]a_n+\sum_{m\neq n}J_{nm}(x_n,x_m)\,a_m,
 \end{equation}
-with $W_n=\sum_{l\neq n}\int|\phi_n|^2U_l$ (the shift of site $n$ by its neighbours) and $J_{nm}=\int\phi_n^*U_n\phi_m$ (the transfer integral).
+with $\delta E_n=\sum_{l\neq n}\int|\phi_n|^2U_l$ (the shift of site $n$ by its neighbours) and $J_{nm}=\int\phi_n^*U_n\phi_m$ (the transfer integral).
 
-\paragraph{Holstein's simplifications.} Holstein (i) drops $W_n$; (ii) takes $J_{nm}=-J$ constant for nearest neighbours and zero otherwise; (iii) expands $E(x_n)\approx E_0-Ax_n$ to linear order. Coupling of $J$ to the lattice motion (``Peierls'' or off-diagonal coupling) is thereby neglected.
+\paragraph{Holstein's simplifications.} Holstein (i) drops $\delta E_n$; (ii) takes $J_{nm}=-J$ constant for nearest neighbours and zero otherwise; (iii) expands $E(x_n)\approx E(0)-\mathcal A x_n$ to linear order (a deformation potential $\mathcal A$). Coupling of $J$ to the lattice motion (``Peierls'' or off-diagonal coupling) is thereby neglected.
 
-\paragraph{Second quantisation.} Introduce site operators $c_n^\dagger$ for the electron and $x_n=\sqrt{\hbar/2M\omega_0}\,(b_n+b_n^\dagger)$ for the vibrations. Dropping the constant $E_0$:
+\paragraph{Second quantisation.} Introduce site operators $c_n^\dagger$ for the electron and $x_n=\sqrt{\hbar/2M\omega_0}\,(b_n+b_n^\dagger)$ for the vibrations. Dropping the constant $E(0)$:
 \begin{equation}
-H=-J\sum_{\langle n,m\rangle}c_n^\dagger c_m+\hbar\omega_0\sum_nb^\dagger_nb_n+g\sum_nc^\dagger_nc_n\big(b_n+b^\dagger_n\big),\qquad g=-A\sqrt{\frac{\hbar}{2M\omega_0}}.\label{eq:Hhol}
+H=-J\sum_{\langle n,m\rangle}c_n^\dagger c_m+\hbar\omega_0\sum_nb^\dagger_nb_n+g\sum_nc^\dagger_nc_n\big(b_n+b^\dagger_n\big),\qquad g=-\mathcal A\sqrt{\frac{\hbar}{2M\omega_0}}.\label{eq:Hhol}
 \end{equation}
 
 \paragraph{Momentum space.} On an $n$-dimensional hypercubic lattice of $N$ sites with spacing $a$, write $c_n=N^{-1/2}\sum_{\vk}\ee^{i\vk\cdot\mathbf R_n}c_{\vk}$ and $b_n=N^{-1/2}\sum_{\vq}\ee^{i\vq\cdot\mathbf R_n}b_{\vq}$, with $\vk,\vq$ in the first Brillouin zone. The hopping term becomes $\sum_{\vk}\epsilon_{\vk}c^\dagger_{\vk}c_{\vk}$ with
@@ -175,7 +175,7 @@ using $\sum_n\ee^{i(\vk-\vk'+\vq)\cdot\mathbf R_n}=N\delta_{\vk',\vk+\vq}$. The 
 In units $\hbar\omega_0=1$: $J=1/\gamma$ and $g^2=2n\alpha_H/\gamma$.
 \end{keyresult}
 
-\paragraph{The displaced oscillator and the Lang--Firsov transformation.} The binding energy $E_p$ has a simple picture (\cref{fig:displaced}). With the electron on site $m$, the oscillator there feels $\frac{M\omega_0^2}{2}x^2-Ax$, whose minimum is shifted to $x_0=A/M\omega_0^2$ and lowered by $A^2/2M\omega_0^2=g^2/\hbar\omega_0=E_p$ (using $g^2=A^2\hbar/2M\omega_0$). The Lang--Firsov transformation~\cite{LangFirsov1963} makes this exact for the whole lattice. With $U=\exp\big[\frac{g}{\hbar\omega_0}\sum_mc^\dagger_mc_m(b_m-b^\dagger_m)\big]$, one finds $U^\dagger b_mU=b_m-\frac g{\hbar\omega_0}c^\dagger_mc_m$, so that
+\paragraph{The displaced oscillator and the Lang--Firsov transformation.} The binding energy $E_p$ has a simple picture (\cref{fig:displaced}). With the electron on site $m$, the oscillator there feels $\frac{M\omega_0^2}{2}x^2-\mathcal Ax$, whose minimum is shifted to $x_0=\mathcal A/M\omega_0^2$ and lowered by $\mathcal A^2/2M\omega_0^2=g^2/\hbar\omega_0=E_p$ (using $g^2=\mathcal A^2\hbar/2M\omega_0$). The Lang--Firsov transformation~\cite{LangFirsov1963} makes this exact for the whole lattice. With $U=\exp\big[\frac{g}{\hbar\omega_0}\sum_mc^\dagger_mc_m(b_m-b^\dagger_m)\big]$, one finds $U^\dagger b_mU=b_m-\frac g{\hbar\omega_0}c^\dagger_mc_m$, so that
 \begin{equation}
 U^\dagger HU=\hbar\omega_0\sum_mb^\dagger_mb_m-E_p\sum_mc^\dagger_mc_m-J\sum_{\langle n,m\rangle}c^\dagger_nc_m\,X^\dagger_nX_m,\qquad X_m=\ee^{-\frac{g}{\hbar\omega_0}(b^\dagger_m-b_m)}.
 \end{equation}
@@ -190,11 +190,11 @@ The coupling has moved into the hopping. Averaging $X^\dagger_nX_m$ over the pho
 \draw[very thick,brick,domain=-1.0:4.3,samples=60] plot (\x,{0.5*(\x-1.7)*(\x-1.7)-1.445});
 \draw[densely dashed,slate] (0,0) -- (0,-2.4);
 \draw[densely dashed,slate] (1.7,-1.445) -- (1.7,-2.4);
-\draw[<->,thick] (0,-2.2) -- node[below=1pt] {$x_0=A/M\omega_0^2$} (1.7,-2.2);
+\draw[<->,thick] (0,-2.2) -- node[below=1pt] {$x_0=\mathcal A/M\omega_0^2$} (1.7,-2.2);
 \draw[densely dotted] (1.7,-1.445) -- (5.4,-1.445);
 \draw[<->,thick] (5.2,0) -- node[right] {$E_p=g^2/\hbar\omega_0$} (5.2,-1.445);
 \node[navy,align=center,anchor=south] at (-2.7,3.75) {site empty\\$\tfrac12M\omega_0^2x^2$};
-\node[brick,align=left,anchor=west] at (4.5,2.6) {electron on site\\$\tfrac12M\omega_0^2x^2-Ax$};
+\node[brick,align=left,anchor=west] at (4.5,2.6) {electron on site\\$\tfrac12M\omega_0^2x^2-\mathcal Ax$};
 \end{tikzpicture}
 \caption{The displaced oscillator. An electron on site $m$ shifts the equilibrium of the local vibration by $x_0$ and lowers its energy by the small-polaron binding energy $E_p$. Hopping to a neighbour requires the vibrations on both sites to rearrange, which is the origin of the band-narrowing factor $\ee^{-g^2/(\hbar\omega_0)^2}$.}
 \label{fig:displaced}

@@ -13,18 +13,21 @@ Inserting a specific model into the master inequality (\cref{eq:master}) gives t
 \paragraph{The resulting bound.} Insert \cref{eq:qsum0} and the Feynman trial results of \cref{sec:feynmantrial} into \cref{eq:master} with $d=3$:
 \begin{keyresult}{\=Osaka's free energy (in the form of Hellwarth and Biaggio)}
 \begin{equation}
-F\le-(A+B+C),\qquad
-\begin{aligned}
-A&=\frac3\beta\left[\ln\frac vw-\frac12\ln(2\pi\beta)-\ln\frac{\sinh(v\beta/2)}{\sinh(w\beta/2)}\right],\\
-B&=\frac{\alpha}{\sqrt\pi}\int_0^{\beta/2}\dd u\;\frac{D_\beta(u)}{\sqrt{G_\beta(u)}},\qquad D_\beta(u)=\frac{\cosh(\beta/2-u)}{\sinh(\beta/2)},\\
-C&=\frac34\,\frac{v^2-w^2}{v}\left[\coth\frac{v\beta}2-\frac2{v\beta}\right],
-\end{aligned}
-\label{eq:Osaka}
+F\le F_{\text{var}}(v,w)=F_0-\frac1\beta\avg{S_{0,\text{int}}}_0+\frac1\beta\avg{S_{\text{int}}}_0,\label{eq:Osaka}
 \end{equation}
-with $G_\beta$ from \cref{eq:GF}. The term $-\frac3{2\beta}\ln(2\pi\beta)$ in $-A$ is the free-electron free energy (volume term dropped) and is omitted when only the polaronic part is wanted.
+with the three terms
+\begin{equation}
+\begin{aligned}
+F_0&=\frac3\beta\left[\frac12\ln(2\pi\beta)-\ln\frac vw+\ln\frac{\sinh(v\beta/2)}{\sinh(w\beta/2)}\right],\\
+\frac1\beta\avg{S_{0,\text{int}}}_0&=\frac34\,\frac{v^2-w^2}{v}\left[\coth\frac{v\beta}2-\frac2{v\beta}\right],\\
+\frac1\beta\avg{S_{\text{int}}}_0&=-\frac{\alpha}{\sqrt\pi}\int_0^{\beta/2}\dd u\;\frac{D_\beta(u)}{\sqrt{G_\beta(u)}},\qquad D_\beta(u)=\frac{\cosh(\beta/2-u)}{\sinh(\beta/2)},
+\end{aligned}
+\label{eq:Osakaterms}
+\end{equation}
+and $G_\beta$ from \cref{eq:GF}. The term $\frac3{2\beta}\ln(2\pi\beta)$ in $F_0$ is the free-electron free energy $F_{\text{free}}$ (volume term dropped) and is omitted when only the polaronic part is wanted.
 \end{keyresult}
 
-\paragraph{Zero temperature.} As $\beta\to\infty$, $\sinh(v\beta/2)/\sinh(w\beta/2)\to\ee^{(v-w)\beta/2}$, so the polaronic part of $-A$ tends to $\frac32(v-w)$; $C\to\frac34(v^2-w^2)/v$; $D_\beta(u)\to\ee^{-u}$ and $G_\beta\to G$. Combining the first two,
+\paragraph{Zero temperature.} As $\beta\to\infty$, $\sinh(v\beta/2)/\sinh(w\beta/2)\to\ee^{(v-w)\beta/2}$, so the polaronic part of $F_0$ tends to $\frac32(v-w)$; $\beta^{-1}\avg{S_{0,\text{int}}}_0\to\frac34(v^2-w^2)/v$; $D_\beta(u)\to\ee^{-u}$ and $G_\beta\to G$. Combining the first two,
 \begin{equation}
 \frac32(v-w)-\frac34\frac{(v-w)(v+w)}{v}=\frac34(v-w)\,\frac{2v-v-w}{v}=\frac{3}{4v}(v-w)^2 .
 \end{equation}
@@ -137,7 +140,7 @@ With the $n$-dimensional coupling \cref{eq:Mn} and $\int\dd^nq=S_{n-1}\int q^{n-
 \sum_{\vq}|M_{\vq}|^2\ee^{-q^2G/2}=\frac{\Gamma\left(\frac{n-1}2\right)2^{n-3/2}\pi^{(n-1)/2}\alpha}{(2\pi)^n}\,\frac{2\pi^{n/2}}{\Gamma(n/2)}\sqrt{\frac{\pi}{2G}}
 =\begin{cases}\alpha/\sqrt{\pi G},&n=3,\\[2pt] \alpha\sqrt\pi/(2\sqrt G),&n=2.\end{cases}
 \end{equation}
-The 2D attraction is $\pi/2$ times the 3D one at the same $G$, while the trial terms $A$ and $C$ carry the factor $d=n$. Since $\frac23\cdot\frac{3\pi}4=\frac\pi2$, every term of the 2D bound equals $\frac23$ of the 3D bound evaluated at coupling $\frac{3\pi}4\alpha$:
+The 2D attraction is $\pi/2$ times the 3D one at the same $G$, while the trial terms $F_0$ and $\beta^{-1}\avg{S_{0,\text{int}}}_0$ carry the factor $d=n$. Since $\frac23\cdot\frac{3\pi}4=\frac\pi2$, every term of the 2D bound equals $\frac23$ of the 3D bound evaluated at coupling $\frac{3\pi}4\alpha$:
 \begin{equation}
 F_{2D}(\alpha)=\tfrac23F_{3D}\!\left(\tfrac{3\pi}4\alpha\right),\qquad v_{2D}(\alpha)=v_{3D}\!\left(\tfrac{3\pi}4\alpha\right),\qquad M_{2D}(\alpha)=M_{3D}\!\left(\tfrac{3\pi}4\alpha\right).
 \end{equation}
@@ -166,9 +169,12 @@ The crossover moves from $\alpha\approx6$ in 3D to $\alpha\approx2.5$ in 2D. In 
 For the multimode model, measure all frequencies in a reference $\omega_{\text{ref}}$. Branch $j$ has $|M_{\vq j}|^2=2\sqrt2\pi\alpha_j\omega_j^{3/2}/Vq^2$ (since $(\hbar\omega_j)^2r_j\propto\omega_j^2\omega_j^{-1/2}$) and its own propagator $D^{(\omega_j)}_\beta$. Evaluating the $\vq$-sums of \cref{sec:frohF} branch by branch gives
 \begin{keyresult}{Multimode free energy}
 \begin{equation}
-F\le-(A+C)-\sum_jB_j,\qquad B_j=\frac{\alpha_j\,\omega_j^{3/2}}{\sqrt\pi}\int_0^{\beta/2}\dd u\;\frac{\cosh\big(\omega_j(\beta/2-u)\big)}{\sinh(\omega_j\beta/2)}\,\frac1{\sqrt{G_\beta(u)}},
+\begin{gathered}
+F\le F_0-\frac1\beta\avg{S_{0,\text{int}}}_0+\sum_j\frac1\beta\avg{S_{\text{int},j}}_0,\\
+\frac1\beta\avg{S_{\text{int},j}}_0=-\frac{\alpha_j\,\omega_j^{3/2}}{\sqrt\pi}\int_0^{\beta/2}\dd u\;\frac{\cosh\big(\omega_j(\beta/2-u)\big)}{\sinh(\omega_j\beta/2)}\,\frac1{\sqrt{G_\beta(u)}},
+\end{gathered}
 \end{equation}
-with $A$, $C$ and $G_\beta$ unchanged. The cost grows linearly with the number of branches.
+with $F_0$, $\avg{S_{0,\text{int}}}_0$ and $G_\beta$ unchanged from \cref{eq:Osakaterms}. The cost grows linearly with the number of branches.
 \end{keyresult}
 
 \subsection{The parabolic Holstein polaron}\label{sec:holF}
@@ -181,9 +187,12 @@ with $A$, $C$ and $G_\beta$ unchanged. The cost grows linearly with the number o
 \paragraph{The resulting bound.} With $g^2=2n\alpha_H/\gamma$ and $a=\sqrt{\gamma/2}$ in polaron units:
 \begin{keyresult}{Parabolic-Holstein free energy}
 \begin{equation}
-F_H\le-(A+C)-B_H,\qquad B_H=\frac{2n\alpha_H}{\gamma}\int_0^{\beta/2}\dd u\;D_\beta(u)\left[\sqrt{\frac{\gamma}{4\pi G_\beta(u)}}\;\erf\!\left(\pi\sqrt{\frac{G_\beta(u)}{\gamma}}\right)\right]^n,
+\begin{gathered}
+F_H\le F_0-\frac1\beta\avg{S_{0,\text{int}}}_0+\frac1\beta\avg{S_{H,\text{int}}}_0,\\
+\frac1\beta\avg{S_{H,\text{int}}}_0=-\frac{2n\alpha_H}{\gamma}\int_0^{\beta/2}\dd u\;D_\beta(u)\left[\sqrt{\frac{\gamma}{4\pi G_\beta(u)}}\;\erf\!\left(\pi\sqrt{\frac{G_\beta(u)}{\gamma}}\right)\right]^n,
+\end{gathered}
 \end{equation}
-with $A$ and $C$ from \cref{eq:Osaka} with the factor 3 replaced by $n$. Energies are measured from the band bottom $-2nJ$.
+with $F_0$ and $\beta^{-1}\avg{S_{0,\text{int}}}_0$ from \cref{eq:Osakaterms} with the factor 3 replaced by $n$. Energies are measured from the band bottom $-2nJ$.
 \end{keyresult}
 The error function is the Brillouin-zone cut-off. When $G\ll\gamma$ the bracket tends to 1 and the attraction saturates at $g^2$ (the electron stays on one site); when $G\gg\gamma$ it falls as $G^{-n/2}$.
 
@@ -231,9 +240,9 @@ For small $V$ the bracket is $E_0+\frac12MV^2-\kappa V$ with exactly Feynman's m
 
 \paragraph{Holstein.} On the lattice the tilted bound with walk trials (\cref{sec:lattice}) is rigorous at every $\kappa$, but the curvature it gives is not controlled: energy-optimal walks at strong coupling make excursions and return, and carry almost no dispersion. For real momentum we therefore use the operator form of the same inequality at $T=0$, the Rayleigh--Ritz bound, with a momentum eigenstate whose phonon cloud depends on both phonon and total momentum (the Toyozawa or Lee--Low--Pines form), $|K\rangle\propto\sum_m\ee^{iKm}c^\dagger_m\exp[-\sum_qf_q(b^\dagger_q\ee^{-iqm}-\text{h.c.})]|0\rangle$. Its energy is closed form,
 \begin{equation}
-E(K)\le\sum_qf_q^2-\frac{2g}{\sqrt N}\sum_qf_q-2J\ee^{-A}\cos(K-B),\qquad A=\sum_qf_q^2(1-\cos q),\quad B=\sum_qf_q^2\sin q,
+E(K)\le\sum_qf_q^2-\frac{2g}{\sqrt N}\sum_qf_q-2J\ee^{-\Delta_K}\cos(K-\phi_K),\qquad \Delta_K=\sum_qf_q^2(1-\cos q),\quad \phi_K=\sum_qf_q^2\sin q,
 \end{equation}
-and stationarity gives $f_q=(g/\sqrt N)/\{1+2J\ee^{-A}[\cos(K-B)-\cos(K-B-q)]\}$. This reduces to second-order perturbation theory at weak coupling and to Lang--Firsov at strong coupling. Because the $K=0$ polaron plus one free phonon of momentum $K$ is also a trial state in sector $K$, $E(K)\le E(0)+\hbar\omega_0$ as well.
+and stationarity gives $f_q=(g/\sqrt N)/\{1+2J\ee^{-\Delta_K}[\cos(K-\phi_K)-\cos(K-\phi_K-q)]\}$. This reduces to second-order perturbation theory at weak coupling and to Lang--Firsov at strong coupling. Because the $K=0$ polaron plus one free phonon of momentum $K$ is also a trial state in sector $K$, $E(K)\le E(0)+\hbar\omega_0$ as well.
 
 \paragraph{Comparison with exact diagonalisation.} At $\alpha_H=0.5$ ($\gamma=1$) the variational dispersion follows the exact one and flattens at the threshold (\cref{fig:dispersion}c); the masses from the lowest momentum are 1.38 and 1.47. At $\alpha_H=1.5$ and 2.5 the variational energies are 0.18--0.24 too high and the masses are off by factors of 2--3. A single cloud per electron position misses the energy of virtual hops, the same physics that a static dressing misses in the conductivity (\cref{sec:latcond}), and it cannot reproduce the non-cosine shape of the exact strong-coupling band.
 

@@ -4,15 +4,15 @@ We now write the partition function as a path integral, then integrate out the p
 
 \subsection{The imaginary-time path integral of a free particle}\label{sec:freePI}
 
-Consider $H=\hat p^2/2m$ in one dimension. Split $\beta$ into $M$ slices of width $\Delta\tau=\beta/M$ and insert resolutions of the identity in position between the factors of $\ee^{-\beta H}=(\ee^{-\Delta\tau H})^M$:
+Consider $H=\hat p^2/2m$ in one dimension. Split $\beta$ into $N_\tau$ slices of width $\Delta\tau=\beta/N_\tau$ and insert resolutions of the identity in position between the factors of $\ee^{-\beta H}=(\ee^{-\Delta\tau H})^{N_\tau}$:
 \begin{equation}
-\langle x_f|\ee^{-\beta H}|x_i\rangle=\int\prod_{k=1}^{M-1}\dd x_k\;\prod_{k=0}^{M-1}\langle x_{k+1}|\ee^{-\Delta\tau\hat p^2/2m}|x_k\rangle,\qquad x_0=x_i,\ x_M=x_f .
+\langle x_f|\ee^{-\beta H}|x_i\rangle=\int\prod_{k=1}^{N_\tau-1}\dd x_k\;\prod_{k=0}^{N_\tau-1}\langle x_{k+1}|\ee^{-\Delta\tau\hat p^2/2m}|x_k\rangle,\qquad x_0=x_i,\ x_{N_\tau}=x_f .
 \end{equation}
 Each factor is a Gaussian integral over momentum, using $\langle x|p\rangle=\ee^{ipx}/\sqrt{2\pi}$:
 \begin{equation}
 \langle x_{k+1}|\ee^{-\Delta\tau\hat p^2/2m}|x_k\rangle=\int\frac{\dd p}{2\pi}\,\ee^{ip(x_{k+1}-x_k)-\Delta\tau p^2/2m}=\sqrt{\frac{m}{2\pi\Delta\tau}}\exp\left[-\frac{m(x_{k+1}-x_k)^2}{2\Delta\tau}\right].
 \end{equation}
-The exponent is completed as a square: $ip\Delta x-\Delta\tau p^2/2m=-\frac{\Delta\tau}{2m}(p-im\Delta x/\Delta\tau)^2-m\Delta x^2/2\Delta\tau$. As $M\to\infty$, $\sum_k m(\Delta x_k)^2/2\Delta\tau\to\int_0^\beta\frac m2\dot x^2\dd\tau$, so
+The exponent is completed as a square: $ip\Delta x-\Delta\tau p^2/2m=-\frac{\Delta\tau}{2m}(p-im\Delta x/\Delta\tau)^2-m\Delta x^2/2\Delta\tau$. As $N_\tau\to\infty$, $\sum_k m(\Delta x_k)^2/2\Delta\tau\to\int_0^\beta\frac m2\dot x^2\dd\tau$, so
 \begin{equation}
 \langle x_f|\ee^{-\beta H}|x_i\rangle=\int_{x(0)=x_i}^{x(\beta)=x_f}\mathcal Dx\;\exp\left[-\int_0^\beta\dd\tau\,\frac m2\dot x^2\right],
 \end{equation}
@@ -33,10 +33,10 @@ where $\mathcal Dx$ absorbs the factors $\sqrt{m/2\pi\Delta\tau}$ (\cref{fig:sli
 \draw[thick,navy] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8);
 \node[left,navy] at (p0) {$x_i$};
 \node[right,navy] at (p8) {$x_f$};
-\draw[<->] (3.6,3.7) -- node[above] {$\Delta\tau=\beta/M$} (4.8,3.7);
+\draw[<->] (3.6,3.7) -- node[above] {$\Delta\tau=\beta/N_\tau$} (4.8,3.7);
 \node[align=center,font=\small] at (5.4,-1.25) {each segment carries $\sqrt{m/2\pi\Delta\tau}\,\exp\!\big[-m(x_{k+1}-x_k)^2/2\Delta\tau\big]$;\quad intermediate $x_k$ are integrated};
 \end{tikzpicture}
-\caption{Time slicing of the imaginary-time propagator. Each slice contributes a Gaussian kernel in the position change; integrating over the intermediate positions and letting $M\to\infty$ gives the path integral over continuous paths with weight $\exp(-\int\frac m2\dot x^2)$.}
+\caption{Time slicing of the imaginary-time propagator. Each slice contributes a Gaussian kernel in the position change; integrating over the intermediate positions and letting $N_\tau\to\infty$ gives the path integral over continuous paths with weight $\exp(-\int\frac m2\dot x^2)$.}
 \label{fig:slicing}
 \end{figure}
 
@@ -54,7 +54,7 @@ For the phonons it is easiest to use coherent states $|\phi\rangle=\ee^{\phi b^\
 \begin{equation}
 \int\frac{\dd\bar\phi\,\dd\phi}{\pi}\,\ee^{-\bar\phi\phi}\,|\phi\rangle\langle\phi|=\mathbb 1 .
 \end{equation}
-For a normal-ordered Hamiltonian $H(b^\dagger,b)$, $\langle\phi_{k+1}|\ee^{-\Delta\tau H}|\phi_k\rangle=\ee^{\bar\phi_{k+1}\phi_k-\Delta\tau H(\bar\phi_{k+1},\phi_k)}+O(\Delta\tau^2)$. Inserting $M$ resolutions into the trace (with $\phi_M=\phi_0$ for bosons) gives the exponent
+For a normal-ordered Hamiltonian $H(b^\dagger,b)$, $\langle\phi_{k+1}|\ee^{-\Delta\tau H}|\phi_k\rangle=\ee^{\bar\phi_{k+1}\phi_k-\Delta\tau H(\bar\phi_{k+1},\phi_k)}+O(\Delta\tau^2)$. Inserting $N_\tau$ resolutions into the trace (with $\phi_{N_\tau}=\phi_0$ for bosons) gives the exponent
 \begin{equation}
 \begin{gathered}
 \sum_k\left[-\bar\phi_{k+1}\phi_{k+1}+\bar\phi_{k+1}\phi_k-\Delta\tau H\right]=-\sum_k\Delta\tau\left[\bar\phi_{k+1}\frac{\phi_{k+1}-\phi_k}{\Delta\tau}+H\right]\\
@@ -69,13 +69,13 @@ Let one phonon mode couple linearly to a function $\rho(\tau)$ of the electron p
 H=\omega\,b^\dagger b+M\rho\,b+M^*\rho^*\,b^\dagger,\qquad S[\bar\phi,\phi]=\int_0^\beta\dd\tau\left[\bar\phi(\partial_\tau+\omega)\phi+M\rho\,\phi+M^*\rho^*\bar\phi\right].
 \end{equation}
 
-\paragraph{Complete the square.} Write $A=\partial_\tau+\omega$, $j=M^*\rho^*$, $\bar\jmath=M\rho$. Then $\bar\phi A\phi+\bar\jmath\phi+\bar\phi j=(\bar\phi+\bar\jmath A^{-1})A(\phi+A^{-1}j)-\bar\jmath A^{-1}j$. Shifting the integration variables (the measure is invariant),
+\paragraph{Complete the square.} Write $\mathcal G^{-1}=\partial_\tau+\omega$, $j=M^*\rho^*$, $\bar\jmath=M\rho$. Then $\bar\phi\mathcal G^{-1}\phi+\bar\jmath\phi+\bar\phi j=(\bar\phi+\bar\jmath\mathcal G)\mathcal G^{-1}(\phi+\mathcal Gj)-\bar\jmath\mathcal Gj$. Shifting the integration variables (the measure is invariant),
 \begin{equation}
-\int\mathcal D[\bar\phi,\phi]\,\ee^{-S}=Z_{\text{ph}}\exp\left[\iint\dd\tau\dd\sigma\;\bar\jmath(\tau)\,\mathcal G(\tau-\sigma)\,j(\sigma)\right],\qquad \mathcal G=A^{-1},
+\int\mathcal D[\bar\phi,\phi]\,\ee^{-S}=Z_{\text{ph}}\exp\left[\iint\dd\tau\dd\sigma\;\bar\jmath(\tau)\,\mathcal G(\tau-\sigma)\,j(\sigma)\right],
 \end{equation}
 where $Z_{\text{ph}}=(1-\ee^{-\beta\omega})^{-1}$ is the free-oscillator partition function.
 
-\paragraph{The Green function.} $\mathcal G$ solves $(\partial_\tau+\omega)\mathcal G(\tau)=\delta(\tau)$ with bosonic periodicity $\mathcal G(\tau+\beta)=\mathcal G(\tau)$. For $0<\tau<\beta$, $\mathcal G=C\ee^{-\omega\tau}$; periodicity gives $\mathcal G(\tau)=C\ee^{-\omega(\tau+\beta)}$ for $-\beta<\tau<0$. The delta function requires a unit jump at $\tau=0$: $C-C\ee^{-\beta\omega}=1$, so $C=1+n$ with $n=(\ee^{\beta\omega}-1)^{-1}$, and
+\paragraph{The Green function.} $\mathcal G$ solves $(\partial_\tau+\omega)\mathcal G(\tau)=\delta(\tau)$ with bosonic periodicity $\mathcal G(\tau+\beta)=\mathcal G(\tau)$. For $0<\tau<\beta$, $\mathcal G=c\,\ee^{-\omega\tau}$; periodicity gives $\mathcal G(\tau)=c\,\ee^{-\omega(\tau+\beta)}$ for $-\beta<\tau<0$. The delta function requires a unit jump at $\tau=0$: $c-c\,\ee^{-\beta\omega}=1$, so $c=1+n$ with $n=(\ee^{\beta\omega}-1)^{-1}$, and
 \begin{equation}
 \mathcal G(\tau)=\ee^{-\omega\tau}\left[(1+n)\theta(\tau)+n\,\theta(-\tau)\right],\qquad -\beta<\tau<\beta .
 \end{equation}
@@ -143,10 +143,10 @@ The Coulomb kernel makes the action non-Gaussian, so the path integral cannot be
 
 For any model with a parabolic band and $\vk$-independent coupling, \cref{eq:Seff} has the form
 \begin{equation}
-S[\vr]=\frac12\int\dot\vr^2\dd\tau-\frac12\iint\dd\tau\dd\sigma\;\Phi\big(\vr(\tau)-\vr(\sigma),\tau-\sigma\big),\qquad
-\Phi(\vr,u)=\sum_{\vq,j}|M_{\vq j}|^2D^{(\omega_{\vq j})}_\beta(u)\,\ee^{i\vq\cdot\vr}.\label{eq:Phi}
+S[\vr]=\frac12\int\dot\vr^2\dd\tau-\frac12\iint\dd\tau\dd\sigma\;\mathcal V\big(\vr(\tau)-\vr(\sigma),\tau-\sigma\big),\qquad
+\mathcal V(\vr,u)=\sum_{\vq,j}|M_{\vq j}|^2D^{(\omega_{\vq j})}_\beta(u)\,\ee^{i\vq\cdot\vr}.\label{eq:Phi}
 \end{equation}
-All model dependence is in $\Phi$. In $n$ dimensions the isotropic Fr\"ohlich coupling generalises to (Peeters and Devreese~\cite{Peeters1987})
+All model dependence is in the retarded self-interaction $\mathcal V$. In $n$ dimensions the isotropic Fr\"ohlich coupling generalises to (Peeters and Devreese~\cite{Peeters1987})
 \begin{equation}
 |M_{\vq}|^2=\frac{\Gamma\!\left(\frac{n-1}2\right)2^{n-3/2}\pi^{(n-1)/2}\,\alpha}{V\,q^{\,n-1}},\label{eq:Mn}
 \end{equation}
@@ -166,7 +166,7 @@ All weights are positive, which is why this representation underlies lattice Mon
 
 \paragraph{Continuous time in phase space.} Writing each Bessel function as its $k$-integral and letting $\Delta\tau\to0$ turns the sum into a phase-space path integral over a lattice momentum $k(\tau)$ and position $r(\tau)$:
 \begin{equation}
-Z=\mathcal C\oint\mathcal Dk\,\mathcal Dr\;\exp\left\{\int_0^\beta\dd\tau\left[ik\dot r-\epsilon(k)\right]+\frac{g^2}2\iint\dd\tau\dd\sigma\,D_\beta(\tau-\sigma)\,\delta_{r(\tau),r(\sigma)}\right\}.
+Z=\mathcal N\oint\mathcal Dk\,\mathcal Dr\;\exp\left\{\int_0^\beta\dd\tau\left[ik\dot r-\epsilon(k)\right]+\frac{g^2}2\iint\dd\tau\dd\sigma\,D_\beta(\tau-\sigma)\,\delta_{r(\tau),r(\sigma)}\right\}.
 \end{equation}
 The Berry-phase term $\ee^{i\int k\dot r}$ makes this weight complex. Jensen's inequality, on which the variational method rests (\cref{sec:jensen}), needs a positive weight, so one must first integrate out $k(\tau)$; that integral is Gaussian only for a parabolic band.
 

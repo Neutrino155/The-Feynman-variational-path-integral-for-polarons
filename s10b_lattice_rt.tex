@@ -56,33 +56,33 @@ This is the spin--boson influence functional. $\Rea D=(2n+1)\cos\omega_0\tau$ co
 \begin{equation}
 2g^2\,i\!\int_0^\tau\!\!\dd s\int_{-\infty}^{0}\!\!\dd u\,\xi\,\Img D(s-u)\,\eta\to-\frac{2g^2}{\omega_0^2}\,i\,\xi\eta\sin\omega_0\tau,
 \end{equation}
-using $\int_0^\tau(\tau-v)\cos\omega_0v\,\dd v=(1-\cos\omega_0\tau)/\omega_0^2$ and, with an adiabatic cut-off at $u\to-\infty$, $\int_{-\infty}^0\Img D(s-u)\,\dd u=-\cos(\omega_0s)/\omega_0$. Each blip with $\xi\eta=-1$ therefore carries the factor $\ee^{-Q(\tau)}$, and each blip with $\xi\eta=+1$ the factor $\ee^{-Q^*(\tau)}$, with
+using $\int_0^\tau(\tau-v)\cos\omega_0v\,\dd v=(1-\cos\omega_0\tau)/\omega_0^2$ and, with an adiabatic cut-off at $u\to-\infty$, $\int_{-\infty}^0\Img D(s-u)\,\dd u=-\cos(\omega_0s)/\omega_0$. Each blip with $\xi\eta=-1$ therefore carries the factor $\ee^{-\Phi_g(\tau)}$, and each blip with $\xi\eta=+1$ the factor $\ee^{-\Phi_g^*(\tau)}$, with
 \begin{equation}
-Q(\tau)=\frac{2g^2}{\omega_0^2}\Big[(2n+1)\big(1-\cos\omega_0\tau\big)+i\sin\omega_0\tau\Big].
+\Phi_g(\tau)=\frac{2g^2}{\omega_0^2}\Big[(2n+1)\big(1-\cos\omega_0\tau\big)+i\sin\omega_0\tau\Big].
 \end{equation}
 
 \paragraph{A master equation.} With non-interacting blips the sum over transition sequences is a convolution, and its Laplace transform gives a rate equation for the site occupations with the golden-rule rate
 \begin{keyresult}{Small-polaron hopping rate (NIBA)}
 \begin{equation}
-W=2J^2\,\Rea\int_0^\infty\dd\tau\,\Big[\ee^{-Q(\tau)}-\ee^{-Q_\infty}\Big],\qquad Q_\infty=\frac{2g^2}{\omega_0^2}(2n+1).
+k_{\text{hop}}=2J^2\,\Rea\int_0^\infty\dd\tau\,\Big[\ee^{-\Phi_g(\tau)}-\ee^{-\bar\Phi_g}\Big],\qquad \bar\Phi_g=\frac{2g^2}{\omega_0^2}(2n+1).
 \end{equation}
 \end{keyresult}
-For a single dispersionless mode $\ee^{-Q}$ is periodic. Its time average $\ee^{-Q_\infty}$ (the zero-phonon term) does not decay. It describes coherent band motion with the thermally narrowed hopping $J\ee^{-g^2(2n+1)/\omega_0^2}$, the finite-temperature Lang--Firsov band, and is subtracted to isolate the incoherent hopping. The remaining terms are sharp multi-phonon lines; we broaden them with a Gaussian envelope of width $0.1\omega_0$ in $\cos\omega_0\tau$ and $\sin\omega_0\tau$, which mimics a small phonon dispersion.
+For a single dispersionless mode $\ee^{-\Phi_g}$ is periodic. Its time average $\ee^{-\bar\Phi_g}$ (the zero-phonon term) does not decay. It describes coherent band motion with the thermally narrowed hopping $J\ee^{-g^2(2n+1)/\omega_0^2}$, the finite-temperature Lang--Firsov band, and is subtracted to isolate the incoherent hopping. The remaining terms are sharp multi-phonon lines; we broaden them with a Gaussian envelope of width $0.1\omega_0$ in $\cos\omega_0\tau$ and $\sin\omega_0\tau$, which mimics a small phonon dispersion.
 
-\paragraph{The Marcus limit.} At high temperature ($2n+1\approx2k_BT/\hbar\omega_0$) the integrand decays before a phonon period, so expand to second order in $\tau$: $Q\approx\frac{2g^2}{\omega_0^2}\big[k_BT\omega_0\tau^2+i\omega_0\tau\big]$. With the reorganisation energy $\lambda=2g^2/\omega_0=2E_p$ the Gaussian integral gives
+\paragraph{The Marcus limit.} At high temperature ($2n+1\approx2k_BT/\hbar\omega_0$) the integrand decays before a phonon period, so expand to second order in $\tau$: $\Phi_g\approx\frac{2g^2}{\omega_0^2}\big[k_BT\omega_0\tau^2+i\omega_0\tau\big]$. With the reorganisation energy $E_r=2g^2/\omega_0=2E_p$ the Gaussian integral gives
 \begin{equation}
-W_{\text{Marcus}}=\frac{J^2}{\hbar}\sqrt{\frac{\pi}{\lambda k_BT}}\exp\left(-\frac{\lambda}{4k_BT}\right),\qquad\text{activation energy }\frac\lambda4=\frac{E_p}2 .
+k_{\text{Marcus}}=\frac{J^2}{\hbar}\sqrt{\frac{\pi}{E_rk_BT}}\exp\left(-\frac{E_r}{4k_BT}\right),\qquad\text{activation energy }\frac{E_r}4=\frac{E_p}2 .
 \end{equation}
 This is Holstein's small-polaron result, and Marcus's rate for electron transfer~\cite{Holstein1959,Marcus1956}.
 
-\paragraph{Mobility.} For nearest-neighbour hops at rate $W$ on a 1D lattice the diffusion constant is $D=a^2W$, and the Einstein relation gives $\mu_{\text{hop}}=ea^2W/k_BT$.
+\paragraph{Mobility.} For nearest-neighbour hops at rate $k_{\text{hop}}$ on a 1D lattice the diffusion constant is $D_{\text{diff}}=a^2k_{\text{hop}}$, and the Einstein relation gives $\mu_{\text{hop}}=ea^2k_{\text{hop}}/k_BT$.
 
-\paragraph{Results.} \Cref{fig:niba} shows the rate for $J=0.1\hbar\omega_0$ (a non-adiabatic small polaron) and $E_p=2$, 4 and $8\hbar\omega_0$. At high temperature the quantum rate approaches the Marcus form. At low temperature it lies well above it, because the integrand keeps the full quantum $Q(\tau)$: carriers tunnel through the barrier with the help of zero-point vibrations instead of being thermally activated over it. The hopping mobility rises with temperature, has a maximum near $k_BT\approx E_p/4$--$E_p/3$ (the Marcus form gives exactly $E_p/3$), and then falls as $T^{-3/2}$. In Holstein's picture the total mobility is the sum of this hopping contribution, dominant at high temperature, and the coherent band contribution of the narrowed band, dominant at low temperature.
+\paragraph{Results.} \Cref{fig:niba} shows the rate for $J=0.1\hbar\omega_0$ (a non-adiabatic small polaron) and $E_p=2$, 4 and $8\hbar\omega_0$. At high temperature the quantum rate approaches the Marcus form. At low temperature it lies well above it, because the integrand keeps the full quantum $\Phi_g(\tau)$: carriers tunnel through the barrier with the help of zero-point vibrations instead of being thermally activated over it. The hopping mobility rises with temperature, has a maximum near $k_BT\approx E_p/4$--$E_p/3$ (the Marcus form gives exactly $E_p/3$), and then falls as $T^{-3/2}$. In Holstein's picture the total mobility is the sum of this hopping contribution, dominant at high temperature, and the coherent band contribution of the narrowed band, dominant at low temperature.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/niba.pdf}
-\caption{(a) Small-polaron hopping rate from the NIBA with the full quantum $Q(\tau)$ (solid) and the Marcus limit (dashed), on an Arrhenius plot. (b) Hopping mobility $ea^2W/k_BT$ in 1D. $J=0.1\hbar\omega_0$; multi-phonon lines broadened by a Gaussian of width $0.1\omega_0$.}
+\caption{(a) Small-polaron hopping rate from the NIBA with the full quantum $\Phi_g(\tau)$ (solid) and the Marcus limit (dashed), on an Arrhenius plot. (b) Hopping mobility $ea^2k_{\text{hop}}/k_BT$ in 1D. $J=0.1\hbar\omega_0$; multi-phonon lines broadened by a Gaussian of width $0.1\omega_0$.}
 \label{fig:niba}
 \end{figure}
 
@@ -90,7 +90,7 @@ This is Holstein's small-polaron result, and Marcus's rate for electron transfer
 
 \subsection{Testing the NIBA: hierarchical equations of motion}\label{sec:heom}
 
-\paragraph{Exponential bath correlations.} The Holstein influence functional \cref{eq:FVhol} depends on the bath only through $C(t)=g^2D(t)$. If $C(t)=\sum_kc_k\ee^{-\nu_kt}$ (with $C^*(t)=\sum_k\tilde c_k\ee^{-\nu_kt}$), its time derivative closes on exponentials. For a damped Einstein mode, $C(t)=g^2[(n+1)\ee^{-(\gamma+i\omega_0)t}+n\,\ee^{-(\gamma-i\omega_0)t}]$: two terms per site.
+\paragraph{Exponential bath correlations.} The Holstein influence functional \cref{eq:FVhol} depends on the bath only through the bath correlation $L(t)=g^2D(t)$. If $L(t)=\sum_kc_k\ee^{-\nu_kt}$ (with $L^*(t)=\sum_k\tilde c_k\ee^{-\nu_kt}$), its time derivative closes on exponentials. For a damped Einstein mode, $L(t)=g^2[(n+1)\ee^{-(\gamma_d+i\omega_0)t}+n\,\ee^{-(\gamma_d-i\omega_0)t}]$, with damping rate $\gamma_d$: two terms per site.
 
 \paragraph{Auxiliary density operators.} Define $\rho_{\mathbf n}(t)$, labelled by non-negative integers $n_{mk}$ for site $m$ and exponent $k$, as the reduced density matrix with $n_{mk}$ factors of $\int_0^t\dd s\,\ee^{-\nu_k(t-s)}[\,c_kV_m(s)\cdot-\tilde c_k\cdot V_m(s)]$ inserted into the influence functional, with $V_m=|m\rangle\langle m|$; $\rho_{\mathbf 0}$ is the physical density matrix. Differentiating in time:
 \begin{keyresult}{HEOM}
@@ -98,14 +98,14 @@ This is Holstein's small-polaron result, and Marcus's rate for electron transfer
 \dot\rho_{\mathbf n}=-i[H_S,\rho_{\mathbf n}]-\Big(\sum_{mk}n_{mk}\nu_k\Big)\rho_{\mathbf n}-i\sum_{mk}[V_m,\rho_{\mathbf n+\mathbf e_{mk}}]-i\sum_{mk}n_{mk}\Big(c_kV_m\rho_{\mathbf n-\mathbf e_{mk}}-\tilde c_k\rho_{\mathbf n-\mathbf e_{mk}}V_m\Big).
 \end{equation}
 \end{keyresult}
-Truncating at $\sum n_{mk}\le L$ gives a numerically exact method as $L$ grows~\cite{TanimuraKubo1989,Tanimura2020}; it has been applied to the Holstein polaron in Ref.~\cite{ChenZhaoTanimura2015}, and tensor-network methods give comparable real-time benchmarks~\cite{Kloss2019}.
+Truncating at $\sum n_{mk}\le L_{\text{H}}$ gives a numerically exact method as $L_{\text{H}}$ grows~\cite{TanimuraKubo1989,Tanimura2020}; it has been applied to the Holstein polaron in Ref.~\cite{ChenZhaoTanimura2015}, and tensor-network methods give comparable real-time benchmarks~\cite{Kloss2019}.
 
-\paragraph{Validation and results.} For $J=0$ the coherence of a dimer must decay as $\exp[-2\int_0^t(t-v)\Rea C(v)\dd v]$; our HEOM reproduces this to $t=3/\omega_0$ at depth $L=20$ for $E_p=2\hbar\omega_0$, $k_BT=\hbar\omega_0$, $\gamma=0.1\omega_0$. With hopping, the decay rate of $P_1-P_2$ agrees with the NIBA rate computed with the same bath correlation to within 3\% at $J=0.2\hbar\omega_0$ and 2\% at $J=0.5\hbar\omega_0$ (\cref{fig:heom}). At $J=\hbar\omega_0$ the NIBA overestimates the rate by a factor of 2.3, and at $J=1.5\hbar\omega_0$ by 7: the exact dynamics becomes oscillatory (partly coherent) and the rate saturates, the beginning of the adiabatic regime.
+\paragraph{Validation and results.} For $J=0$ the coherence of a dimer must decay as $\exp[-2\int_0^t(t-s)\Rea L(s)\dd s]$; our HEOM reproduces this to $t=3/\omega_0$ at depth $L_{\text{H}}=20$ for $E_p=2\hbar\omega_0$, $k_BT=\hbar\omega_0$, $\gamma_d=0.1\omega_0$. With hopping, the decay rate of $P_1-P_2$ agrees with the NIBA rate computed with the same bath correlation to within 3\% at $J=0.2\hbar\omega_0$ and 2\% at $J=0.5\hbar\omega_0$ (\cref{fig:heom}). At $J=\hbar\omega_0$ the NIBA overestimates the rate by a factor of 2.3, and at $J=1.5\hbar\omega_0$ by 7: the exact dynamics becomes oscillatory (partly coherent) and the rate saturates, the beginning of the adiabatic regime.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/heom_dimer.pdf}
-\caption{Holstein dimer with $E_p=2\hbar\omega_0$, $k_BT=\hbar\omega_0$ and a damped Einstein mode ($\gamma=0.1\omega_0$). (a) Hopping rate from HEOM (stars) and the NIBA with the same bath correlation (line). (b) Population of the initial site: HEOM (solid) and the NIBA rate law (dashed).}
+\caption{Holstein dimer with $E_p=2\hbar\omega_0$, $k_BT=\hbar\omega_0$ and a damped Einstein mode ($\gamma_d=0.1\omega_0$). (a) Hopping rate from HEOM (stars) and the NIBA with the same bath correlation (line). (b) Population of the initial site: HEOM (solid) and the NIBA rate law (dashed).}
 \label{fig:heom}
 \end{figure}
 

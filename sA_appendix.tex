@@ -44,18 +44,19 @@ The following Python reproduces the continuum results (one or several modes) and
 import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import minimize, minimize_scalar
+trapz = getattr(np, "trapezoid", None) or np.trapz   # numpy >= 2 / < 2
 
 def G_tau(u, v, w, b):                        # Feynman trial MSD, Eq. (GF)
     Y = (1+np.exp(-v*b)-np.exp(-v*u)-np.exp(-v*(b-u)))/(1-np.exp(-v*b))
     return (w/v)**2*u*(1-u/b) + (v*v-w*w)/v**3*Y
 
-def free_energy(v, w, b, modes):              # Osaka / multimode
-    A = 3/b*(np.log(v/w) - np.log(np.sinh(v*b/2)/np.sinh(w*b/2)))
-    C = 0.75*(v*v-w*w)/v*(1/np.tanh(v*b/2) - 2/(v*b))
-    B = sum(a*om**1.5/np.sqrt(np.pi)*quad(lambda u: np.cosh(om*(b/2-u))
+def free_energy(v, w, b, modes):              # F_var = F0 - <S0int>/b + <Sint>/b
+    F0 = 3/b*(np.log(np.sinh(v*b/2)/np.sinh(w*b/2)) - np.log(v/w))
+    S0int = 0.75*(v*v-w*w)/v*(1/np.tanh(v*b/2) - 2/(v*b))   # <S_0,int>_0/beta
+    Sint = -sum(a*om**1.5/np.sqrt(np.pi)*quad(lambda u: np.cosh(om*(b/2-u))
             /np.sinh(om*b/2)/np.sqrt(G_tau(u, v, w, b)), 0, b/2)[0]
-            for a, om in modes)
-    return -(A + B + C)
+            for a, om in modes)                                # <S_int>_0/beta
+    return F0 - S0int + Sint                  # polaronic part (F_free dropped)
 
 def solve(b, modes, x0=(4.0, 3.0)):           # parametrise v = w + d, d, w > 0
     f = lambda p: free_energy(p[0]+p[1], p[1], b, modes) if min(p) > 0 else 1e9
@@ -70,7 +71,7 @@ def mobility(v, w, b, modes, X=300.0, dx=0.002):   # contour form, Eq. (contour)
     G = (w/v)**2/b*(x*x + a2 - bb*np.cos(v*x))
     S = sum(2*a*om**1.5/(3*np.sqrt(np.pi))*np.cos(om*x)/np.sinh(b*om/2)
             for a, om in modes)*G**-1.5
-    return 1/(b/2*np.trapezoid(S, x))         # units e/(m0 omega_ref)
+    return 1/(b/2*trapz(S, x))         # units e/(m0 omega_ref)
 
 def lattice_T1(alpha_H, gamma, n, Nq=64):     # renormalised walk, Eq. (T1)
     J = 1/gamma; g2 = 2*n*alpha_H/gamma

@@ -46,7 +46,7 @@ Rearranging gives the identity below. Its variational form is due to Gibbs; on p
 \end{equation}
 Equivalently $F=F_{\text{free}}+\beta^{-1}[\KL(Q\|P)-\E_Q\mathcal S]-\beta^{-1}\KL(Q\|Q^*)$. The bound is exact if and only if $Q=Q^*$.
 \end{keyresult}
-This is the same inequality as \cref{eq:FJ}, now with its error made explicit: the free-energy error of a trial model is $\beta^{-1}$ times the relative entropy from the trial path measure to the exact polaron path measure.
+This is the same inequality as \cref{eq:FJ}, now with its error made explicit. For a Gaussian trial action $S_0$ the trial measure is $\dd Q\propto\ee^{-S_{0,\text{int}}}\dd P$, trial averages are $\avg{\cdot}_0\equiv\E_Q[\cdot]$, and $\beta^{-1}[\KL(Q\|P)-\E_Q\mathcal S]=F_0-F_{\text{free}}+\beta^{-1}\avg{S-S_0}_0$, so the two forms of the bound coincide term by term. In general the free-energy error of a trial model is $\beta^{-1}$ times the relative entropy from the trial path measure to the exact polaron path measure.
 
 \paragraph{The Gaussian trial terms are a relative entropy.} For a Gaussian trial with Matsubara coefficients $A_n$ and the Brownian reference with $\omega_n^2$, each complex mode $n>0$ in each direction is a two-dimensional Gaussian whose variance is $1/\beta A_n$ under $Q$ and $1/\beta\omega_n^2$ under $P$. The relative entropy of two centred Gaussians with variance ratio $r=\omega_n^2/A_n$ is $\frac k2[r-1-\ln r]$ for $k$ real dimensions. With $k=2$ per mode and $d$ directions,
 \begin{equation}
@@ -79,7 +79,7 @@ The variational method was an early instance of what machine learning now calls 
 \item \textbf{Gaussian processes.} A stationary Gaussian trial is a Gaussian process whose kernel is set by $\Sigma(\tau)$, or equivalently by the spectral density $\rho(\nu)$ (\cref{sec:spectral}). $N$ fictitious particles are a sum of $N$ Lorentzian spectral components, the analogue of spectral-mixture kernels, and the optimal Gaussian is full-covariance Gaussian variational inference for a stationary process.
 \item \textbf{Latent variables.} The fictitious particles in the continuum and the hidden memory states on the lattice are latent variables. The augmentation argument of \cref{sec:lattice} is the hierarchical-VI bound: marginalising latent variables never makes the bound worse.
 \item \textbf{Path-space VI and diffusion samplers.} The Bou\'e--Dupuis formula is the objective used to train neural stochastic differential equations, Schr\"odinger-bridge samplers and diffusion-model-based samplers~\cite{ZhangChen2022}. It suggests trial measures with learned, history-dependent drifts, with the Feynman solution as initialisation.
-\item \textbf{Importance sampling.} $Z=Z_0\E_Q[\ee^{-\Delta S}]$ is an unbiased estimator with $Q$ as proposal; its variance grows roughly as $\ee^{\KL(Q^*\|Q)}$, so a good variational trial is also a good proposal for path-integral Monte Carlo. Training a trial on many couplings and temperatures at once gives an amortised surrogate for high-throughput use.
+\item \textbf{Importance sampling.} $Z=Z_0\E_Q[\ee^{\Delta S}]$ (with $\Delta S=S_0-S$, \cref{sec:cumulant}) is an unbiased estimator with $Q$ as proposal; its variance grows roughly as $\ee^{\KL(Q^*\|Q)}$, so a good variational trial is also a good proposal for path-integral Monte Carlo. Training a trial on many couplings and temperatures at once gives an amortised surrogate for high-throughput use.
 \end{itemize}
 
 \subsection{Beyond Jensen with better trial families}
@@ -102,24 +102,24 @@ By Taylor's theorem with the Lagrange remainder, $\ee^x-T_{2N+1}(x)=\ee^{\xi}x^{
 Let $X=\Delta S-\avg{\Delta S}_0$. Path by path, $\ee^{\Delta S}=\ee^{\avg{\Delta S}_0}\ee^X\ge\ee^{\avg{\Delta S}_0}T_{2N+1}(X)$. Averaging, with $\avg X_0=0$:
 \begin{keyresult}{Higher-order variational bound}
 \begin{equation}
-F\le F_0-\frac1\beta\avg{\Delta S}_0-\frac1\beta\ln\left[1+\sum_{k=2}^{2N+1}\frac{\mu_k}{k!}\right],\qquad\mu_k=\avg{(\Delta S-\avg{\Delta S}_0)^k}_0,
+F\le F_0-\frac1\beta\avg{\Delta S}_0-\frac1\beta\ln\left[1+\sum_{k=2}^{2N+1}\frac{m_k}{k!}\right],\qquad m_k=\avg{(\Delta S-\avg{\Delta S}_0)^k}_0,
 \end{equation}
 valid whenever the bracket is positive. $N=0$ is the Feynman--Jensen bound; $N=1$ adds the second and third central moments.
 \end{keyresult}
 The moments are evaluated with the Gaussian generating functional extended to several pairs of times; for example
 \begin{equation}
-\avg{\ee^{i\vq\cdot[\vr(\tau)-\vr(\sigma)]+i\vq'\cdot[\vr(\tau')-\vr(\sigma')]}}_0=\exp\left[-\tfrac12q^2G(\tau-\sigma)-\tfrac12q'^2G(\tau'-\sigma')-\vq\cdot\vq'\,\mathcal C\right],
+\avg{\ee^{i\vq\cdot[\vr(\tau)-\vr(\sigma)]+i\vq'\cdot[\vr(\tau')-\vr(\sigma')]}}_0=\exp\left[-\tfrac12q^2G(\tau-\sigma)-\tfrac12q'^2G(\tau'-\sigma')-\vq\cdot\vq'\,G_\times\right],
 \end{equation}
-with $\mathcal C=\frac12[G(\tau-\sigma')+G(\sigma-\tau')-G(\tau-\tau')-G(\sigma-\sigma')]$, which follows from the same completion of the square as \cref{eq:densdens} with four delta-function sources.
+with $G_\times=\frac12[G(\tau-\sigma')+G(\sigma-\tau')-G(\tau-\tau')-G(\sigma-\sigma')]$, which follows from the same completion of the square as \cref{eq:densdens} with four delta-function sources.
 
-\paragraph{How the moment bound scales with temperature.} For a stationary trial and $\beta$ much longer than the correlation time of the integrand, $\Delta S$ is a sum of weakly correlated contributions, so its cumulants are extensive, $\kappa_k\propto\beta$. The central moments follow: $\mu_2=\kappa_2$ and $\mu_3=\kappa_3$ are $\propto\beta$, $\mu_4=\kappa_4+3\kappa_2^2\propto\beta^2$, and in general $\mu_{2N+1}\propto\beta^N$. The bracket $1+\sum_{k\le2N+1}\mu_k/k!$ is therefore a polynomial in $\beta$, and the correction $-\beta^{-1}\ln[\cdots]$ decays as $\ln\beta/\beta$. A fixed-order moment bound improves the free energy at finite $\beta$, but its improvement per unit imaginary time vanishes as $T\to0$. The cumulant series, by contrast, has $\kappa_2/2\beta$ finite, but is not a bound.
+\paragraph{How the moment bound scales with temperature.} For a stationary trial and $\beta$ much longer than the correlation time of the integrand, $\Delta S$ is a sum of weakly correlated contributions, so its cumulants are extensive, $\kappa_k\propto\beta$. The central moments follow: $m_2=\kappa_2$ and $m_3=\kappa_3$ are $\propto\beta$, $m_4=\kappa_4+3\kappa_2^2\propto\beta^2$, and in general $m_{2N+1}\propto\beta^N$. The bracket $1+\sum_{k\le2N+1}m_k/k!$ is therefore a polynomial in $\beta$, and the correction $-\beta^{-1}\ln[\cdots]$ decays as $\ln\beta/\beta$. A fixed-order moment bound improves the free energy at finite $\beta$, but its improvement per unit imaginary time vanishes as $T\to0$. The cumulant series, by contrast, has $\kappa_2/2\beta$ finite, but is not a bound.
 
-\paragraph{Numerical test.} Because $Q$ is a Gaussian measure we can sample trial paths directly. We drew Feynman-trial paths from their Matsubara modes ($\avg{|x_n|^2}=1/\beta A_n$), evaluated $\Delta S=S_{0,\text{int}}-S_{\text{int}}$ on a grid of spacing $0.0625/\omega_0$ (excluding the integrable equal-time singularity), and estimated $\mu_2$ and $\mu_3$ from 800--2000 paths. \Cref{fig:momentbound} confirms the analysis at $\alpha=3$. The moments grow linearly in $\beta$. The moment bound gives a substantial improvement at $\beta=2$ ($-0.067\hbar\omega_0$, slightly better than the second cumulant). As $\mu_2$ passes 1 its improvement falls below the cumulant estimate, and by $\beta=64$ it is less than half of it, following $\ln(1+c\beta)/\beta$. The second-cumulant estimate stays near $-0.05$.
+\paragraph{Numerical test.} Because $Q$ is a Gaussian measure we can sample trial paths directly. We drew Feynman-trial paths from their Matsubara modes ($\avg{|x_n|^2}=1/\beta A_n$), evaluated $\Delta S=S_{0,\text{int}}-S_{\text{int}}$ on a grid of spacing $0.0625/\omega_0$ (excluding the integrable equal-time singularity), and estimated $m_2$ and $m_3$ from 800--2000 paths. \Cref{fig:momentbound} confirms the analysis at $\alpha=3$. The moments grow linearly in $\beta$. The moment bound gives a substantial improvement at $\beta=2$ ($-0.067\hbar\omega_0$, slightly better than the second cumulant). As $m_2$ passes 1 its improvement falls below the cumulant estimate, and by $\beta=64$ it is less than half of it, following $\ln(1+c\beta)/\beta$. The second-cumulant estimate stays near $-0.05$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/moment_bound.pdf}
-\caption{(a) Correction to the Feynman free energy at $\alpha=3$ from the odd-polynomial moment bound ($N=1$) and from the second cumulant, estimated by sampling trial paths. Dotted: $-\ln(1+c\beta)/\beta$ with $c$ fitted to $\mu_2/2+\mu_3/6$. (b) The second and third central moments of $\Delta S$ grow linearly with $\beta$.}
+\caption{(a) Correction to the Feynman free energy at $\alpha=3$ from the odd-polynomial moment bound ($N=1$) and from the second cumulant, estimated by sampling trial paths. Dotted: $-\ln(1+c\beta)/\beta$ with $c$ fitted to $m_2/2+m_3/6$. (b) The second and third central moments of $\Delta S$ grow linearly with $\beta$.}
 \label{fig:momentbound}
 \end{figure}
 

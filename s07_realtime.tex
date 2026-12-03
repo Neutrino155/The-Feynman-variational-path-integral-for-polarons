@@ -78,7 +78,7 @@ with $D\equiv D(s-u)$. The first and third combine to $-[\rho(s)-\rho'(s)]\rho^*
 \times\Big[D(s-u)\,\ee^{-i\vq\cdot\vr(u)}-D^*(s-u)\,\ee^{-i\vq\cdot\vr'(u)}\Big].\label{eq:FV}
 \end{gathered}
 \end{equation}
-For a coupling linear in the coordinate ($\ee^{i\vq\cdot\vr}\to\vr$) this is the familiar form $-\int\!\!\int[\vr-\vr'](s)\cdot[\alpha(s-u)\vr(u)-\alpha^*(s-u)\vr'(u)]$ with $\alpha\propto D$.
+For a coupling linear in the coordinate ($\ee^{i\vq\cdot\vr}\to\vr$) this is the familiar form $-\int\!\!\int[\vr-\vr'](s)\cdot[L(s-u)\vr(u)-L^*(s-u)\vr'(u)]$ with bath correlation $L\propto D$.
 \end{keyresult}
 
 \paragraph{Check: imaginary time.} Setting $t=-i\beta$, dropping the backward path and continuing $D(s-u)\to D_\beta(\tau-\sigma)$, the double integral over $u<s$ with the factor $-i\cdot-i$ from $\dd s\,\dd u$ reproduces $+\frac12\sum|M_{\vq}|^2\iint D_\beta\,\ee^{i\vq\cdot[\vr(\tau)-\vr(\sigma)]}$, the exponent of \cref{eq:Seff}. The imaginary-time and real-time results come from the same bath.
@@ -118,7 +118,7 @@ Equivalently, it is $-i$ times the functional derivative of $\ln\mathcal F$ with
 
 \paragraph{The FHIP ensemble.} The electron's paths are taken from the trial system \emph{driven by the field}. The trial system is harmonic, so a classical force shifts its position operator by a c-number: $\vr(t)=\bar{\mathbf X}(t)+\vr_0(t)$, with $\bar{\mathbf X}$ the mean trajectory and $\vr_0$ the undriven fluctuations. Then
 \begin{equation}
-\avg{\ee^{i\vq\cdot\vr(t)}\ee^{-i\vq\cdot\vr(t-s)}}=\ee^{i\vq\cdot[\bar{\mathbf X}(t)-\bar{\mathbf X}(t-s)]}\,\ee^{-q^2G(s)/2},
+\avg{\ee^{i\vq\cdot\vr(t)}\ee^{-i\vq\cdot\vr(t-s)}}_0=\ee^{i\vq\cdot[\bar{\mathbf X}(t)-\bar{\mathbf X}(t-s)]}\,\ee^{-q^2G(s)/2},
 \end{equation}
 exactly for the trial, with $G(s)$ its real-time correlation. Repeating the pairing of \cref{sec:tf} (with $\mathbf Vs$ replaced by $\bar{\mathbf X}(t)-\bar{\mathbf X}(t-s)$):
 \begin{equation}
@@ -135,13 +135,13 @@ the mean force becomes
 \avg{F_x(t)}=\int_0^\infty\dd s\;\Img S(s)\,\big[\bar X(t)-\bar X(t-s)\big].
 \end{equation}
 
-\paragraph{The impedance.} Take $\bar X(t)=X_\Omega\ee^{-i\Omega t}$ and identify $\bar X$ with $\avg x$ in the exact equation of motion (this closure is FHIP's impedance choice). Then $\avg{F_x}=X_\Omega\ee^{-i\Omega t}\int_0^\infty\Img S(s)(1-\ee^{i\Omega s})\dd s=-\Omega\Sigma(\Omega)\,X_\Omega\ee^{-i\Omega t}$ with $\Sigma$ exactly as in \cref{eq:SigmaFHIP}. The equation of motion becomes $-\Omega^2X_\Omega=E_\Omega-\Omega\Sigma X_\Omega$. With the velocity $v_\Omega=-i\Omega X_\Omega$:
+\paragraph{The impedance.} Take $\bar X(t)=X_\Omega\ee^{-i\Omega t}$ and identify $\bar X$ with $\avg x$ in the exact equation of motion (this closure is FHIP's impedance choice). Then $\avg{F_x}=X_\Omega\ee^{-i\Omega t}\int_0^\infty\Img S(s)(1-\ee^{i\Omega s})\dd s=-\Omega\chi(\Omega)\,X_\Omega\ee^{-i\Omega t}$ with $\chi$ exactly as in \cref{eq:SigmaFHIP}. The equation of motion becomes $-\Omega^2X_\Omega=E_\Omega-\Omega\chi X_\Omega$. With the velocity $v_\Omega=-i\Omega X_\Omega$:
 \begin{keyresult}{Memory function and mobility from the mean force}
 \begin{equation}
-v_\Omega\big[-i\Omega+i\Sigma(\Omega)\big]=E_\Omega\quad\Longrightarrow\quad\sigma(\Omega)=\frac{v_\Omega}{E_\Omega}=\frac{i}{\Omega-\Sigma(\Omega)},
+v_\Omega\big[-i\Omega+i\chi(\Omega)\big]=E_\Omega\quad\Longrightarrow\quad\sigma(\Omega)=\frac{v_\Omega}{E_\Omega}=\frac{i}{\Omega-\chi(\Omega)},
 \end{equation}
 \begin{equation}
-\frac1{\mu_{\text{DC}}}=-\Img\Sigma(0)=-\int_0^\infty t\,\Img S(t)\,\dd t .
+\frac1{\mu_{\text{DC}}}=-\Img\chi(0)=-\int_0^\infty t\,\Img S(t)\,\dd t .
 \end{equation}
 \end{keyresult}
 This is the FHIP result. The influence-functional route makes the physical content clear: the electron feels the retarded friction of \cref{eq:FV} acting on its mean motion, evaluated with the quantum fluctuations of the trial system.
