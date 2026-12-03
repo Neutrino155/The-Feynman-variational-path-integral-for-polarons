@@ -10,48 +10,47 @@ with $u_\ell=a_\ell+a^\dagger_\ell$ the displacement of the Einstein mode on bon
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-% (a) chain with site and bond modes
-\begin{scope}
-\foreach \i/\dx in {0/0,1/0.18,2/-0.18,3/0.0,4/0.25,5/0} {
-  \coordinate (m\i) at (2.3*\i+\dx,0);}
-\foreach \i in {0,...,5} {
-  \fill[slate!35] ($(m\i)+(-0.3,-1.55)$) rectangle ($(m\i)+(0.3,-1.42)$);
-  \draw[spring] ($(m\i)+(0,-1.42)$) -- ($(m\i)+(0,\ifnum\i=2 -0.62\else -0.42\fi)$);}
-\foreach \i in {0,1,3,4,5} \node[ion=navy!55,minimum size=7.5mm] (M\i) at (m\i) {};
-\node[ion=navy!55,minimum size=7.5mm] (M2) at ($(m2)+(0,-0.2)$) {};
-\node[electron,minimum size=3.4mm] at ($(m2)+(0,-0.2)$) {};
-\foreach \a/\b/\c in {0/1/0,1/2/1,2/3/2,3/4/3,4/5/4} {
-  \draw[decorate,decoration={coil,aspect=0.45,segment length=4pt,amplitude=2.5pt},thick,amber] (M\a.east) -- (M\b.west);}
-\draw[slate,thin] ($(m1)!0.5!(m2)+(0,-0.12)$) -- ($(m1)!0.5!(m2)+(0,-1.85)$);
-\node[amber!80!black,font=\footnotesize,below] at ($(m1)!0.5!(m2)+(0,-1.85)$) {compressed bond: $J_\ell>J$};
-\draw[slate,thin] ($(m3)!0.5!(m4)+(0,-0.12)$) -- ($(m3)!0.5!(m4)+(0,-1.85)$);
-\node[amber!80!black,font=\footnotesize,below] at ($(m3)!0.5!(m4)+(0,-1.85)$) {stretched bond: $J_\ell<J$};
-\draw[->,very thick,brick] ($(m2)+(-0.25,0.42)$) to[bend right=45] node[above,font=\footnotesize]{$J-g_Pu_{\ell}$} ($(m1)+(0.25,0.42)$);
-\draw[->,very thick,brick,densely dashed] ($(m2)+(0.25,0.42)$) to[bend left=45] ($(m3)+(-0.25,0.42)$);
-\draw[slate,thin] ($(m5)+(0.12,-0.95)$) -- ($(m5)+(0.75,-0.95)$) node[right,font=\footnotesize,text=navy,align=left] {site mode $\omega_H$\\(shift $\propto g_H$)};
-\node[font=\bfseries\small,anchor=west] at (-0.6,1.35) {(a)};
+\begin{tikzpicture}[x=1cm,y=1cm,mol/.style={ion=navy!55,minimum size=7mm},
+  bond/.style={decorate,decoration={coil,aspect=0.45,segment length=3.5pt,amplitude=2.6pt},thick,amber},
+  site/.style={decorate,decoration={coil,aspect=0.5,segment length=3pt,amplitude=2.4pt},thick,slate},
+  ttl/.style={font=\small\bfseries,anchor=west}]
+% ---------------- (a) Holstein: site modes
+\node[ttl] at (-0.5,2.0) {(a) Holstein};
+\foreach \i/\h in {0/0,1/-0.35,2/0} {
+  \fill[slate!35] (1.9*\i-0.28,-1.45) rectangle (1.9*\i+0.28,-1.33);
+  \draw[site] (1.9*\i,-1.33) -- (1.9*\i,{\h-0.36});
+  \node[mol] (h\i) at (1.9*\i,\h) {};}
+\node[electron,minimum size=3.2mm] at (h1) {};
+\draw[densely dashed,slate] (1.9+0.38,0) -- (1.9+0.75,0);
+\draw[->,thick,brick] (1.9+0.62,0) -- (1.9+0.62,-0.35) node[right,font=\footnotesize,pos=0.5]{$\propto g_H$};
+\node[font=\footnotesize,text=slate,align=center] at (1.9,-1.85) {site mode $\omega_H$ on each molecule};
+% ---------------- (b) Peierls: bond modes
+\begin{scope}[xshift=5.9cm]
+\node[ttl] at (-0.5,2.0) {(b) Peierls};
+\node[mol] (p0) at (0,0) {}; \node[mol] (p1) at (1.55,0) {}; \node[mol] (p2) at (4.05,0) {};
+\node[electron,minimum size=3.2mm] at (p1) {};
+\draw[bond] (p0) -- (p1); \draw[bond] (p1) -- (p2);
+\draw[->,line width=1.6pt,brick] ($(p1)+(-0.15,0.42)$) to[bend right=50] ($(p0)+(0.15,0.42)$);
+\draw[->,thin,brick] ($(p1)+(0.15,0.42)$) to[bend left=35] ($(p2)+(-0.15,0.42)$);
+\node[brick,font=\footnotesize] at (0.78,1.25) {$J_\ell>J$};
+\node[brick,font=\footnotesize] at (2.8,1.25) {$J_{\ell+1}<J$};
+\node[amber!80!black,font=\footnotesize] at (0.78,-0.6) {compressed};
+\node[amber!80!black,font=\footnotesize] at (2.8,-0.6) {stretched};
+\node[font=\footnotesize,text=slate,align=center] at (2.0,-1.85) {bond mode $\omega_P$ on each bond: $J_\ell=J-g_Pu_\ell$};
 \end{scope}
-% (b) transfer integral against bond displacement
-\begin{scope}[xshift=0.4cm,yshift=-5.3cm]
-\node[font=\bfseries\small,anchor=west] at (-1.0,2.3) {(b)};
-\draw[->,thick] (-0.3,0) -- (4.6,0) node[right] {$u_\ell$};
-\draw[->,thick] (2.1,-0.3) -- (2.1,2.3) node[above] {$J_\ell$};
-\draw[very thick,brick] (0,1.85) -- (4.2,0.45);
-\draw[densely dotted] (2.1,1.15) -- (-0.2,1.15) node[left,font=\footnotesize] {$J$};
-\node[brick,font=\footnotesize] at (3.9,1.05) {slope $-g_P$};
-\fill[amber!50] (2.1,1.15) ellipse (0.9 and 0.12);
-\node[amber!80!black,font=\footnotesize,align=center] at (2.1,-0.65) {thermal spread $\langle u_\ell^2\rangle=2n_P+1$};
-\end{scope}
-% (c) energy landscape in (u_H, u_P)
-\begin{scope}[xshift=8.3cm,yshift=-5.3cm]
-\node[font=\bfseries\small,anchor=west] at (-0.8,2.3) {(c)};
-\node[font=\footnotesize,align=left,anchor=north west,text width=7.2cm] at (-0.6,2.0) {
-\textbf{Holstein:} the carrier on molecule $m$ shifts $x_m$ by $\propto g_H/\omega_H$; hopping must drag this distortion (band narrowing, small polaron).\\[3pt]
-\textbf{Peierls:} the bond displacement $u_\ell$ modulates $J_\ell$. Soft bond modes ($\omega_P\ll J$) act as slowly fluctuating, \emph{dynamic} disorder in the hopping; a hop can also emit or absorb a bond phonon (phonon-assisted hop, weight $g_P$).};
+% ---------------- (c) J(u)
+\begin{scope}[xshift=12.6cm,yshift=-0.9cm]
+\node[ttl] at (-1.3,2.9) {(c)};
+\draw[->,thick] (-1.1,0) -- (2.3,0) node[below left,font=\footnotesize] {$u_\ell$};
+\draw[->,thick] (0,-0.4) -- (0,2.5) node[left,font=\footnotesize] {$J_\ell$};
+\fill[amber!35] (0,1.2) ellipse (0.75 and 0.13);
+\draw[very thick,brick] (-1.0,1.85) -- (2.0,0.55);
+\node[brick,font=\footnotesize] at (1.45,1.45) {slope $-g_P$};
+\draw[densely dotted] (0,1.2) -- (-1.05,1.2) node[left,font=\footnotesize] {$J$};
+\node[amber!80!black,font=\footnotesize,align=center] at (0.6,-0.7) {spread $\langle u_\ell^2\rangle=2n_P+1$};
 \end{scope}
 \end{tikzpicture}
-\caption{The Holstein--Peierls model. (a) A chain of molecules, each with an intramolecular (site) mode that the carrier displaces, joined by intermolecular (bond) springs. Compressed bonds conduct better, stretched bonds worse. (b) The transfer integral is linear in the bond displacement; thermal fluctuations of $u_\ell$ spread it. (c) What each coupling does.}
+\caption{The two couplings. (a) Holstein: the carrier displaces the intramolecular mode of the molecule it occupies, and a hop must drag this distortion (band narrowing). (b) Peierls: intermolecular (bond) modes modulate the transfer integral, so a compressed bond conducts better and a stretched one worse; soft bond modes act as slowly fluctuating, dynamic disorder in the hopping. (c) The transfer integral is linear in the bond displacement, and its thermal fluctuations spread it.}
 \label{fig:peierlsmodel}
 \end{figure}
 
@@ -70,28 +69,25 @@ This is exact and is the starting point for both path sampling and variational b
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1.25cm,y=0.85cm]
-\draw[->,thick] (0,-0.5) -- (11.0,-0.5) node[below] {$\tau$};
-\draw[->,thick] (0,-0.5) -- (0,4.7) node[left] {site};
-\foreach \y in {0,...,4} {\draw[slate!35] (0,\y) -- (10.6,\y); \node[left,font=\footnotesize] at (0,\y) {\y};}
-\foreach \y in {0,...,3} {\fill[amber!8] (0.02,\y+0.12) rectangle (10.58,\y+0.88);
-  \node[amber!70!black,font=\scriptsize,anchor=east] at (10.95,\y+0.5) {bond $\ell=\y$};}
-% path: (t, site)
+\foreach \y in {0,...,4} {\draw[slate!30] (0,\y) -- (10.4,\y); \node[left,font=\footnotesize] at (0,\y) {\y};}
+\draw[->,thick] (0,-0.45) -- (10.8,-0.45) node[below left,font=\footnotesize] {imaginary time $\tau$};
+\draw[->,thick] (0,-0.45) -- (0,4.55) node[above,font=\footnotesize] {site};
+% path
 \draw[very thick,navy] (0,2) -- (1.2,2) (1.2,3) -- (2.6,3) (2.6,2) -- (4.0,2) (4.0,1) -- (5.6,1) (5.6,2) -- (7.0,2) (7.0,3) -- (8.6,3) (8.6,2) -- (10.4,2);
-% hops: time, from, to, kind (b=bare,a=assisted)
-\foreach \t/\a/\b/\k in {1.2/2/3/a,2.6/3/2/b,4.0/2/1/a,5.6/1/2/a,7.0/2/3/b,8.6/3/2/a} {
-  \ifx\k a\draw[brick,very thick] (\t,\a) -- (\t,\b); \fill[brick] (\t,{(\a+\b)/2}) circle (2.6pt);
-  \else\draw[navy,densely dotted,thick] (\t,\a) -- (\t,\b); \fill[navy] (\t,{(\a+\b)/2}) circle (1.8pt);\fi}
-% bond-phonon pairings on same bond (bond 2: hops at 1.2 and 8.6; bond 1: 4.0 and 5.6)
-\draw[phonon,brick] (1.2,2.5) .. controls (3.5,4.4) and (6.3,4.4) .. (8.6,2.5);
-\draw[phonon,brick] (4.0,1.5) .. controls (4.5,0.35) and (5.1,0.35) .. (5.6,1.5);
-% Holstein lines on the same site
-\draw[phonon,opacity=0.5] (2.8,2) to[bend left=55] (3.8,2);
-\draw[phonon,opacity=0.5] (5.8,2) to[bend left=55] (6.8,2);
-\node[font=\footnotesize,align=left,anchor=north west] at (0,-0.9) {
-\textcolor{navy}{$\bullet$ bare hop, weight $J$}\qquad\textcolor{amber!80!black}{faint wavy: Holstein lines $g_H^2D_\beta$ on the same site}\\
-\textcolor{brick}{$\bullet$ assisted hop, weight $g_P$; pairs joined by a bond phonon $g_P^2D_\beta(\tau_k-\tau_l)$ on the same bond}};
+% bond phonons (assisted pairs): bond 2 (2<->3) and bond 1 (1<->2)
+\draw[phonon,brick] (1.2,2.5) .. controls (3.2,4.6) and (6.6,4.6) .. (8.6,2.5);
+\draw[phonon,brick] (4.0,1.5) .. controls (4.4,0.25) and (5.2,0.25) .. (5.6,1.5);
+% hops
+\foreach \t/\a/\b in {1.2/2/3,4.0/2/1,5.6/1/2,8.6/3/2} {\draw[brick,very thick] (\t,\a) -- (\t,\b); \fill[brick] (\t,{(\a+\b)/2}) circle (2.6pt);}
+\foreach \t/\a/\b in {2.6/3/2,7.0/2/3} {\draw[navy,thick] (\t,\a) -- (\t,\b); \fill[white,draw=navy,thick] (\t,{(\a+\b)/2}) circle (2.4pt);}
+% legend row
+\begin{scope}[yshift=-1.35cm]
+\fill[white,draw=navy,thick] (0.2,0) circle (2.4pt); \node[right,font=\footnotesize] at (0.3,0) {bare hop, weight $J$};
+\fill[brick] (3.4,0) circle (2.6pt); \node[right,font=\footnotesize] at (3.5,0) {assisted hop, weight $g_P$};
+\draw[phonon,brick] (6.8,0) -- (7.6,0); \node[right,font=\footnotesize] at (7.7,0) {bond phonon $g_P^2D_\beta(\tau_k-\tau_l)$};
+\end{scope}
 \end{tikzpicture}
-\caption{A worldline of the Holstein--Peierls model in imaginary time. Every hop is bare (weight $J$) or assisted (weight $g_P$); assisted hops are paired by bond phonons, which must connect hops across the same bond. All weights are positive, which gives the sign-free representation and the variational bound below.}
+\caption{A worldline of the Holstein--Peierls model in imaginary time. Every hop is bare (weight $J$) or assisted (weight $g_P$). Assisted hops are paired by bond phonons, and a pair must cross the same bond (here bond 2 between sites 2 and 3, and bond 1 between sites 1 and 2). The Holstein phonon lines joining times on the same site (\cref{fig:jumppath}) are omitted. All weights are positive, which gives the sign-free representation and the variational bound below.}
 \label{fig:peierlsworldline}
 \end{figure}
 
@@ -112,27 +108,24 @@ The pair weight therefore becomes linear in the excursion duration $\Delta$: an 
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1.35cm,y=1cm,st/.style={circle,draw=#1,very thick,fill=#1!10,minimum size=0.82cm,font=\footnotesize,inner sep=0pt}]
-% lattice with excited bond
-\foreach \r in {-3,...,4} \node[ion=navy!45,minimum size=5mm] (L\r) at (\r,3.2) {};
-\foreach \a/\b in {-3/-2,-2/-1,-1/0,1/2,2/3,3/4} \draw[thick,slate] (L\a) -- (L\b);
+\begin{tikzpicture}[x=1.3cm,y=1cm,st/.style={circle,draw=#1,thick,fill=#1!10,minimum size=0.78cm,font=\footnotesize,inner sep=0pt}]
+% lattice, site r directly above state E_r
+\foreach \r in {-3,...,4} {\node[ion=navy!45,minimum size=5mm] (L\r) at (\r,2.4) {};
+  \node[font=\scriptsize,text=slate] at (\r,2.9) {$r=\r$};}
+\foreach \a/\b in {-3/-2,-2/-1,-1/0,1/2,2/3,3/4} \draw[thick,slate!70] (L\a) -- (L\b);
 \draw[decorate,decoration={coil,aspect=0.45,segment length=3pt,amplitude=3pt},very thick,brick] (L0) -- (L1);
-\node[brick,font=\footnotesize] at (0.5,3.75) {excited bond ($n$ phonons)};
-\node[electron,minimum size=3mm] at (-2,3.2) {};
-\draw[->,thick,navy] (-2,2.85) -- (-2,2.35);
-\node[navy,font=\footnotesize] at (-2,2.1) {electron at $r=-2$};
-% hidden-state chain
-\node[st=slate,minimum size=1.2cm] (R) at (-4.8,0) {relaxed};
-\foreach \r in {-3,...,4} \node[st=brick] (E\r) at (\r,0) {$E_{\r}$};
-\foreach \a/\b in {-3/-2,-2/-1,-1/0,1/2,2/3,3/4} {
-  \draw[->,thick,navy] (E\a) to[bend left=18] (E\b); \draw[->,thick,navy] (E\b) to[bend left=18] (E\a);}
-\node[navy,font=\footnotesize,align=center] at (2.6,1.05) {bare hops inside the excursion:\\$k_{\text{in}}$ towards the bond, $k_{\text{out}}$ away};
-\draw[->,very thick,brick] (R) to[bend left=35] node[above,font=\footnotesize]{assisted hop, $\lambda_a$: open} (E0);
-\draw[->,very thick,brick,dashed] (E1) to[bend left=40] node[below,font=\footnotesize]{assisted crossing of the bond, $\lambda_c$: close} (R);
-\node[font=\footnotesize,text=slate,align=left,anchor=north west] at (-5.2,-2.45) {cost while the bond is excited: $n\,\omega_P$ per unit time ($T=0$) or $n\,\omega_P/(2n_P+1)$ (Jensen, finite $T$);\\
-multi-bond trial (\cref{sec:multibond}): second excited bond $E_2(r,s)$, up to four phonons per bond, distance-resolved $k$'s};
+\node[brick,font=\footnotesize] at (0.5,3.35) {excited bond};
+% states
+\node[st=slate,minimum size=1.15cm] (R) at (-4.6,0.9) {relaxed};
+\foreach \r in {-3,...,4} \node[st=brick] (E\r) at (\r,0.9) {$E_{\r}$};
+\foreach \a/\b in {-3/-2,-2/-1,-1/0,0/1,1/2,2/3,3/4} \draw[<->,thick,navy] (E\a) -- (E\b);
+\foreach \r in {-3,...,4} \draw[densely dotted,slate!60] (L\r) -- (E\r);
+\draw[->,very thick,brick] (R.south east) .. controls (-3.2,-0.35) and (-0.7,-0.35) .. (E0.south);
+\node[brick,font=\footnotesize,fill=white,inner sep=1pt] at (-1.9,-0.05) {open: assisted hop, $\lambda_a$};
+\draw[->,very thick,brick,dashed] (E1.south) .. controls (1.0,-1.45) and (-4.6,-1.45) .. (R.south);
+\node[brick,font=\footnotesize] at (-1.6,-1.35) {close: assisted crossing back, $\lambda_c$};
 \end{tikzpicture}
-\caption{The excursion trial for the Peierls bound. From the relaxed memory-walk states an assisted hop excites the bond it crosses and opens an excursion; inside it the electron hops barely, with a drift that keeps it near the excited bond ($|r|\le3$), and an assisted crossing of the same bond reabsorbs the phonon. Every rate enters the bound through one tilted generator.}
+\caption{The excursion trial for the Peierls bound. The hidden state $E_r$ records the electron's position $r$ relative to the excited bond (between $r=0$ and 1; top). From the relaxed memory-walk states an assisted hop excites the bond and opens an excursion. Inside it the electron hops barely (blue), at rate $k_{\text{in}}$ towards the bond and $k_{\text{out}}$ away from it, a drift that keeps it within $|r|\le3$. An assisted crossing of the same bond reabsorbs the phonon and closes the excursion. While the bond is excited the trial pays $\omega_P$ per unit time at $T=0$ (or $\omega_P/(2n_P+1)$ at finite $T$). The multi-bond trial of \cref{sec:multibond} adds a second excited bond and up to four phonons per bond.}
 \label{fig:excursion}
 \end{figure}
 
