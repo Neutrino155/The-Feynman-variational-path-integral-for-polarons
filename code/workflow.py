@@ -40,6 +40,8 @@ target("sto_breakdown", "revision", ["sto_breakdown.pdf"], "new_figures", "fig_s
        compute=["../open_problems/part2/run_sto.py 300"], cost="s (compute: 30 min)")
 target("energy_balance", "revision", ["fig_energy_balance.pdf"], "open_problems", "figs.py",
        compute=["eb.py", "eb_reopt.py"], cost="s (compute: 1 h)")
+target("beyond_gaussian", "revision", ["beyond_gaussian.pdf"], "beyond_gaussian", "fig_beyond_gaussian.py",
+       compute=["optimise.py 0 3 rational", "final_eval.py 0 3"], cost="s (compute: GPU hours; see beyond_gaussian/README.md)")
 target("optgauss_diagmc", "revision", ["optgauss_diagmc.pdf"], "open_problems/part2", "compare2.py",
        compute=["rot.py", "rot2.py"], cost="s (compute: hours)")
 
