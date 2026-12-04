@@ -55,7 +55,15 @@ varresp.py                     sigma, mu of the variational trial; W(tau) and Ph
 fwdfit.py                      forward-KL fit of the same family to Phi and W -> results/fwdfit_*.json
 selfcons.py                    projected Thornber condition within the family -> results/selfcons_*.json
 fig_varresp.py                 figs/nongauss_varresp.pdf
+jchain.py                      Jacobi chains of (an)harmonic fictitious particles: bound, exact contour mobility, closed-form sigma
+chainopt.py [FAM | FAM:a,b]    optimise families N1 / A (two anharmonic) / B (anharmonic + 3 harmonic cloud modes)
+chainresp.py [FAM ...]         mobility, W(tau), correlator and Thornber-consistency checks -> results/chainresp_*.json
+fig_families.py                figs/nongauss_families.pdf
 ```
+Numerical traps found while optimising chains (all guarded in jchain.py / chainopt.py): soft modes outside the
+truncated basis (TRK sum rule < 0.995 rejected), grid error in large zero-point energies (anharmonic ln Z referred to
+the harmonic reference on the same grid), reference springs the grid cannot resolve, unbounded fictitious masses
+(cap M <= 200; one optimum sits on the cap and its mobility is cap-dependent).
 
 Results (L4 GPUs, Xeon Silver 4410Y): the 4-number correction trained on alpha = 1-10 (1.8 GPU-h) matches
 DiagMC (Hahn et al. 2018) to 0.016 (0.13%) for alpha <= 10 and to 0.5% when extrapolated to alpha = 15;

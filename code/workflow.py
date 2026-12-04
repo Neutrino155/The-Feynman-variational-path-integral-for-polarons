@@ -48,6 +48,8 @@ target("nongauss_amortised", "revision", ["nongauss_amortised.pdf", "nongauss_re
 target("nongauss_varresp", "revision", ["nongauss_varresp.pdf"], "beyond_gaussian", "fig_varresp.py",
        compute=["varopt.py", "run_charfn.sh 0 1,1 3,5 5,5", "varresp.py", "fwdfit.py", "selfcons.py"],
        cost="s (compute: ~1 CPU-node hour + 1 GPU hour)")
+target("nongauss_families", "revision", ["nongauss_families.pdf"], "beyond_gaussian", "fig_families.py",
+       compute=["chainopt.py N1 A B", "chainresp.py N1 A B"], cost="s (compute: ~1.5 CPU-node hours)")
 target("optgauss_diagmc", "revision", ["optgauss_diagmc.pdf"], "open_problems/part2", "compare2.py",
        compute=["rot.py", "rot2.py"], cost="s (compute: hours)")
 
