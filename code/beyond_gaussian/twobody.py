@@ -28,7 +28,8 @@ class TwoBody:
         self.M, self.k, self.a, self.b, self.beta = M, k, a, b, beta
         self.mu = M / (1 + M); self.c = M / (1 + M)
         v = np.sqrt(k / self.mu)
-        self.rmax = rmax or 10 / np.sqrt(self.mu * v)
+        v_soft = np.sqrt(k * min(1.0, a / b if b > 0 else 1.0) / self.mu)         # softest curvature (large rho)
+        self.rmax = rmax or 10 / np.sqrt(self.mu * v_soft)
         self.r = np.linspace(self.rmax / NR, self.rmax, NR); h = self.r[1] - self.r[0]; self.h = h
         V = 0.5 * k * self.r ** 2 * (1 + a * self.r ** 2) / (1 + b * self.r ** 2)
         self.E, self.R, self.L = [], [], []
@@ -69,7 +70,7 @@ class TwoBody:
         """A[i, j, ik] = sum_{m'} |<i|e^{i k.rho}|j>|^2 averaged over m of i, for occupied i."""
         occ = np.where(self.p > 1e-8)[0]
         r2h = self.r ** 2 * self.h
-        Lm = 2 * LMAX
+        Lm = 2 * int(self.L.max())
         jl = np.array([[spherical_jn(Lq, kk * self.r) for kk in kgrid] for Lq in range(Lm + 1)])   # (L, k, r)
         A = np.zeros((len(occ), len(self.E), len(kgrid)))
         for a_, i in enumerate(occ):

@@ -48,6 +48,13 @@ retier.py results/*.json       re-run tiers 2-3 (adaptive Thornber damping) on s
 amortised/cost.py              training / inference timings and DiagMC comparison -> amortised/data/cost.json
 diagmc/diagmc.cpp              minimal DiagMC for the cost comparison (g++ -O3 -fopenmp; ./diagmc alpha mu tmin tmax s threads)
 fig_amortised.py               figs/nongauss_amortised.pdf, figs/nongauss_response.pdf
+varfree.py                     rigorous finite-T bound for the reversible anharmonic two-body trial (augmentation bound)
+varopt.py [a,b ...]            minimise it at the response grid (CPU, parallel) -> results/varopt_*.json
+charfn.py GPU A B              exact density correlator Phi(q, tau) by bridge SMC (run_charfn.sh)
+varresp.py                     sigma, mu of the variational trial; W(tau) and Phi checks -> results/varresp_*.json
+fwdfit.py                      forward-KL fit of the same family to Phi and W -> results/fwdfit_*.json
+selfcons.py                    projected Thornber condition within the family -> results/selfcons_*.json
+fig_varresp.py                 figs/nongauss_varresp.pdf
 ```
 
 Results (L4 GPUs, Xeon Silver 4410Y): the 4-number correction trained on alpha = 1-10 (1.8 GPU-h) matches

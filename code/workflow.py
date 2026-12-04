@@ -45,6 +45,9 @@ target("beyond_gaussian", "revision", ["beyond_gaussian.pdf"], "beyond_gaussian"
 target("nongauss_amortised", "revision", ["nongauss_amortised.pdf", "nongauss_response.pdf"], "beyond_gaussian", "fig_amortised.py",
        compute=["amortised/chain.sh 0 1 4 7", "ftgrid.py 1 1,2,3,4,5,6,7,8", "run_response.sh", "retier.py results/response_*.json",
                 "amortised/cost.py"], cost="s (compute: ~4 GPU hours; see beyond_gaussian/README.md)")
+target("nongauss_varresp", "revision", ["nongauss_varresp.pdf"], "beyond_gaussian", "fig_varresp.py",
+       compute=["varopt.py", "run_charfn.sh 0 1,1 3,5 5,5", "varresp.py", "fwdfit.py", "selfcons.py"],
+       cost="s (compute: ~1 CPU-node hour + 1 GPU hour)")
 target("optgauss_diagmc", "revision", ["optgauss_diagmc.pdf"], "open_problems/part2", "compare2.py",
        compute=["rot.py", "rot2.py"], cost="s (compute: hours)")
 
